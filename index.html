@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07182e">
+  <title>Sharda University | School Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Sharda University home">
+      <span class="brand-mark">S</span>
+      <span class="brand-copy"><strong>SHARDA UNIVERSITY</strong><small>GREATER NOIDA · SCHOOL CONNECT</small></span>
+    </a>
+    <div class="top-right"><span class="live-dot"></span><span>INTERACTIVE EXPERIENCE</span></div>
+  </header>
+
+  <main>
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SCHOOL COORDINATORS &amp; COUNSELLORS MEET 2026</div>
+        <h1>Let's build the<br><span>future together.</span></h1>
+        <p class="hero-intro">Discover opportunities, explore our initiatives and create meaningful connections with Sharda University.</p>
+        <div class="hero-rule"><span></span><small>SELECT AN EXPERIENCE TO BEGIN</small><span></span></div>
+      </div>
+
+      <div class="module-grid">
+        <button class="module-card featured" data-open="assessmentScreen">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6M9 16h6M12 7v5m-2-2 2 2 2-2"/></svg></span>
+          <span class="card-tag">FREE SCHOOL INITIATIVE</span>
+          <strong>Psychometric<br>Assessment</strong>
+          <span class="card-desc">Schedule career assessment and guidance for your students.</span>
+          <span class="card-arrow">Explore <b>↗</b></span>
+        </button>
+        <button class="module-card" data-open="campusScreen">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></span>
+          <strong>Explore<br>Our Campus</strong>
+          <span class="card-desc">Discover campus visits, facilities and student experiences.</span>
+          <span class="card-arrow">Explore <b>↗</b></span>
+        </button>
+        <button class="module-card" data-open="collabScreen">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m-3-3h6"/></svg></span>
+          <strong>School<br>Collaborations</strong>
+          <span class="card-desc">Explore opportunities to work together with Sharda.</span>
+          <span class="card-arrow">Explore <b>↗</b></span>
+        </button>
+        <button class="module-card" data-open="outreachScreen">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3m-3 3h7"/></svg></span>
+          <strong>Other Outreach<br>Activities</strong>
+          <span class="card-desc">Find workshops, events and engagement initiatives.</span>
+          <span class="card-arrow">Explore <b>↗</b></span>
+        </button>
+      </div>
+      <div class="home-footer"><span>SHARDA UNIVERSITY</span><span>LEARN · DISCOVER · COLLABORATE</span><span>01 / 05</span></div>
+    </section>
+
+    <section class="screen sub-screen" id="assessmentScreen">
+      <button class="back-btn" data-home>← <span>Back to home</span></button>
+      <div class="section-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> FREE CAREER GUIDANCE INITIATIVE</div>
+        <h2>Bring career clarity<br><span>to your students.</span></h2>
+        <p>Sharda University offers psychometric assessment and career guidance for students of Classes IX–XII.</p>
+      </div>
+      <div class="assessment-layout">
+        <div class="info-panel">
+          <div class="info-symbol">✳</div>
+          <h3>Understand potential.<br>Discover possibilities.</h3>
+          <p>Help students make informed academic and career choices through structured assessment and expert guidance.</p>
+          <div class="class-pills"><span>CLASSES IX–X</span><b>STREAM SELECTION</b></div>
+          <div class="class-pills"><span>CLASSES XI–XII</span><b>CAREER CLUSTER</b></div>
+          <div class="info-bottom">ASSESSMENT · REPORT · GUIDANCE</div>
+        </div>
+        <form class="registration-card" id="registrationForm">
+          <div class="form-title"><div><span class="mini-label">SCHOOL REGISTRATION</span><h3>Register your interest</h3></div><span class="step-count">01 <i>/</i> 01</span></div>
+          <label for="coordinator">Coordinator / Counsellor Name <em>*</em></label>
+          <input id="coordinator" name="coordinator" type="text" placeholder="Enter your full name" maxlength="100" required autocomplete="name">
+          <label for="school">School Name <em>*</em></label>
+          <input id="school" name="school" type="text" placeholder="Enter school name" maxlength="160" required>
+          <div class="two-col">
+            <div><label for="phone">Contact Number <em>*</em></label><input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
+            <div><label for="students">Expected Students</label><input id="students" name="students" type="number" min="1" max="10000" placeholder="Approx. count"></div>
+          </div>
+          <label for="preferredDate">Preferred Assessment Date <em>*</em></label>
+          <input id="preferredDate" name="preferredDate" type="date" required>
+          <label for="notes">Additional Note <span class="optional">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="Any timing, class or coordination details?"></textarea>
+          <label class="consent"><input type="checkbox" id="consent" required><span>I agree to be contacted by Sharda University regarding this school assessment request.</span></label>
+          <div class="form-error" id="formError" role="alert"></div>
+          <button class="submit-btn" type="submit" id="submitBtn">SUBMIT SCHOOL INTEREST <span>↗</span></button>
+          <p class="form-footnote">Your preferred date is a request, not a confirmed booking. Our team will contact you to finalise the schedule.</p>
+          <input class="honey" id="website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </form>
+      </div>
+      <div class="sub-footer"><span>SHARDA UNIVERSITY · GREATER NOIDA</span><span>WE'LL BE IN TOUCH TO CONFIRM YOUR DATE</span></div>
+    </section>
+
+    <section class="screen sub-screen simple-screen" id="campusScreen">
+      <button class="back-btn" data-home>← <span>Back to home</span></button>
+      <div class="simple-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> EXPERIENCE SHARDA</div>
+        <h2>Discover a campus<br><span>full of possibilities.</span></h2>
+        <p>Bring your students to experience the Sharda University campus, interact with our academic community and explore learning beyond the classroom.</p>
+        <div class="feature-strip"><div><b>01</b><strong>Campus Tours</strong><small>Explore our learning spaces and facilities.</small></div><div><b>02</b><strong>Academic Exposure</strong><small>Discover schools, programmes and labs.</small></div><div><b>03</b><strong>Student Experience</strong><small>Get a glimpse of university life.</small></div></div>
+        <div class="contact-note">INTERESTED IN A CAMPUS VISIT? <a href="mailto:career.test@sharda.ac.in?subject=School%20Campus%20Visit%20Enquiry">Connect with our team ↗</a></div>
+      </div>
+      <div class="sub-footer"><span>SHARDA UNIVERSITY · GREATER NOIDA</span><span>LEARN · DISCOVER · COLLABORATE</span></div>
+    </section>
+
+    <section class="screen sub-screen simple-screen" id="collabScreen">
+      <button class="back-btn" data-home>← <span>Back to home</span></button>
+      <div class="simple-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> STRONGER TOGETHER</div>
+        <h2>Let's create<br><span>impact together.</span></h2>
+        <p>Explore meaningful school–university engagement opportunities that connect students with knowledge, experiences and future pathways.</p>
+        <div class="feature-strip"><div><b>01</b><strong>Academic Engagement</strong><small>Subject interactions and expert-led sessions.</small></div><div><b>02</b><strong>Career Readiness</strong><small>Career awareness and guidance activities.</small></div><div><b>03</b><strong>Joint Initiatives</strong><small>Build sustained school–university connections.</small></div></div>
+        <div class="contact-note">HAVE A COLLABORATION IDEA? <a href="mailto:career.test@sharda.ac.in?subject=School%20Collaboration%20Enquiry">Connect with our team ↗</a></div>
+      </div>
+      <div class="sub-footer"><span>SHARDA UNIVERSITY · GREATER NOIDA</span><span>LEARN · DISCOVER · COLLABORATE</span></div>
+    </section>
+
+    <section class="screen sub-screen simple-screen" id="outreachScreen">
+      <button class="back-btn" data-home>← <span>Back to home</span></button>
+      <div class="simple-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> BE A PART OF THE EXPERIENCE</div>
+        <h2>More ways to<br><span>connect and grow.</span></h2>
+        <p>Engage with Sharda University through learning experiences and outreach programmes designed to inspire curiosity and broaden student horizons.</p>
+        <div class="feature-strip"><div><b>01</b><strong>Expert Workshops</strong><small>Interactive sessions led by subject experts.</small></div><div><b>02</b><strong>Student Events</strong><small>Participate in university-led activities.</small></div><div><b>03</b><strong>Career Sessions</strong><small>Explore emerging fields and opportunities.</small></div></div>
+        <div class="contact-note">WANT TO KNOW ABOUT UPCOMING ACTIVITIES? <a href="mailto:career.test@sharda.ac.in?subject=Outreach%20Activities%20Enquiry">Connect with our team ↗</a></div>
+      </div>
+      <div class="sub-footer"><span>SHARDA UNIVERSITY · GREATER NOIDA</span><span>LEARN · DISCOVER · COLLABORATE</span></div>
+    </section>
+
+    <section class="screen success-screen" id="successScreen">
+      <div class="success-orbit"><div>✓</div></div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> RESPONSE RECEIVED</div>
+      <h2>Thank you for<br><span>connecting with us.</span></h2>
+      <p>Your school's preferred assessment date has been recorded as a request. The Sharda University team will contact you to discuss availability and confirm the schedule.</p>
+      <button class="submit-btn success-home" data-home>RETURN TO HOME <span>↗</span></button>
+      <small class="success-signoff">SHARDA UNIVERSITY · GREATER NOIDA</small>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

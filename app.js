@@ -1,0 +1,97 @@
+/*
+ * Sharda University School Connect Portal
+ * Add your deployed Google Apps Script Web App URL below.
+ */
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const screens = [...document.querySelectorAll(".screen")];
+const form = document.getElementById("registrationForm");
+const submitBtn = document.getElementById("submitBtn");
+const formError = document.getElementById("formError");
+const dateInput = document.getElementById("preferredDate");
+const toast = document.getElementById("toast");
+
+function showScreen(id) {
+  screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.open)));
+document.querySelectorAll("[data-home]").forEach(btn => btn.addEventListener("click", () => showScreen("homeScreen")));
+document.getElementById("brandHome").addEventListener("click", e => { e.preventDefault(); showScreen("homeScreen"); });
+
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+dateInput.min = localToday;
+
+document.getElementById("phone").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0,10);
+});
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  formError.textContent = "";
+
+  if (!form.reportValidity()) return;
+  if (document.getElementById("website").value) return;
+  if (!/^[6-9]\d{9}$/.test(document.getElementById("phone").value)) {
+    formError.textContent = "Please enter a valid 10-digit Indian mobile number.";
+    return;
+  }
+  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+    formError.textContent = "The registration system is not connected yet. Please contact the event team.";
+    return;
+  }
+
+  const payload = {
+    coordinator: document.getElementById("coordinator").value.trim(),
+    school: document.getElementById("school").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    students: document.getElementById("students").value,
+    preferredDate: dateInput.value,
+    notes: document.getElementById("notes").value.trim(),
+    consent: document.getElementById("consent").checked,
+    source: "School Coordinators & Counsellors Meet 2026"
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = "SUBMITTING REQUEST <span>…</span>";
+  try {
+    // Apps Script accepts a simple text/plain POST from the GitHub Pages origin.
+    // no-cors mode intentionally hides the response; the Apps Script writes to Sheets.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    form.reset();
+    dateInput.min = localToday;
+    showScreen("successScreen");
+  } catch (err) {
+    formError.textContent = "We couldn't send your request. Please check the internet connection and try again.";
+    showToast("Submission could not be sent. Please try again.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'SUBMIT SCHOOL INTEREST <span>↗</span>';
+  }
+});
+
+// Kiosk behaviour: return to home after inactivity, but never interrupt a form in progress.
+let inactivityTimer;
+const INACTIVITY_MS = 60000;
+function resetInactivity() {
+  clearTimeout(inactivityTimer);
+  inactivityTimer = setTimeout(() => {
+    if (document.activeElement && form.contains(document.activeElement)) return resetInactivity();
+    if (document.getElementById("homeScreen").classList.contains("active")) return resetInactivity();
+    showScreen("homeScreen");
+  }, INACTIVITY_MS);
+}
+["pointerdown","pointermove","keydown","touchstart"].forEach(evt => document.addEventListener(evt, resetInactivity, { passive: true }));
+resetInactivity();
