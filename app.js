@@ -903,14 +903,22 @@ const shardaPathways = {
   }
 };
 
-/* =========================================================
-   CAREER 2035 — STREAMS, CAREERS & SHARDA ROADMAP
-   ========================================================= */
+/* 
+/* ============================================================
+   SHARDA UNIVERSITY — CAREER 2035
+   Fresh, self-contained career exploration module
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. CAREER DATA
+   ------------------------------------------------------------ */
 
 const career2035Data = {
+
   pcm: {
     title: "Science — PCM",
-    description: "Explore careers in engineering, computing, physical sciences and emerging technologies.",
+    description: "Explore engineering, computing, physical sciences and emerging technologies.",
     established: [
       ["Computer Science & Engineering", "Build software, intelligent systems and digital technologies."],
       ["Mechanical Engineering", "Design machines, products, vehicles and industrial systems."],
@@ -918,7 +926,7 @@ const career2035Data = {
       ["Electrical & Electronics Engineering", "Work with electrical systems, electronics and energy technologies."],
       ["Electronics & Communication Engineering", "Explore communication systems, robotics and semiconductor technologies."],
       ["Architecture", "Explore the design of buildings, spaces and the built environment."],
-      ["Physics & Applied Sciences", "Explore scientific research, computational physics and advanced technologies."]
+      ["Physics & Applied Sciences", "Explore scientific research and advanced technologies."]
     ],
     emerging: [
       ["AI/ML Engineer", "Develop intelligent systems that learn from data."],
@@ -932,7 +940,7 @@ const career2035Data = {
 
   pcb: {
     title: "Science — PCB",
-    description: "Explore careers connecting biology, healthcare, biotechnology and computational sciences.",
+    description: "Explore healthcare, biotechnology, life sciences and computational biology.",
     established: [
       ["Medicine", "Study human health, diagnosis and medical treatment."],
       ["Dental Sciences", "Explore oral healthcare and dental practice."],
@@ -940,7 +948,7 @@ const career2035Data = {
       ["Pharmacy", "Explore medicines, pharmaceutical sciences and drug development."],
       ["Physiotherapy", "Work in physical rehabilitation and movement sciences."],
       ["Nursing", "Build a career in patient care and healthcare services."],
-      ["Microbiology & Life Sciences", "Study microorganisms, biological systems and laboratory sciences."],
+      ["Microbiology & Life Sciences", "Study microorganisms and biological systems."],
       ["Food Science & Technology", "Explore food processing, nutrition, quality and safety."]
     ],
     emerging: [
@@ -955,14 +963,14 @@ const career2035Data = {
 
   commerce: {
     title: "Commerce",
-    description: "Explore careers in business, finance, management, analytics and digital enterprise.",
+    description: "Explore business, finance, management, analytics and digital enterprise.",
     established: [
       ["Chartered Accountancy & Accounting", "Explore accounting, auditing, taxation and financial reporting."],
       ["Business Administration", "Develop management, leadership and business skills."],
       ["Economics", "Understand markets, economic systems and policy."],
       ["Finance & Banking", "Explore financial services, investment and banking."],
       ["Marketing & Management", "Build brands, understand customers and manage organisations."],
-      ["Healthcare & Hospital Administration", "Explore management and administration in healthcare."],
+      ["Healthcare & Hospital Administration", "Explore management in healthcare."],
       ["Operations & Supply Chain", "Manage logistics, operations and supply networks."]
     ],
     emerging: [
@@ -977,7 +985,7 @@ const career2035Data = {
 
   humanities: {
     title: "Humanities & Social Sciences",
-    description: "Explore careers in human behaviour, law, communication, design, society and public policy.",
+    description: "Explore human behaviour, law, communication, design, society and public policy.",
     established: [
       ["Psychology", "Understand human behaviour, cognition and mental processes."],
       ["Law", "Explore legal systems, justice and professional legal practice."],
@@ -999,9 +1007,9 @@ const career2035Data = {
 };
 
 
-/* ---------------------------------------------------------
-   HELPER: SAFELY DISPLAY TEXT
-   --------------------------------------------------------- */
+/* ------------------------------------------------------------
+   2. SAFE TEXT DISPLAY
+   ------------------------------------------------------------ */
 
 function career2035Escape(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -1014,11 +1022,45 @@ function career2035Escape(value) {
 }
 
 
-/* ---------------------------------------------------------
-   RESET CAREER SCREEN
-   --------------------------------------------------------- */
+/* ------------------------------------------------------------
+   3. PROGRAMME NAME MATCHING
+   ------------------------------------------------------------ */
+
+const career2035ProgrammeAliases = {
+  "Electrical & Electronics Engineering": "AI Semiconductor & Chip Engineer",
+  "Electronics & Communication Engineering": "AI Semiconductor & Chip Engineer",
+  "AI/ML Engineer": "AI / Machine Learning Engineer",
+  "Chartered Accountancy & Accounting": "Chartered Accountancy",
+  "Microbiology & Life Sciences": "Biotechnology",
+  "Nursing": "Physiotherapy",
+  "Healthcare & Hospital Administration": "Business Administration",
+  "Operations & Supply Chain": "Business Administration",
+  "English & Literature": "Journalism & Mass Communication",
+  "Sociology & Social Sciences": "Political Science & International Relations"
+};
+
+function getCareerPathway(careerName) {
+  const direct = shardaPathways[careerName];
+
+  if (direct) return direct;
+
+  const alias = career2035ProgrammeAliases[careerName];
+
+  if (alias && shardaPathways[alias]) {
+    return shardaPathways[alias];
+  }
+
+  return { ug: [], pg: [] };
+}
+
+
+/* ------------------------------------------------------------
+   4. RESET CAREER SCREEN
+   ------------------------------------------------------------ */
 
 function resetCareer2035() {
+  closeCareerRoadmap();
+
   const options = document.getElementById("careerOptionsArea");
   const roadmap = document.getElementById("careerRoadmapArea");
 
@@ -1033,61 +1075,91 @@ function resetCareer2035() {
 }
 
 
-/* ---------------------------------------------------------
-   CREATE CAREER OPTION BUTTONS
-   --------------------------------------------------------- */
+/* ------------------------------------------------------------
+   5. CREATE CAREER BUTTON
+   ------------------------------------------------------------ */
 
 function createCareerButton(career, category) {
   const button = document.createElement("button");
 
   button.type = "button";
   button.className = "career-role-button";
+
+  const name = career[0];
+  const description = career[1];
+
   button.innerHTML = `
-    <span class="career-role-name">${career2035Escape(career[0])}</span>
-    <span class="career-role-description">${career2035Escape(career[1])}</span>
-    <span class="career-role-arrow">EXPLORE PATHWAY ↗</span>
+    <span class="career-role-name">
+      ${career2035Escape(name)}
+    </span>
+
+    <span class="career-role-description">
+      ${career2035Escape(description)}
+    </span>
+
+    <span class="career-role-arrow">
+      EXPLORE PATHWAY ↗
+    </span>
+
+    ${category === "emerging"
+      ? `<span class="career-ai-tag">EMERGING / AI FRONTIER</span>`
+      : ""}
   `;
 
   if (category === "emerging") {
     button.classList.add("emerging-role");
-    button.innerHTML += `<span class="career-ai-tag">EMERGING / AI FRONTIER</span>`;
   }
 
   button.addEventListener("click", () => {
-    document.querySelectorAll("#career2035Screen .career-role-button")
-      .forEach(item => item.classList.remove("active"));
+
+    document.querySelectorAll(
+      "#career2035Screen .career-role-button"
+    ).forEach(item => item.classList.remove("active"));
 
     button.classList.add("active");
-    showCareerRoadmap(career[0], career[1]);
+
+    showCareerRoadmap(name, description);
   });
 
   return button;
 }
 
 
-/* ---------------------------------------------------------
-   SELECT A STREAM
-   --------------------------------------------------------- */
+/* ------------------------------------------------------------
+   6. SELECT A STREAM
+   ------------------------------------------------------------ */
 
 function selectCareerStream(stream) {
+
   const data = career2035Data[stream];
+
   if (!data) return;
+
+  closeCareerRoadmap();
 
   const options = document.getElementById("careerOptionsArea");
   const roadmap = document.getElementById("careerRoadmapArea");
 
-  if (!options || !roadmap) return;
+  const establishedContainer = document.getElementById("establishedCareers");
+  const emergingContainer = document.getElementById("emergingCareers");
+
+  if (!options || !roadmap || !establishedContainer || !emergingContainer) {
+    console.error("Career 2035: Required HTML containers are missing.");
+    return;
+  }
 
   document.querySelectorAll("#career2035Screen .career-stream-node")
     .forEach(button => {
-      button.classList.toggle("active", button.dataset.stream === stream);
+      button.classList.toggle(
+        "active",
+        button.dataset.stream === stream
+      );
     });
 
   document.getElementById("careerStreamTitle").textContent = data.title;
-  document.getElementById("careerStreamDescription").textContent = data.description;
 
-  const establishedContainer = document.getElementById("establishedCareers");
-  const emergingContainer = document.getElementById("emergingCareers");
+  document.getElementById("careerStreamDescription").textContent =
+    data.description;
 
   establishedContainer.innerHTML = "";
   emergingContainer.innerHTML = "";
@@ -1107,180 +1179,288 @@ function selectCareerStream(stream) {
   options.style.display = "block";
   roadmap.style.display = "none";
 
-  options.scrollIntoView({ behavior: "smooth", block: "start" });
+  options.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 
-/* ---------------------------------------------------------
-   DISPLAY CAREER ROADMAP
-   --------------------------------------------------------- */
-
-
+/* ------------------------------------------------------------
+   7. CAREER ROADMAP POPUP
+   ------------------------------------------------------------ */
 
 function showCareerRoadmap(careerName, description) {
-    const area = document.getElementById("careerRoadmapArea");
-    if (!area) return;
 
-    const pathway = shardaPathways[careerName] || {};
-    const ugCourses = pathway.ug || [];
-    const pgCourses = pathway.pg || [];
+  closeCareerRoadmap();
 
-    const escape = (value) =>
-        career2035Escape(String(value ?? ""));
+  const pathway = getCareerPathway(careerName);
 
-    const renderList = (items, fallback) => {
-        const list = items.length ? items : [fallback];
+  const ugCourses = pathway.ug || [];
+  const pgCourses = pathway.pg || [];
 
-        return `
-            <ul class="roadmap-course-list">
-                ${list.map(item => `
-                    <li>${escape(item)}</li>
-                `).join("")}
-            </ul>
-        `;
-    };
+  const renderList = (items, fallback) => {
 
-    area.innerHTML = `
-        <div class="roadmap-modal-backdrop"
-             onclick="closeCareerRoadmap()">
+    const list = items.length ? items : [fallback];
 
-            <div class="roadmap-modal"
-                 onclick="event.stopPropagation()">
-
-                <div class="roadmap-modal-header">
-                    <div>
-                        <span class="roadmap-modal-eyebrow">
-                            SHARDA UNIVERSITY · CAREER 2035
-                        </span>
-                        <h2>${escape(careerName)}</h2>
-                        <p>Your pathway from school to a future career</p>
-                    </div>
-
-                    <button class="roadmap-modal-close"
-                            onclick="closeCareerRoadmap()"
-                            aria-label="Close roadmap">
-                        &times;
-                    </button>
-                </div>
-
-                <div class="roadmap-modal-body">
-
-                    <section class="roadmap-modal-step">
-                        <div class="roadmap-modal-number">01</div>
-                        <div class="roadmap-modal-content">
-                            <span class="roadmap-step-label">
-                                SCHOOL FOUNDATION
-                            </span>
-                            <h3>Build Your Foundation</h3>
-                            <p>${escape(description || "Explore the subjects and concepts that build the foundation for this career.")}</p>
-                            <p>Focus on relevant Class XI–XII subjects, conceptual understanding, analytical thinking and communication skills.</p>
-                        </div>
-                    </section>
-
-                    <section class="roadmap-modal-step">
-                        <div class="roadmap-modal-number">02</div>
-                        <div class="roadmap-modal-content">
-                            <span class="roadmap-step-label">
-                                UNDERGRADUATE PATHWAY
-                            </span>
-                            <h3>Explore Sharda University Programmes</h3>
-                            <p>Relevant undergraduate programmes offered by Sharda University:</p>
-                            ${renderList(
-                                ugCourses,
-                                "Please contact Sharda University for relevant undergraduate programme options."
-                            )}
-                        </div>
-                    </section>
-
-                    <section class="roadmap-modal-step">
-                        <div class="roadmap-modal-number">03</div>
-                        <div class="roadmap-modal-content">
-                            <span class="roadmap-step-label">
-                                HIGHER STUDIES & SPECIALISATION
-                            </span>
-                            <h3>Build Advanced Expertise</h3>
-                            <p>Possible postgraduate programmes at Sharda University:</p>
-                            ${renderList(
-                                pgCourses,
-                                "Explore relevant postgraduate options as you develop your area of specialisation."
-                            )}
-                        </div>
-                    </section>
-
-                    <section class="roadmap-modal-step">
-                        <div class="roadmap-modal-number">04</div>
-                        <div class="roadmap-modal-content">
-                            <span class="roadmap-step-label">
-                                SKILLS TO DEVELOP
-                            </span>
-                            <h3>Prepare for the Future</h3>
-                            ${renderList([
-                                "Critical thinking and problem solving",
-                                "Digital and AI literacy",
-                                "Communication and collaboration",
-                                "Research, creativity and adaptability"
-                            ], "")}
-                        </div>
-                    </section>
-
-                    <section class="roadmap-modal-step">
-                        <div class="roadmap-modal-number">05</div>
-                        <div class="roadmap-modal-content">
-                            <span class="roadmap-step-label">
-                                POTENTIAL CAREER ROLES
-                            </span>
-                            <h3>Where This Pathway Can Lead</h3>
-                            <p>Explore professional roles related to ${escape(careerName)}.</p>
-                            <p class="roadmap-modal-note">
-                                Actual opportunities depend on your qualifications,
-                                skills and experience. Emerging roles may evolve
-                                as technology and industries change.
-                            </p>
-                        </div>
-                    </section>
-
-                </div>
-
-                <div class="roadmap-modal-footer">
-                    <span>YOUR CAREER. YOUR FUTURE.</span>
-                    <button onclick="closeCareerRoadmap()">
-                        CLOSE ROADMAP
-                    </button>
-                </div>
-
-            </div>
-        </div>
+    return `
+      <ul class="roadmap-course-list">
+        ${list.map(item => `
+          <li>${career2035Escape(item)}</li>
+        `).join("")}
+      </ul>
     `;
+  };
 
-    area.classList.add("roadmap-modal-open");
-    document.body.classList.add("roadmap-modal-active");
+  const popup = document.createElement("div");
+
+  popup.className = "roadmap-modal-backdrop";
+
+  popup.innerHTML = `
+
+    <div class="roadmap-modal">
+
+      <header class="roadmap-modal-header">
+
+        <div>
+          <span class="roadmap-modal-eyebrow">
+            SHARDA UNIVERSITY · CAREER 2035
+          </span>
+
+          <h2>${career2035Escape(careerName)}</h2>
+
+          <p>Your pathway from school to a future career</p>
+        </div>
+
+        <button
+          type="button"
+          class="roadmap-modal-close"
+          aria-label="Close roadmap">
+          &times;
+        </button>
+
+      </header>
+
+
+      <main class="roadmap-modal-body">
+
+        <section class="roadmap-modal-step">
+
+          <div class="roadmap-modal-number">01</div>
+
+          <div class="roadmap-modal-content">
+
+            <span class="roadmap-step-label">
+              SCHOOL FOUNDATION
+            </span>
+
+            <h3>Build Your Foundation</h3>
+
+            <p>${career2035Escape(description)}</p>
+
+            <p>
+              Focus on relevant Class XI–XII subjects,
+              conceptual understanding, analytical thinking
+              and communication skills.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <section class="roadmap-modal-step">
+
+          <div class="roadmap-modal-number">02</div>
+
+          <div class="roadmap-modal-content">
+
+            <span class="roadmap-step-label">
+              UNDERGRADUATE PATHWAY
+            </span>
+
+            <h3>Explore Sharda University Programmes</h3>
+
+            <p>Relevant undergraduate programmes:</p>
+
+            ${renderList(
+              ugCourses,
+              "Please contact Sharda University for relevant programme options."
+            )}
+
+          </div>
+
+        </section>
+
+
+        <section class="roadmap-modal-step">
+
+          <div class="roadmap-modal-number">03</div>
+
+          <div class="roadmap-modal-content">
+
+            <span class="roadmap-step-label">
+              HIGHER STUDIES & SPECIALISATION
+            </span>
+
+            <h3>Build Advanced Expertise</h3>
+
+            <p>Possible postgraduate programmes:</p>
+
+            ${renderList(
+              pgCourses,
+              "Explore postgraduate options in your chosen specialisation."
+            )}
+
+          </div>
+
+        </section>
+
+
+        <section class="roadmap-modal-step">
+
+          <div class="roadmap-modal-number">04</div>
+
+          <div class="roadmap-modal-content">
+
+            <span class="roadmap-step-label">
+              SKILLS TO DEVELOP
+            </span>
+
+            <h3>Prepare for the Future</h3>
+
+            ${renderList([
+              "Critical thinking and problem solving",
+              "Digital and AI literacy",
+              "Communication and collaboration",
+              "Research, creativity and adaptability"
+            ], "")}
+
+          </div>
+
+        </section>
+
+
+        <section class="roadmap-modal-step">
+
+          <div class="roadmap-modal-number">05</div>
+
+          <div class="roadmap-modal-content">
+
+            <span class="roadmap-step-label">
+              POTENTIAL CAREER ROLES
+            </span>
+
+            <h3>Where This Pathway Can Lead</h3>
+
+            <p>
+              Potential professional pathway:
+              <strong>${career2035Escape(careerName)}</strong>
+            </p>
+
+            <p class="roadmap-modal-note">
+              Actual opportunities depend on qualifications,
+              skills and experience. Emerging roles may evolve
+              as industries and technologies change.
+            </p>
+
+          </div>
+
+        </section>
+
+      </main>
+
+
+      <footer class="roadmap-modal-footer">
+
+        <span>YOUR CAREER. YOUR FUTURE.</span>
+
+        <button type="button" class="roadmap-close-footer">
+          CLOSE ROADMAP
+        </button>
+
+      </footer>
+
+    </div>
+  `;
+
+
+  // Add popup directly to the document body.
+  document.body.appendChild(popup);
+
+  document.body.classList.add("roadmap-modal-active");
+
+
+  // Clicking inside the roadmap must not close it.
+  popup.querySelector(".roadmap-modal").addEventListener(
+    "click",
+    event => event.stopPropagation()
+  );
+
+
+  // Close interactions.
+  popup.addEventListener("click", closeCareerRoadmap);
+
+  popup.querySelector(".roadmap-modal-close")
+    .addEventListener("click", closeCareerRoadmap);
+
+  popup.querySelector(".roadmap-close-footer")
+    .addEventListener("click", closeCareerRoadmap);
+
+
+  // Escape key support.
+  document.addEventListener("keydown", handleRoadmapEscape);
+}
+
+
+/* ------------------------------------------------------------
+   8. CLOSE ROADMAP
+   ------------------------------------------------------------ */
+
+function handleRoadmapEscape(event) {
+  if (event.key === "Escape") {
+    closeCareerRoadmap();
+  }
 }
 
 function closeCareerRoadmap() {
-    const area = document.getElementById("careerRoadmapArea");
-    if (!area) return;
 
-    area.classList.remove("roadmap-modal-open");
-    document.body.classList.remove("roadmap-modal-active");
-    area.innerHTML = "";
+  const popup = document.querySelector(
+    "body > .roadmap-modal-backdrop"
+  );
+
+  if (popup) {
+    popup.remove();
+  }
+
+  document.body.classList.remove("roadmap-modal-active");
+
+  document.removeEventListener(
+    "keydown",
+    handleRoadmapEscape
+  );
 }
 
 
-/* ---------------------------------------------------------
-   CONNECT STREAM BUTTONS
-   --------------------------------------------------------- */
+/* ------------------------------------------------------------
+   9. CONNECT STREAM BUTTONS
+   ------------------------------------------------------------ */
 
-document.querySelectorAll("#career2035Screen .career-stream-node")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      selectCareerStream(button.dataset.stream);
-    });
+document.querySelectorAll(
+  "#career2035Screen .career-stream-node"
+).forEach(button => {
+
+  button.addEventListener("click", () => {
+    selectCareerStream(button.dataset.stream);
   });
 
+});
 
-/* ---------------------------------------------------------
-   INITIAL STATE
-   --------------------------------------------------------- */
+
+/* ------------------------------------------------------------
+   10. INITIALISE
+   ------------------------------------------------------------ */
 
 resetCareer2035();
 
+console.log("Sharda Career 2035 module loaded successfully.");
