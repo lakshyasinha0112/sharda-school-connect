@@ -312,303 +312,917 @@ function resetInactivity() {
 
 resetInactivity();
 
+
 // =========================================
-// CAREER 2035 — STREAM → CAREER → ROADMAP
-// Pre-built data. No API required.
+// SHARDA UNIVERSITY — PROGRAMME MAPPING
+// Only programmes from the supplied catalogue
 // =========================================
 
-const careerData = {
+const shardaPathways = {
+
+  // SCIENCE — PCM
+  "Computer Science & Engineering": {
+    ug: [
+      "B.Tech Computer Science Engineering (CSE)",
+      "B.Tech (CSE) – Full Stack Development",
+      "B.Tech (CSE) – Artificial Intelligence & Machine Learning",
+      "B.Tech (CSE) – Artificial Intelligence & Data Science",
+      "B.Tech Information Technology (IT)"
+    ],
+    pg: [
+      "MCA",
+      "MCA – AI & ML",
+      "M.Sc Computer Science",
+      "M.Tech (CSE) – Software Engineering",
+      "M.Tech (CSE) – Data Science"
+    ]
+  },
+
+  "Mechanical Engineering": {
+    ug: [
+      "B.Tech Mechanical Engineering",
+      "B.Tech (ME) – Mechatronics",
+      "B.Tech (ME) – Advanced Electric Vehicles"
+    ],
+    pg: ["M.Tech Mechanical Engineering"]
+  },
+
+  "Civil Engineering": {
+    ug: ["B.Tech Civil Engineering"],
+    pg: [
+      "M.Tech Civil Engineering – Structural Engineering",
+      "M.Tech Civil Engineering – Environmental Engineering",
+      "M.Tech Civil Engineering – Construction Management",
+      "M.Tech Civil Engineering – Geotechnical & Earthquake Engineering"
+    ]
+  },
+
+  "Architecture": {
+    ug: [],
+    pg: []
+  },
+
+  "Physics & Applied Sciences": {
+    ug: [
+      "B.Sc Physics",
+      "B.Sc Physics – Minor in AI-based Computational Physics",
+      "B.Sc Physics – Minor in Renewable Energy"
+    ],
+    pg: [
+      "M.Sc Physics",
+      "MS Quantum Computing"
+    ]
+  },
+
+  "AI / Machine Learning Engineer": {
+    ug: [
+      "B.Tech (CSE) – Artificial Intelligence & Machine Learning",
+      "B.Tech (CSE) – Artificial Intelligence & Data Science",
+      "B.Tech Electronics & Computer Engineering – AI and Machine Learning",
+      "BCA – Artificial Intelligence and Machine Learning",
+      "B.Sc Computer Science – Artificial Intelligence and Machine Learning"
+    ],
+    pg: [
+      "MCA – AI & ML",
+      "MCA – Data Engineering & AI",
+      "M.Sc Computer Science (AI & ML)",
+      "M.Sc Data Engineering & AI"
+    ]
+  },
+
+  "Generative AI Engineer": {
+    ug: [
+      "B.Tech (CSE) – Artificial Intelligence & Machine Learning",
+      "B.Tech (CSE) – Artificial Intelligence & Data Science",
+      "BCA – Artificial Intelligence and Machine Learning",
+      "B.Sc Computer Science – Artificial Intelligence and Machine Learning"
+    ],
+    pg: [
+      "MCA – AI & ML",
+      "MCA – Data Engineering & AI",
+      "M.Sc Computer Science (AI & ML)"
+    ]
+  },
+
+  "Robotics & Autonomous Systems Engineer": {
+    ug: [
+      "B.Tech (ECE) – Robotics & Automation",
+      "B.Tech Mechanical Engineering – Mechatronics",
+      "B.Tech Electronics & Computer Engineering",
+      "B.Tech (CSE) – Artificial Intelligence & Machine Learning"
+    ],
+    pg: [
+      "M.Tech (EEE) – Industrial Automation",
+      "M.Tech (EEE) – Instrumentation & Control"
+    ]
+  },
+
+  "Quantum Computing Specialist": {
+    ug: [
+      "B.Sc Physics",
+      "B.Sc Mathematics",
+      "B.Tech Computer Science Engineering",
+      "B.Sc Computer Science"
+    ],
+    pg: [
+      "MS Quantum Computing",
+      "M.Sc Physics",
+      "M.Sc Mathematics"
+    ]
+  },
+
+  "AI Semiconductor & Chip Engineer": {
+    ug: [
+      "B.Tech Electronics & Communication Engineering",
+      "B.Tech (ECE) – VLSI Design & Technology",
+      "B.Tech (ECE) – Semiconductor Design",
+      "B.Tech Electrical and Electronics Engineering"
+    ],
+    pg: [
+      "M.Tech (ECE) – VLSI Technology",
+      "M.Tech (EEE) – Instrumentation & Control"
+    ]
+  },
+
+  "Cybersecurity & AI Security Specialist": {
+    ug: [
+      "B.Tech (CSE) – Cyber Security & Forensic",
+      "BCA – Specialization in Cyber Security",
+      "B.Sc Computer Science – Cyber Security",
+      "B.Tech Information Technology"
+    ],
+    pg: [
+      "MCA – Cyber Security",
+      "M.Sc Cyber Security",
+      "M.Tech (CSE) – Networking & Cyber Security"
+    ]
+  },
+
+  // SCIENCE — PCB
+  "Medicine": {
+    ug: ["Bachelor of Medicine & Bachelor of Surgery (MBBS)"],
+    pg: [
+      "MD – General Medicine",
+      "MD – Paediatrics",
+      "MD – Dermatology",
+      "MD – Pathology",
+      "MS – General Surgery",
+      "MS – Orthopaedics"
+    ]
+  },
+
+  "Dental Sciences": {
+    ug: ["Bachelor of Dental Surgery (BDS)"],
+    pg: [
+      "MDS – Orthodontics & Dentofacial Orthopaedics",
+      "MDS – Oral & Maxillofacial Surgery",
+      "MDS – Conservative Dentistry & Endodontics",
+      "MDS – Prosthodontics"
+    ]
+  },
+
+  "Biotechnology": {
+    ug: [
+      "B.Tech Biotechnology",
+      "B.Tech Biotechnology – Genetic Engineering",
+      "B.Tech Biotechnology – Stem Cell & Tissue Engineering",
+      "B.Tech Biotechnology – Agricultural & Plant Biotechnology",
+      "B.Tech Biotechnology – Computational Biology",
+      "B.Sc Biotechnology",
+      "B.Sc Biochemistry",
+      "B.Sc Microbiology"
+    ],
+    pg: [
+      "M.Sc Biotechnology",
+      "M.Sc Bioinformatics & Biotechnology",
+      "M.Tech Biotechnology – Genetic Engineering",
+      "M.Tech Biotechnology – Bio-Engineering & Bio-Informatics"
+    ]
+  },
+
+  "Pharmacy": {
+    ug: [
+      "Bachelor of Pharmacy (B.Pharma)",
+      "Diploma in Pharmacy (D.Pharma)"
+    ],
+    pg: ["M Pharm – Pharmaceutics"]
+  },
+
+  "Physiotherapy": {
+    ug: ["Bachelor of Physiotherapy (BPT)"],
+    pg: [
+      "Master of Physiotherapy (MPT) – Orthopaedics",
+      "Master of Physiotherapy (MPT) – Neurology",
+      "Master of Physiotherapy (MPT) – CardioPulmonary",
+      "Master of Physiotherapy (MPT) – Sports"
+    ]
+  },
+
+  "Computational Biologist": {
+    ug: [
+      "B.Tech Biotechnology – Computational Biology",
+      "B.Sc Biotechnology",
+      "B.Sc Computer Science",
+      "B.Sc Data Science & Analytics"
+    ],
+    pg: [
+      "M.Sc Bioinformatics & Biotechnology",
+      "M.Tech Biotechnology – Bio-Engineering & Bio-Informatics",
+      "M.Sc Biotechnology",
+      "M.Sc Data Science & Analytics"
+    ]
+  },
+
+  "Bioinformatics Scientist": {
+    ug: [
+      "B.Tech Biotechnology – Computational Biology",
+      "B.Sc Biotechnology",
+      "B.Sc Computer Science",
+      "B.Sc Biochemistry"
+    ],
+    pg: [
+      "M.Sc Bioinformatics & Biotechnology",
+      "M.Tech Biotechnology – Bio-Engineering & Bio-Informatics"
+    ]
+  },
+
+  "AI Drug Discovery Researcher": {
+    ug: [
+      "B.Tech Biotechnology",
+      "B.Sc Biotechnology",
+      "B.Sc Biochemistry",
+      "Bachelor of Pharmacy (B.Pharma)"
+    ],
+    pg: [
+      "M.Sc Biotechnology",
+      "M.Sc Bioinformatics & Biotechnology",
+      "M Pharm – Pharmaceutics"
+    ]
+  },
+
+  "Precision Medicine Specialist": {
+    ug: [
+      "MBBS",
+      "B.Tech Biotechnology – Genetic Engineering",
+      "B.Sc Biotechnology",
+      "B.Sc Biochemistry"
+    ],
+    pg: [
+      "M.Sc Biotechnology",
+      "M.Sc Bioinformatics & Biotechnology",
+      "MD – General Medicine"
+    ]
+  },
+
+  "Biomedical Data Scientist": {
+    ug: [
+      "B.Tech Information Technology – Medical AI & Informatics",
+      "B.Sc Data Science & Analytics",
+      "B.Sc Biotechnology",
+      "B.Sc Biochemistry"
+    ],
+    pg: [
+      "M.Sc Data Science & Analytics",
+      "M.Sc Bioinformatics & Biotechnology"
+    ]
+  },
+
+  "Neurotechnology Researcher": {
+    ug: [
+      "B.Sc Physics",
+      "B.Sc Biotechnology",
+      "B.Sc Biochemistry",
+      "B.Tech Electronics & Computer Engineering"
+    ],
+    pg: [
+      "M.Sc Biotechnology",
+      "M.Sc Physics",
+      "MS Quantum Computing"
+    ]
+  },
+
+  // COMMERCE
+  "Chartered Accountancy": {
+    ug: [
+      "B.Com",
+      "B.Com Finance & Accounting with ICA",
+      "B.Com International Accounting & Finance (ACCA, UK)"
+    ],
+    pg: ["MBA Finance"]
+  },
+
+  "Business Administration": {
+    ug: [
+      "BBA",
+      "BBA – Marketing Management",
+      "BBA – International Business",
+      "BBA – Finance",
+      "BBA – Human Resource Management",
+      "BBA – Business Analytics"
+    ],
+    pg: [
+      "MBA – Marketing Management",
+      "MBA – International Business",
+      "MBA – Finance",
+      "MBA – Business Analytics",
+      "MBA – Human Resource Management"
+    ]
+  },
+
+  "Economics": {
+    ug: [
+      "B.A. Economics",
+      "B.Com",
+      "B.Sc Mathematics",
+      "B.Sc Data Science & Analytics"
+    ],
+    pg: [
+      "M.A. Economics",
+      "M.Sc Statistics",
+      "M.Sc Mathematics"
+    ]
+  },
+
+  "Finance & Banking": {
+    ug: [
+      "B.Com",
+      "B.Com Finance & Accounting with ICA",
+      "B.Com International Accounting & Finance (ACCA, UK)",
+      "BBA – Finance",
+      "BBA – Finance & Accounting (ACCA, UK)"
+    ],
+    pg: ["MBA Finance", "MBA Business Analytics"]
+  },
+
+  "Marketing & Management": {
+    ug: [
+      "BBA – Marketing Management",
+      "BBA – International Business",
+      "BBA – Business Analytics",
+      "B.Com"
+    ],
+    pg: [
+      "MBA – Marketing Management",
+      "MBA – International Business",
+      "MBA – Dual Specialization"
+    ]
+  },
+
+  "Financial Data Scientist": {
+    ug: [
+      "B.Sc Data Science & Analytics",
+      "B.Sc Mathematics",
+      "BBA – Business Analytics",
+      "B.Com",
+      "B.A. Economics"
+    ],
+    pg: [
+      "M.Sc Data Science & Analytics",
+      "M.Sc Statistics",
+      "MBA Business Analytics"
+    ]
+  },
+
+  "FinTech Specialist": {
+    ug: [
+      "B.Tech (CSE) – AI Enabled Fintech",
+      "BBA – Finance",
+      "BBA – Business Analytics",
+      "B.Com Finance & Accounting with ICA"
+    ],
+    pg: [
+      "MBA Finance",
+      "MBA Business Analytics",
+      "MCA – AI & ML"
+    ]
+  },
+
+  "AI Risk & Compliance Analyst": {
+    ug: [
+      "BBA – Finance",
+      "BBA – Business Analytics",
+      "B.Com",
+      "B.A. Economics",
+      "BBA LL.B. (Hons.) Integrated"
+    ],
+    pg: [
+      "MBA Finance",
+      "MBA Business Analytics",
+      "LL.M – Corporate & Commercial Law"
+    ]
+  },
+
+  "AI Business Analyst": {
+    ug: [
+      "BBA – Business Analytics",
+      "B.Sc Data Science & Analytics",
+      "B.Tech (CSE) – Artificial Intelligence & Data Science",
+      "B.Com"
+    ],
+    pg: [
+      "MBA Business Analytics",
+      "M.Sc Data Science & Analytics",
+      "MCA – Data Engineering & AI"
+    ]
+  },
+
+  "AI Strategy Consultant": {
+    ug: [
+      "BBA – Business Analytics",
+      "BBA – International Business",
+      "B.A. Economics",
+      "B.Tech (CSE) – Artificial Intelligence & Data Science"
+    ],
+    pg: [
+      "MBA – Dual Specialization",
+      "MBA Business Analytics",
+      "MBA International Business"
+    ]
+  },
+
+  "Digital Banking Product Manager": {
+    ug: [
+      "B.Tech (CSE) – AI Enabled Fintech",
+      "BBA – Finance",
+      "BBA – Business Analytics",
+      "B.Com Finance & Accounting with ICA"
+    ],
+    pg: [
+      "MBA Finance",
+      "MBA Business Analytics"
+    ]
+  },
+
+  // HUMANITIES
+  "Psychology": {
+    ug: [
+      "B.A. Psychology (Hons./Research)"
+    ],
+    pg: [
+      "M.A. Applied Psychology",
+      "M.A. Clinical Psychology"
+    ]
+  },
+
+  "Law": {
+    ug: [
+      "B.A. LL.B. (Hons.) Integrated",
+      "BBA LL.B. (Hons.) Integrated"
+    ],
+    pg: [
+      "LL.M – Corporate & Commercial Law",
+      "LL.M – Human Rights Law",
+      "LL.M – International Law",
+      "LL.M – Criminal Law"
+    ]
+  },
+
+  "Journalism & Mass Communication": {
+    ug: [
+      "B.A. Journalism & Mass Communication",
+      "B.A. Film, Television & OTT Production",
+      "B.Sc Animation, VFX & Gaming Design"
+    ],
+    pg: [
+      "M.A. Journalism & Mass Communication",
+      "M.A. Advertising, Public Relations and Corporate Communication"
+    ]
+  },
+
+  "Design & Creative Arts": {
+    ug: [
+      "Bachelor of Design – Communication Design",
+      "Bachelor of Design – Interior Design",
+      "Bachelor of Design – Fashion Design",
+      "B.Sc Animation, VFX & Gaming Design"
+    ],
+    pg: [
+      "Masters in Design – Interior Design",
+      "Masters in Design – Fashion Design"
+    ]
+  },
+
+  "Political Science & International Relations": {
+    ug: [
+      "B.A. Political Science",
+      "B.A. History",
+      "B.A. Sociology",
+      "B.A. Economics"
+    ],
+    pg: [
+      "M.A. Political Science",
+      "M.A. International Relations",
+      "M.A. Modern History"
+    ]
+  },
+
+  "AI Ethics Specialist": {
+    ug: [
+      "B.A. Psychology",
+      "B.A. Political Science",
+      "B.A. Sociology",
+      "B.A. LL.B. (Hons.) Integrated"
+    ],
+    pg: [
+      "M.A. Applied Psychology",
+      "M.A. Political Science",
+      "LL.M – Human Rights Law"
+    ]
+  },
+
+  "Human-AI Interaction Designer": {
+    ug: [
+      "Bachelor of Design – Communication Design",
+      "Bachelor of Design – Interior Design",
+      "B.A. Psychology",
+      "B.Tech (CSE) – Artificial Intelligence & Machine Learning"
+    ],
+    pg: [
+      "Masters in Design – Interior Design",
+      "M.A. Applied Psychology",
+      "M.Sc Computer Science (AI & ML)"
+    ]
+  },
+
+  "AI Policy Analyst": {
+    ug: [
+      "B.A. Political Science",
+      "B.A. Economics",
+      "B.A. Sociology",
+      "B.A. LL.B. (Hons.) Integrated"
+    ],
+    pg: [
+      "M.A. Political Science",
+      "M.A. International Relations",
+      "M.A. Economics",
+      "LL.M – Human Rights Law"
+    ]
+  },
+
+  "Computational Linguist": {
+    ug: [
+      "B.A. English",
+      "B.Tech Computer Science Engineering",
+      "BCA",
+      "B.A. Journalism & Mass Communication"
+    ],
+    pg: [
+      "M.A. English",
+      "M.Sc Computer Science",
+      "MCA – AI & ML"
+    ]
+  },
+
+  "Behavioural Data Analyst": {
+    ug: [
+      "B.A. Psychology",
+      "B.A. Sociology",
+      "B.A. Economics",
+      "B.Sc Data Science & Analytics"
+    ],
+    pg: [
+      "M.A. Applied Psychology",
+      "M.A. Sociology",
+      "M.A. Economics",
+      "M.Sc Statistics"
+    ]
+  },
+
+  "AI Content Strategist": {
+    ug: [
+      "B.A. Journalism & Mass Communication",
+      "B.A. English",
+      "BBA – Marketing Management",
+      "B.A. Film, Television & OTT Production"
+    ],
+    pg: [
+      "M.A. Journalism & Mass Communication",
+      "M.A. Advertising, Public Relations and Corporate Communication",
+      "M.A. English"
+    ]
+  }
+};
+
+/* =========================================================
+   CAREER 2035 — STREAMS, CAREERS & SHARDA ROADMAP
+   ========================================================= */
+
+const career2035Data = {
   pcm: {
-    title: "Science — Physics, Chemistry & Mathematics",
-    description: "Explore careers built around mathematics, technology, engineering and scientific innovation.",
+    title: "Science — PCM",
+    description: "Explore careers in engineering, computing, physical sciences and emerging technologies.",
     established: [
-      { name: "Computer Science & Engineering", description: "Build software, applications and digital systems.", degree: "B.Tech in Computer Science / B.E. Computer Engineering", specialisation: "Software Engineering, Cloud Computing or Data Science", roles: "Software Developer, Systems Engineer, Application Developer" },
-      { name: "Mechanical Engineering", description: "Design machines, products and advanced manufacturing systems.", degree: "B.Tech in Mechanical Engineering", specialisation: "Advanced Manufacturing, Mechatronics or Product Design", roles: "Mechanical Engineer, Design Engineer, Production Engineer" },
-      { name: "Civil Engineering", description: "Plan and develop infrastructure, buildings and transport systems.", degree: "B.Tech in Civil Engineering", specialisation: "Structural Engineering, Construction or Transportation", roles: "Civil Engineer, Structural Engineer, Project Engineer" },
-      { name: "Architecture", description: "Combine design, creativity and technology to shape built environments.", degree: "B.Arch", specialisation: "Sustainable Architecture, Urban Design or Computational Design", roles: "Architect, Urban Designer, Architectural Consultant" },
-      { name: "Physics & Applied Sciences", description: "Understand the physical world through scientific research and applications.", degree: "B.Sc Physics / Applied Physics", specialisation: "Applied Physics, Materials Science or Research", roles: "Research Associate, Lab Scientist, Scientific Analyst" }
+      ["Computer Science & Engineering", "Build software, intelligent systems and digital technologies."],
+      ["Mechanical Engineering", "Design machines, products, vehicles and industrial systems."],
+      ["Civil Engineering", "Develop buildings, infrastructure and sustainable cities."],
+      ["Electrical & Electronics Engineering", "Work with electrical systems, electronics and energy technologies."],
+      ["Electronics & Communication Engineering", "Explore communication systems, robotics and semiconductor technologies."],
+      ["Architecture", "Explore the design of buildings, spaces and the built environment."],
+      ["Physics & Applied Sciences", "Explore scientific research, computational physics and advanced technologies."]
     ],
     emerging: [
-      { name: "AI / Machine Learning Engineer", description: "Develop intelligent systems that learn from data and make predictions.", degree: "B.Tech CSE / AI & ML / Data Science", specialisation: "Artificial Intelligence and Machine Learning", roles: "AI Engineer, ML Engineer, Applied AI Developer" },
-      { name: "Generative AI Engineer", description: "Build applications using generative models and intelligent assistants.", degree: "B.Tech CSE / AI & ML", specialisation: "Generative AI, Large Language Models and Deep Learning", roles: "Generative AI Engineer, LLM Developer, AI Application Engineer" },
-      { name: "Robotics & Autonomous Systems Engineer", description: "Create robots and machines capable of sensing and acting autonomously.", degree: "B.Tech Robotics / Mechanical / Electronics", specialisation: "Robotics, Automation and Control Systems", roles: "Robotics Engineer, Automation Engineer, Autonomous Systems Developer" },
-      { name: "Quantum Computing Specialist", description: "Explore computing approaches based on quantum physics.", degree: "B.Tech / B.Sc Physics / Mathematics / Computer Science", specialisation: "Quantum Computing and Quantum Information", roles: "Quantum Research Associate, Quantum Software Developer" },
-      { name: "AI Semiconductor & Chip Engineer", description: "Work on advanced chips and hardware that power intelligent technologies.", degree: "B.Tech Electronics / ECE / VLSI", specialisation: "VLSI Design, Semiconductor Technology and AI Hardware", roles: "VLSI Engineer, Chip Design Engineer, Semiconductor Engineer" },
-      { name: "Cybersecurity & AI Security Specialist", description: "Protect digital infrastructure, software and AI systems from cyber threats.", degree: "B.Tech CSE / Cyber Security", specialisation: "Cybersecurity, AI Security and Digital Forensics", roles: "Security Analyst, AI Security Specialist, Cybersecurity Engineer" }
+      ["AI/ML Engineer", "Develop intelligent systems that learn from data."],
+      ["Generative AI Engineer", "Build applications using generative artificial intelligence."],
+      ["Robotics & Autonomous Systems Engineer", "Develop intelligent robots and autonomous machines."],
+      ["Quantum Computing Specialist", "Explore next-generation computing technologies."],
+      ["AI Semiconductor & Chip Engineer", "Work on advanced chips and AI hardware."],
+      ["Cybersecurity & AI Security Specialist", "Protect digital systems and intelligent technologies."]
     ]
   },
 
   pcb: {
-    title: "Science — Physics, Chemistry & Biology",
-    description: "Explore careers connecting biology, healthcare, life sciences and emerging technologies.",
+    title: "Science — PCB",
+    description: "Explore careers connecting biology, healthcare, biotechnology and computational sciences.",
     established: [
-      { name: "Medicine", description: "Diagnose, treat and prevent diseases through medical science.", degree: "MBBS", specialisation: "Clinical specialisation through postgraduate medical education", roles: "Medical Doctor, Specialist Physician, Medical Researcher" },
-      { name: "Dental Sciences", description: "Focus on oral health, diagnosis and dental treatment.", degree: "BDS", specialisation: "Orthodontics, Oral Surgery or Prosthodontics", roles: "Dental Surgeon, Dentist, Dental Consultant" },
-      { name: "Biotechnology", description: "Apply biological science to healthcare, agriculture and industry.", degree: "B.Tech / B.Sc Biotechnology", specialisation: "Molecular Biology, Genetic Engineering or Industrial Biotechnology", roles: "Biotechnologist, Research Associate, Bioprocess Executive" },
-      { name: "Pharmacy", description: "Study medicines, drug development and pharmaceutical science.", degree: "B.Pharm", specialisation: "Pharmaceutical Research, Clinical Research or Pharmacology", roles: "Pharmacist, Drug Safety Associate, Pharmaceutical Researcher" },
-      { name: "Physiotherapy", description: "Help people recover movement, mobility and physical function.", degree: "BPT", specialisation: "Sports Physiotherapy, Neurological or Orthopaedic Rehabilitation", roles: "Physiotherapist, Rehabilitation Specialist, Sports Therapist" }
+      ["Medicine", "Study human health, diagnosis and medical treatment."],
+      ["Dental Sciences", "Explore oral healthcare and dental practice."],
+      ["Biotechnology", "Apply biological sciences to healthcare, agriculture and industry."],
+      ["Pharmacy", "Explore medicines, pharmaceutical sciences and drug development."],
+      ["Physiotherapy", "Work in physical rehabilitation and movement sciences."],
+      ["Nursing", "Build a career in patient care and healthcare services."],
+      ["Microbiology & Life Sciences", "Study microorganisms, biological systems and laboratory sciences."],
+      ["Food Science & Technology", "Explore food processing, nutrition, quality and safety."]
     ],
     emerging: [
-      { name: "Computational Biologist", description: "Use computing and mathematical models to understand complex biological systems.", degree: "B.Tech / B.Sc Biotechnology, Bioinformatics or Life Sciences", specialisation: "Computational Biology and Systems Biology", roles: "Computational Biologist, Biological Data Analyst" },
-      { name: "Bioinformatics Scientist", description: "Analyse biological data such as DNA, genes and proteins using computational tools.", degree: "B.Sc / B.Tech Bioinformatics or Biotechnology", specialisation: "Genomics, Proteomics and Bioinformatics", roles: "Bioinformatics Scientist, Genomics Analyst" },
-      { name: "AI Drug Discovery Researcher", description: "Explore how AI can support the identification and development of new medicines.", degree: "Biotechnology / Pharmacy / Life Sciences / Computer Science", specialisation: "AI in Drug Discovery and Computational Chemistry", roles: "Drug Discovery Research Associate, AI Research Analyst" },
-      { name: "Precision Medicine Specialist", description: "Support personalised healthcare using genetic and clinical information.", degree: "Medicine / Biotechnology / Genetics / Life Sciences", specialisation: "Genomics and Personalised Medicine", roles: "Genomics Researcher, Precision Medicine Analyst" },
-      { name: "Biomedical Data Scientist", description: "Use data science to understand health trends and medical information.", degree: "Biomedical Science / Biotechnology / Data Science", specialisation: "Healthcare Analytics and Medical AI", roles: "Biomedical Data Analyst, Healthcare Data Scientist" },
-      { name: "Neurotechnology Researcher", description: "Explore technologies that connect neuroscience, computing and human behaviour.", degree: "Neuroscience / Biomedical Engineering / Biotechnology", specialisation: "Neurotechnology and Brain-Computer Interfaces", roles: "Neurotechnology Researcher, Neuroscience Associate" }
+      ["Computational Biologist", "Use computing to understand complex biological systems."],
+      ["Bioinformatics Scientist", "Analyse biological and genetic information using computational tools."],
+      ["AI Drug Discovery Researcher", "Explore AI applications in pharmaceutical research."],
+      ["Precision Medicine Specialist", "Support personalised approaches to healthcare."],
+      ["Biomedical Data Scientist", "Analyse healthcare and biomedical datasets."],
+      ["Neurotechnology Researcher", "Explore technology applications in neuroscience."]
     ]
   },
 
   commerce: {
     title: "Commerce",
-    description: "Explore careers across finance, business, economics, entrepreneurship and technology.",
+    description: "Explore careers in business, finance, management, analytics and digital enterprise.",
     established: [
-      { name: "Chartered Accountancy", description: "Work in accounting, auditing, taxation and financial management.", degree: "CA pathway alongside a suitable undergraduate degree", specialisation: "Audit, Taxation, Corporate Finance", roles: "Chartered Accountant, Auditor, Tax Consultant" },
-      { name: "Business Administration", description: "Learn how organisations operate, compete and grow.", degree: "BBA / B.Com", specialisation: "Marketing, Finance, Human Resources or Operations", roles: "Business Executive, Management Trainee, Business Consultant" },
-      { name: "Economics", description: "Study markets, public policy, economic systems and financial behaviour.", degree: "B.A. / B.Sc Economics", specialisation: "Econometrics, Financial Economics or Public Policy", roles: "Economist, Economic Analyst, Policy Research Associate" },
-      { name: "Finance & Banking", description: "Manage financial services, investments and banking operations.", degree: "B.Com / BBA Finance", specialisation: "Investment Banking, Financial Planning or Banking", roles: "Financial Analyst, Banking Professional, Investment Associate" },
-      { name: "Marketing & Management", description: "Understand customers, brands, markets and business strategy.", degree: "BBA / B.Com / Marketing-related degree", specialisation: "Digital Marketing, Brand Management or Sales", roles: "Marketing Executive, Brand Associate, Market Research Analyst" }
+      ["Chartered Accountancy & Accounting", "Explore accounting, auditing, taxation and financial reporting."],
+      ["Business Administration", "Develop management, leadership and business skills."],
+      ["Economics", "Understand markets, economic systems and policy."],
+      ["Finance & Banking", "Explore financial services, investment and banking."],
+      ["Marketing & Management", "Build brands, understand customers and manage organisations."],
+      ["Healthcare & Hospital Administration", "Explore management and administration in healthcare."],
+      ["Operations & Supply Chain", "Manage logistics, operations and supply networks."]
     ],
     emerging: [
-      { name: "Financial Data Scientist", description: "Combine financial knowledge, statistics and data science to analyse markets.", degree: "B.Com / BBA / Economics / Statistics / Data Science", specialisation: "Financial Analytics and Machine Learning", roles: "Financial Data Analyst, Quantitative Analyst" },
-      { name: "FinTech Specialist", description: "Work on technology-driven financial products and digital payment systems.", degree: "BBA Finance / B.Com / Computer Science", specialisation: "Financial Technology and Digital Banking", roles: "FinTech Analyst, Digital Finance Associate, Product Analyst" },
-      { name: "AI Risk & Compliance Analyst", description: "Use technology and data to identify financial, regulatory and operational risks.", degree: "B.Com / BBA / Economics / Finance", specialisation: "Risk Analytics, Compliance and Financial Technology", roles: "Risk Analyst, Compliance Analyst, Financial Crime Analyst" },
-      { name: "AI Business Analyst", description: "Connect business requirements with data, automation and AI solutions.", degree: "BBA / B.Com / Economics / Business Analytics", specialisation: "Business Analytics and AI Applications", roles: "Business Analyst, AI Business Consultant" },
-      { name: "AI Strategy Consultant", description: "Help organisations understand and adopt AI in business operations.", degree: "BBA / Economics / Management / Technology", specialisation: "Business Strategy, Digital Transformation and AI", roles: "AI Strategy Analyst, Digital Transformation Consultant" },
-      { name: "Digital Banking Product Manager", description: "Help design and improve technology-led banking products and services.", degree: "BBA / B.Com / Finance / Technology", specialisation: "Product Management and Digital Financial Services", roles: "FinTech Product Associate, Digital Banking Product Manager" }
+      ["Financial Data Scientist", "Combine finance, statistics and data analytics."],
+      ["FinTech Specialist", "Explore technology-driven financial services."],
+      ["AI Risk & Compliance Analyst", "Assess risk, governance and compliance in AI-enabled businesses."],
+      ["AI Business Analyst", "Use data and AI tools to improve business decisions."],
+      ["AI Strategy Consultant", "Help organisations adopt and implement AI solutions."],
+      ["Digital Banking Product Manager", "Develop and manage digital financial products."]
     ]
   },
 
   humanities: {
-    title: "Humanities / Arts",
-    description: "Explore careers connecting society, communication, psychology, law, creativity and technology.",
+    title: "Humanities & Social Sciences",
+    description: "Explore careers in human behaviour, law, communication, design, society and public policy.",
     established: [
-      { name: "Psychology", description: "Study human behaviour, emotions, learning and mental processes.", degree: "B.A. / B.Sc Psychology", specialisation: "Clinical, Counselling, Organisational or Applied Psychology", roles: "Psychology Associate, Research Assistant, HR Professional" },
-      { name: "Law", description: "Understand legal systems, rights, regulations and justice.", degree: "5-year integrated law degree / LLB pathway", specialisation: "Corporate Law, Intellectual Property or Technology Law", roles: "Legal Associate, Advocate, Legal Researcher" },
-      { name: "Journalism & Mass Communication", description: "Create and communicate information across media platforms.", degree: "BA Journalism / BJMC", specialisation: "Digital Media, Broadcasting or Strategic Communication", roles: "Journalist, Media Professional, Communication Executive" },
-      { name: "Design & Creative Arts", description: "Use creativity and design thinking to develop meaningful experiences.", degree: "B.Des / relevant design degree", specialisation: "Communication, Product, Interaction or Visual Design", roles: "Graphic Designer, UX Designer, Creative Professional" },
-      { name: "Political Science & International Relations", description: "Study governance, public policy, diplomacy and global affairs.", degree: "B.A. Political Science / International Relations", specialisation: "Public Policy, International Relations or Governance", roles: "Policy Researcher, Political Analyst, Programme Associate" }
+      ["Psychology", "Understand human behaviour, cognition and mental processes."],
+      ["Law", "Explore legal systems, justice and professional legal practice."],
+      ["Journalism & Mass Communication", "Work across journalism, media and communication."],
+      ["Design & Creative Arts", "Explore communication, fashion and interior design."],
+      ["Political Science & International Relations", "Understand governance, public policy and global affairs."],
+      ["English & Literature", "Explore language, literature, writing and communication."],
+      ["Sociology & Social Sciences", "Understand society, communities and social change."]
     ],
     emerging: [
-      { name: "AI Ethics Specialist", description: "Examine fairness, accountability and responsible use of artificial intelligence.", degree: "Philosophy / Law / Psychology / Social Sciences / Technology", specialisation: "AI Ethics, Technology Policy and Responsible AI", roles: "AI Ethics Researcher, Responsible AI Analyst" },
-      { name: "Human-AI Interaction Designer", description: "Design how people interact with AI-powered products and services.", degree: "B.Des / Psychology / Human-Computer Interaction", specialisation: "UX Design, Interaction Design and Human-Computer Interaction", roles: "AI UX Designer, Interaction Designer" },
-      { name: "AI Policy Analyst", description: "Study the social, legal and policy implications of AI adoption.", degree: "Political Science / Law / Public Policy / Economics", specialisation: "Technology Policy and Digital Governance", roles: "Technology Policy Researcher, AI Policy Analyst" },
-      { name: "Computational Linguist", description: "Combine language studies and computing to develop language technologies.", degree: "Linguistics / Languages / Computer Science", specialisation: "Natural Language Processing and Language AI", roles: "Computational Linguist, Language Technology Analyst" },
-      { name: "Behavioural Data Analyst", description: "Use insights from psychology and data to understand human decisions.", degree: "Psychology / Sociology / Economics / Statistics", specialisation: "Behavioural Science and Data Analytics", roles: "Behavioural Analyst, User Research Analyst" },
-      { name: "AI Content Strategist", description: "Plan and guide content experiences using human creativity and AI tools.", degree: "Journalism / Communication / English / Marketing", specialisation: "Digital Content Strategy and AI-assisted Communication", roles: "Content Strategist, Digital Communication Specialist" }
+      ["AI Ethics Specialist", "Explore responsible AI, ethics and human rights."],
+      ["Human-AI Interaction Designer", "Design meaningful interactions between people and AI systems."],
+      ["AI Policy Analyst", "Study AI regulation, governance and public policy."],
+      ["Computational Linguist", "Combine language studies with computational technologies."],
+      ["Behavioural Data Analyst", "Understand human behaviour through data and research."],
+      ["AI Content Strategist", "Develop communication and content strategies using AI tools."]
     ]
   }
 };
 
-// Elements
-const careerOptionsArea = document.getElementById("careerOptionsArea");
-const careerStreamTitle = document.getElementById("careerStreamTitle");
-const careerStreamDescription = document.getElementById("careerStreamDescription");
-const establishedCareers = document.getElementById("establishedCareers");
-const emergingCareers = document.getElementById("emergingCareers");
-const careerRoadmapArea = document.getElementById("careerRoadmapArea");
-const roadmapCareerTitle = document.getElementById("roadmapCareerTitle");
-const roadmapCareerDescription = document.getElementById("roadmapCareerDescription");
-const careerRoadmap = document.getElementById("careerRoadmap");
 
-let activeCareerStream = null;
+/* ---------------------------------------------------------
+   HELPER: SAFELY DISPLAY TEXT
+   --------------------------------------------------------- */
 
-function hideCareerSection(element) {
-  if (!element) return;
-  element.hidden = true;
-  element.style.display = "none";
+function career2035Escape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
 }
 
-function showCareerSection(element) {
-  if (!element) return;
-  element.hidden = false;
-  element.style.display = "";
-}
+
+/* ---------------------------------------------------------
+   RESET CAREER SCREEN
+   --------------------------------------------------------- */
 
 function resetCareer2035() {
-  activeCareerStream = null;
+  const options = document.getElementById("careerOptionsArea");
+  const roadmap = document.getElementById("careerRoadmapArea");
 
-  document.querySelectorAll(".career-stream-node").forEach(node => {
-    node.classList.remove("selected");
-    node.setAttribute("aria-pressed", "false");
-  });
+  if (options) options.style.display = "none";
+  if (roadmap) roadmap.style.display = "none";
 
-  hideCareerSection(careerOptionsArea);
-  hideCareerSection(careerRoadmapArea);
+  document.querySelectorAll("#career2035Screen .career-stream-node")
+    .forEach(button => button.classList.remove("active"));
+
+  document.querySelectorAll("#career2035Screen .career-role-button")
+    .forEach(button => button.classList.remove("active"));
 }
 
-function createCareerButton(career, isEmerging) {
+
+/* ---------------------------------------------------------
+   CREATE CAREER OPTION BUTTONS
+   --------------------------------------------------------- */
+
+function createCareerButton(career, category) {
   const button = document.createElement("button");
+
   button.type = "button";
-  button.className = "career-role-button" + (isEmerging ? " emerging-role" : "");
-  button.setAttribute("aria-label", career.name);
+  button.className = "career-role-button";
+  button.innerHTML = `
+    <span class="career-role-name">${career2035Escape(career[0])}</span>
+    <span class="career-role-description">${career2035Escape(career[1])}</span>
+    <span class="career-role-arrow">EXPLORE PATHWAY ↗</span>
+  `;
 
-  const name = document.createElement("span");
-  name.className = "career-role-name";
-  name.textContent = career.name;
-
-  const description = document.createElement("span");
-  description.className = "career-role-description";
-  description.textContent = career.description;
-
-  button.append(name, description);
-
-  if (isEmerging) {
-    const tag = document.createElement("span");
-    tag.className = "career-ai-tag";
-    tag.textContent = "EMERGING / AI FRONTIER";
-    button.appendChild(tag);
+  if (category === "emerging") {
+    button.classList.add("emerging-role");
+    button.innerHTML += `<span class="career-ai-tag">EMERGING / AI FRONTIER</span>`;
   }
 
   button.addEventListener("click", () => {
-    showCareerRoadmap(career);
+    document.querySelectorAll("#career2035Screen .career-role-button")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    showCareerRoadmap(career[0], career[1]);
   });
 
   return button;
 }
 
-function selectCareerStream(streamKey) {
-  const stream = careerData[streamKey];
-  if (!stream) return;
 
-  activeCareerStream = streamKey;
+/* ---------------------------------------------------------
+   SELECT A STREAM
+   --------------------------------------------------------- */
 
-  document.querySelectorAll(".career-stream-node").forEach(node => {
-    const selected = node.dataset.stream === streamKey;
-    node.classList.toggle("selected", selected);
-    node.setAttribute("aria-pressed", selected ? "true" : "false");
+function selectCareerStream(stream) {
+  const data = career2035Data[stream];
+  if (!data) return;
+
+  const options = document.getElementById("careerOptionsArea");
+  const roadmap = document.getElementById("careerRoadmapArea");
+
+  if (!options || !roadmap) return;
+
+  document.querySelectorAll("#career2035Screen .career-stream-node")
+    .forEach(button => {
+      button.classList.toggle("active", button.dataset.stream === stream);
+    });
+
+  document.getElementById("careerStreamTitle").textContent = data.title;
+  document.getElementById("careerStreamDescription").textContent = data.description;
+
+  const establishedContainer = document.getElementById("establishedCareers");
+  const emergingContainer = document.getElementById("emergingCareers");
+
+  establishedContainer.innerHTML = "";
+  emergingContainer.innerHTML = "";
+
+  data.established.forEach(career => {
+    establishedContainer.appendChild(
+      createCareerButton(career, "established")
+    );
   });
 
-  careerStreamTitle.textContent = stream.title;
-  careerStreamDescription.textContent = stream.description;
-
-  establishedCareers.replaceChildren();
-  emergingCareers.replaceChildren();
-
-  stream.established.forEach(career => {
-    establishedCareers.appendChild(createCareerButton(career, false));
+  data.emerging.forEach(career => {
+    emergingContainer.appendChild(
+      createCareerButton(career, "emerging")
+    );
   });
 
-  stream.emerging.forEach(career => {
-    emergingCareers.appendChild(createCareerButton(career, true));
-  });
+  options.style.display = "block";
+  roadmap.style.display = "none";
 
-  hideCareerSection(careerRoadmapArea);
-  showCareerSection(careerOptionsArea);
-
-  careerOptionsArea.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  options.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function showCareerRoadmap(career) {
-  if (!career || !careerRoadmap) return;
 
-  roadmapCareerTitle.textContent = career.name;
-  roadmapCareerDescription.textContent = career.description;
+/* ---------------------------------------------------------
+   DISPLAY CAREER ROADMAP
+   --------------------------------------------------------- */
 
-  careerRoadmap.replaceChildren();
+function showCareerRoadmap(careerName, description) {
+  const roadmapArea = document.getElementById("careerRoadmapArea");
+  const roadmap = document.getElementById("careerRoadmap");
 
-  const steps = [
-    {
-      heading: "01 — SCHOOL FOUNDATION",
-      detail: career.subjects ||
-        "Build a strong foundation in relevant Class XI–XII subjects, communication and analytical thinking."
-    },
-    {
-      heading: "02 — UNDERGRADUATE PATHWAY",
-      detail: career.degree
-    },
-    {
-      heading: "03 — HIGHER STUDIES & SPECIALISATION",
-      detail: career.specialisation
-    },
-    {
-      heading: "04 — SKILLS TO DEVELOP",
-      detail: "Develop digital literacy, problem-solving, communication, research skills and practical experience relevant to this field."
-    },
-    {
-      heading: "05 — POTENTIAL CAREER ROLES",
-      detail: career.roles
+  if (!roadmapArea || !roadmap) return;
+
+  const pathway = shardaPathways[careerName] || {};
+
+  const undergraduate = Array.isArray(pathway.ug) ? pathway.ug : [];
+  const postgraduate = Array.isArray(pathway.pg) ? pathway.pg : [];
+
+  function pathwayList(items, emptyMessage) {
+    if (!items.length) {
+      return `<p class="roadmap-empty">${career2035Escape(emptyMessage)}</p>`;
     }
-  ];
 
-  steps.forEach(step => {
-    const item = document.createElement("div");
-    item.className = "roadmap-step";
+    return `
+      <ul class="roadmap-course-list">
+        ${items.map(course => `
+          <li>${career2035Escape(course)}</li>
+        `).join("")}
+      </ul>
+    `;
+  }
 
-    const heading = document.createElement("h3");
-    heading.textContent = step.heading;
+  roadmap.innerHTML = `
+    <div class="roadmap-step">
+      <span class="roadmap-step-number">01</span>
+      <div class="roadmap-step-content">
+        <span class="roadmap-step-label">SCHOOL FOUNDATION</span>
+        <h3>Build Your Foundation</h3>
+        <p>${career2035Escape(description)}</p>
+        <p>Focus on relevant Class XI–XII subjects, conceptual understanding,
+        analytical thinking and communication skills.</p>
+      </div>
+    </div>
 
-    const detail = document.createElement("p");
-    detail.textContent = step.detail;
+    <div class="roadmap-step">
+      <span class="roadmap-step-number">02</span>
+      <div class="roadmap-step-content">
+        <span class="roadmap-step-label">UNDERGRADUATE PATHWAY</span>
+        <h3>Explore Sharda University Programmes</h3>
+        <p>Relevant undergraduate programmes offered by Sharda University:</p>
+        ${pathwayList(undergraduate, "Please contact Sharda University for relevant undergraduate programme options.")}
+      </div>
+    </div>
 
-    item.append(heading, detail);
-    careerRoadmap.appendChild(item);
-  });
+    <div class="roadmap-step">
+      <span class="roadmap-step-number">03</span>
+      <div class="roadmap-step-content">
+        <span class="roadmap-step-label">HIGHER STUDIES & SPECIALISATION</span>
+        <h3>Build Advanced Expertise</h3>
+        <p>Possible postgraduate programmes at Sharda University:</p>
+        ${pathwayList(postgraduate, "Explore relevant postgraduate options as you develop your area of specialisation.")}
+      </div>
+    </div>
 
-  const note = document.createElement("p");
-  note.className = "career-roadmap-note";
-  note.textContent =
-    "This is an indicative pathway. Course eligibility, professional requirements and career opportunities may vary. Emerging roles are possibilities, not guaranteed job outcomes.";
-  careerRoadmap.appendChild(note);
+    <div class="roadmap-step">
+      <span class="roadmap-step-number">04</span>
+      <div class="roadmap-step-content">
+        <span class="roadmap-step-label">SKILLS TO DEVELOP</span>
+        <h3>Prepare for the Future</h3>
+        <ul class="roadmap-course-list">
+          <li>Critical thinking and problem solving</li>
+          <li>Digital and AI literacy</li>
+          <li>Communication and collaboration</li>
+          <li>Research, creativity and adaptability</li>
+        </ul>
+      </div>
+    </div>
 
-  showCareerSection(careerRoadmapArea);
+    <div class="roadmap-step">
+      <span class="roadmap-step-number">05</span>
+      <div class="roadmap-step-content">
+        <span class="roadmap-step-label">POTENTIAL CAREER ROLES</span>
+        <h3>Where This Pathway Can Lead</h3>
+        <p>Explore professional roles related to ${career2035Escape(careerName)}.
+        Actual opportunities depend on your qualifications, skills and experience.</p>
+      </div>
+    </div>
+  `;
 
-  careerRoadmapArea.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  document.getElementById("roadmapCareerTitle").textContent =
+    careerName + " — Career Roadmap";
+
+  document.getElementById("roadmapCareerDescription").textContent =
+    description;
+
+  roadmapArea.style.display = "block";
+  roadmapArea.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// Stream selection
-document.querySelectorAll(".career-stream-node").forEach(node => {
-  node.setAttribute("aria-pressed", "false");
 
-  node.addEventListener("click", () => {
-    selectCareerStream(node.dataset.stream);
-  });
-});
+/* ---------------------------------------------------------
+   CONNECT STREAM BUTTONS
+   --------------------------------------------------------- */
 
-// Return from roadmap to career options
-if (careerRoadmapArea) {
-  const backButton = document.createElement("button");
-  backButton.type = "button";
-  backButton.className = "career-back-button";
-  backButton.textContent = "← BACK TO CAREER OPTIONS";
-
-  backButton.addEventListener("click", () => {
-    hideCareerSection(careerRoadmapArea);
-    showCareerSection(careerOptionsArea);
-
-    careerOptionsArea.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+document.querySelectorAll("#career2035Screen .career-stream-node")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      selectCareerStream(button.dataset.stream);
     });
   });
 
-  careerRoadmapArea.prepend(backButton);
-}
 
-// Reset the Career 2035 map whenever the user returns home
-document.querySelectorAll("[data-home]").forEach(button => {
-  button.addEventListener("click", resetCareer2035);
-});
+/* ---------------------------------------------------------
+   INITIAL STATE
+   --------------------------------------------------------- */
 
-document.getElementById("brandHome")?.addEventListener("click", resetCareer2035);
-
-// Start with a clean Career 2035 screen
 resetCareer2035();
 
-
-/* SCHOOL ENGAGEMENT — ONE EXPANDED CARD AT A TIME */
-
-document.querySelectorAll("#outreachScreen .engagement-item").forEach(item => {
-  item.addEventListener("toggle", () => {
-    if (item.open) {
-      document.querySelectorAll("#outreachScreen .engagement-item").forEach(other => {
-        if (other !== item) other.open = false;
-      });
-    }
-  });
-});
