@@ -955,3 +955,115 @@ button, input, textarea {
     transform: none;
   }
 }
+
+/* SHARDA UNIVERSITY BLUE THEME */
+
+:root {
+  --navy: #17479D;
+  --navy2: #103873;
+  --blue: #17479D;
+  --cyan: #4990D1;
+  --white: #ffffff;
+  --muted: #64748b;
+}
+
+body {
+  background: #f5f8fd;
+  color: #18365f;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e3ebf5;
+}
+
+.brand-copy strong {
+  color: #17479D;
+}
+
+.brand-copy small {
+  color: #64748b;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+}
+
+.top-right {
+  color: #17479D;
+}
+
+.hero h1 {
+  color: #173c70;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.simple-content h2 span {
+  color: #17479D;
+}
+
+.eyebrow {
+  color: #17479D;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.module-card {
+  min-height: 245px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #dce7f5;
+  border-radius: 18px;
+  color: #173c70;
+  box-shadow: 0 8px 25px rgba(23, 71, 157, 0.07);
+  text-align: left;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(23, 71, 157, 0.14);
+  border-color: #4990D1;
+}
+
+.card-icon {
+  color: #17479D;
+  background: #eaf2ff;
+}
+
+.module-card strong {
+  color: #17479D;
+}
+
+.card-desc {
+  color: #64748b;
+}
+
+.card-arrow {
+  color: #17479D;
+}
+
+.card-tag {
+  color: #17479D;
+}
+
+@media (max-width: 650px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .module-card {
+    min-height: 190px;
+  }
+}
