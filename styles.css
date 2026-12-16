@@ -5522,3 +5522,494 @@ body.roadmap-modal-active {
 #careerRoadmapPopup .roadmap-modal-footer {
     position: relative;
 }
+
+/* =====================================================
+   CAREER ROADMAP — CONTENT ALIGNMENT FIX
+   ===================================================== */
+
+#careerRoadmapPopup .roadmap-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-header > div {
+    flex: 1 !important;
+    min-width: 0 !important;
+    text-align: left !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-header h2,
+#careerRoadmapPopup .roadmap-modal-header p,
+#careerRoadmapPopup .roadmap-modal-kicker {
+    text-align: left !important;
+    margin-left: 0 !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-body {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 28px !important;
+    width: 100% !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-column > * {
+    width: 100% !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-column h3,
+#careerRoadmapPopup .roadmap-modal-column h4,
+#careerRoadmapPopup .roadmap-modal-column p,
+#careerRoadmapPopup .roadmap-modal-column strong,
+#careerRoadmapPopup .roadmap-modal-column li {
+    text-align: left !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-column ul,
+#careerRoadmapPopup .roadmap-modal-column ol {
+    padding-left: 22px !important;
+    margin-left: 0 !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+#careerRoadmapPopup .roadmap-modal-footer span {
+    text-align: left !important;
+}
+
+@media (max-width: 850px) {
+    #careerRoadmapPopup .roadmap-modal-body {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =====================================================
+   CAREER 2035 — STREAM EXPANSION ANIMATION
+   ===================================================== */
+
+@keyframes streamCenterEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.78);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes categoryBranchEnter {
+    from {
+        opacity: 0;
+        transform: translate(-35%, -50%);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+        filter: blur(0);
+    }
+}
+
+@keyframes careerNodeEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateX(45px) scale(.94);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes careerConnectorEnter {
+    from {
+        opacity: 0;
+        stroke-dashoffset: 100;
+    }
+    to {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Selected stream */
+#careerMapNodes .active-stream-center {
+    animation: streamCenterEnter 650ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Established and emerging labels */
+#careerMapNodes .established-map-category {
+    animation: categoryBranchEnter 650ms 180ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+#careerMapNodes .emerging-map-category {
+    animation: categoryBranchEnter 650ms 300ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Career nodes appear one after another */
+#careerMapNodes .career-map-node {
+    animation: careerNodeEnter 550ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Stagger career node appearance */
+#careerMapNodes .career-map-node:nth-of-type(4) {
+    animation-delay: 350ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(5) {
+    animation-delay: 430ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(6) {
+    animation-delay: 510ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(7) {
+    animation-delay: 590ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(8) {
+    animation-delay: 670ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(9) {
+    animation-delay: 750ms;
+}
+
+#careerMapNodes .career-map-node:nth-of-type(10) {
+    animation-delay: 830ms;
+}
+
+/* Connector entrance */
+#careerMapConnectors path {
+    animation:
+        careerConnectorEnter 850ms ease-out both,
+        careerContinuousFlow 1s linear infinite !important;
+}
+
+/* Reset button */
+#careerMapReset {
+    animation: streamCenterEnter 500ms 500ms ease both;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    #careerMapNodes *,
+    #careerMapConnectors path {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+/* CAREER 2035 — RECTANGULAR SELECTED STREAM NODE */
+
+#careerMapNodes .career-map-center.active-stream-center {
+    width: 290px !important;
+    min-height: 110px !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+
+    border-radius: 16px !important;
+    clip-path: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+
+    padding: 20px 24px !important;
+    box-sizing: border-box !important;
+
+    text-align: left !important;
+    white-space: normal !important;
+    transform: none;
+}
+
+#careerMapNodes .active-stream-center strong {
+    font-size: 23px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+}
+
+#careerMapNodes .active-stream-center .career-center-small,
+#careerMapNodes .active-stream-center .career-center-bottom {
+    text-align: left !important;
+    width: 100% !important;
+}
+
+/* CAREER 2035 — TWO DISTINCT CAREER PATHWAYS */
+
+/* Established pathway */
+#careerMapNodes .established-map-category {
+    background: linear-gradient(135deg, #17479D, #2866BC) !important;
+    border: 1px solid #5796F5 !important;
+    border-radius: 12px !important;
+    padding: 17px 21px !important;
+    box-shadow: 0 0 22px rgba(55, 116, 220, .22) !important;
+    color: #FFFFFF !important;
+}
+
+#careerMapNodes .established-map-category strong,
+#careerMapNodes .established-map-category small {
+    color: #FFFFFF !important;
+}
+
+#careerMapNodes .established-career-node {
+    background: rgba(23, 71, 157, .18) !important;
+    border: 1.5px solid #4389F5 !important;
+    box-shadow: inset 3px 0 0 #4389F5,
+                0 5px 18px rgba(23, 71, 157, .16) !important;
+}
+
+/* Emerging pathway */
+#careerMapNodes .emerging-map-category {
+    background: linear-gradient(135deg, #075C7A, #087D9B) !important;
+    border: 1px solid #55D8F2 !important;
+    border-radius: 12px !important;
+    padding: 17px 21px !important;
+    box-shadow: 0 0 22px rgba(85, 216, 242, .2) !important;
+    color: #FFFFFF !important;
+}
+
+#careerMapNodes .emerging-map-category strong,
+#careerMapNodes .emerging-map-category small {
+    color: #FFFFFF !important;
+}
+
+#careerMapNodes .emerging-career-node {
+    background: rgba(8, 125, 155, .16) !important;
+    border: 1.5px solid #55D8F2 !important;
+    box-shadow: inset 3px 0 0 #55D8F2,
+                0 5px 18px rgba(8, 125, 155, .16) !important;
+}
+
+/* Separate connector identities */
+#careerMapConnectors .established-connector {
+    stroke: #4389F5 !important;
+    stroke-dasharray: none !important;
+    stroke-width: 2.8px !important;
+    animation: none !important;
+}
+
+#careerMapConnectors .emerging-connector {
+    stroke: #55D8F2 !important;
+    stroke-dasharray: 3 9 !important;
+    stroke-width: 2.8px !important;
+    animation: careerContinuousFlow 1s linear infinite !important;
+}
+
+/* Node text */
+#careerMapNodes .established-career-node,
+#careerMapNodes .emerging-career-node {
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+/* Hover distinction */
+#careerMapNodes .established-career-node:hover {
+    background: rgba(67, 137, 245, .32) !important;
+    box-shadow: 0 0 20px rgba(67, 137, 245, .3) !important;
+}
+
+#careerMapNodes .emerging-career-node:hover {
+    background: rgba(85, 216, 242, .28) !important;
+    box-shadow: 0 0 20px rgba(85, 216, 242, .3) !important;
+}
+
+/* =====================================================
+   PSYCHOMETRIC BOOKING — CAREER CLUSTER SELECTOR
+   ===================================================== */
+
+/* Selected class card */
+.assessment-choice.selected {
+    border-color: #55D8F2 !important;
+    background: rgba(23, 71, 157, 0.16) !important;
+    box-shadow: 0 0 0 2px rgba(85, 216, 242, 0.2),
+                0 10px 28px rgba(0, 0, 0, 0.16) !important;
+}
+
+.assessment-choice {
+    transition: border-color .25s ease,
+                background .25s ease,
+                box-shadow .25s ease,
+                transform .25s ease;
+}
+
+/* Expandable cluster section */
+.career-cluster-panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition:
+        max-height .65s cubic-bezier(.2,.8,.2,1),
+        opacity .35s ease,
+        transform .45s ease,
+        visibility .45s ease;
+    margin-top: 0;
+}
+
+.career-cluster-panel.is-open {
+    max-height: 650px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    margin-top: 24px;
+}
+
+.career-cluster-heading {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.career-cluster-heading > span {
+    display: block;
+    color: #55D8F2;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.career-cluster-heading p {
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Four compact cards */
+.career-cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.career-cluster-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 13px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    background: rgba(255,255,255,.055);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.career-cluster-card:hover {
+    border-color: rgba(85,216,242,.7);
+    background: rgba(85,216,242,.09);
+    transform: translateY(-2px);
+}
+
+.career-cluster-card.selected {
+    border-color: #55D8F2;
+    background: rgba(85,216,242,.13);
+    box-shadow: 0 0 0 1px rgba(85,216,242,.3);
+}
+
+.career-cluster-card img {
+    width: 104px;
+    min-width: 104px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cluster-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding-right: 17px;
+}
+
+.cluster-card-content strong {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.cluster-card-content small {
+    color: rgba(255,255,255,.68);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.cluster-check {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    color: transparent;
+    font-size: 11px;
+}
+
+.career-cluster-card.selected .cluster-check {
+    background: #55D8F2;
+    border-color: #55D8F2;
+    color: #102C55;
+}
+
+@media (max-width: 650px) {
+    .career-cluster-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-cluster-panel.is-open {
+        max-height: 1100px;
+    }
+
+    .career-cluster-card img {
+        width: 90px;
+        min-width: 90px;
+        height: 90px;
+    }
+}

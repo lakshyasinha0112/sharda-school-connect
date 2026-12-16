@@ -66,11 +66,53 @@ document.getElementById("brandHome")?.addEventListener("click", e => {
 });
 
 
-// =====================================================
+ // =====================================================
 // 3. ASSESSMENT SELECTION
 // =====================================================
 
 const assessmentCards = document.querySelectorAll(".assessment-choice");
+const clusterCards = document.querySelectorAll(".career-cluster-card");
+const clusterPanel = document.getElementById("careerClusterPanel");
+
+let selectedCareerCluster = "";
+
+function updateAssessmentInput() {
+  selectedInput.value = selectedAssessment
+    ? selectedAssessment +
+      (selectedCareerCluster ? " — " + selectedCareerCluster : "")
+    : "";
+}
+
+function closeCareerClusterPanel() {
+  if (!clusterPanel) return;
+
+  clusterPanel.classList.remove("is-open");
+  clusterPanel.setAttribute("aria-hidden", "true");
+
+  clusterCards.forEach(card => {
+    card.setAttribute("tabindex", "-1");
+  });
+}
+
+function openCareerClusterPanel() {
+  if (!clusterPanel) return;
+
+  clusterPanel.classList.add("is-open");
+  clusterPanel.setAttribute("aria-hidden", "false");
+
+  clusterCards.forEach(card => {
+    card.setAttribute("tabindex", "0");
+  });
+}
+
+function resetCareerClusterSelection() {
+  selectedCareerCluster = "";
+
+  clusterCards.forEach(card => {
+    card.classList.remove("selected");
+    card.setAttribute("aria-pressed", "false");
+  });
+}
 
 function selectAssessment(card) {
   assessmentCards.forEach(item => {
@@ -82,13 +124,49 @@ function selectAssessment(card) {
   card.setAttribute("aria-pressed", "true");
 
   selectedAssessment = card.dataset.assessment;
-  selectedInput.value = selectedAssessment;
+
+  // A new class selection resets any previous cluster.
+  resetCareerClusterSelection();
+
+  if (selectedAssessment === "Career Cluster Assessment") {
+    openCareerClusterPanel();
+  } else {
+    closeCareerClusterPanel();
+  }
+
+  updateAssessmentInput();
   formError.textContent = "";
 }
 
 assessmentCards.forEach(card => {
   card.addEventListener("click", () => selectAssessment(card));
 });
+
+clusterCards.forEach(card => {
+  card.addEventListener("click", () => {
+
+    if (selectedAssessment !== "Career Cluster Assessment") {
+      return;
+    }
+
+    clusterCards.forEach(item => {
+      item.classList.remove("selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
+
+    selectedCareerCluster = card.dataset.cluster;
+
+    updateAssessmentInput();
+    formError.textContent = "";
+  });
+});
+
+// Initial state
+closeCareerClusterPanel();
+
 
 
 // =====================================================
@@ -219,14 +297,27 @@ if (form) {
     formError.textContent = "";
 
     if (!selectedAssessment) {
-      formError.textContent =
-        "Please select one assessment first.";
+  formError.textContent = "Please select one assessment first.";
 
-      document.querySelector(".assessment-options")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.querySelector(".assessment-options")
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
 
-      return;
-    }
+  return;
+}
+
+if (
+  selectedAssessment === "Career Cluster Assessment" &&
+  !selectedCareerCluster
+) {
+  formError.textContent = "Please select one career cluster to continue.";
+
+  clusterPanel?.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  return;
+}
 
     if (!form.reportValidity()) return;
 
@@ -253,10 +344,17 @@ if (form) {
       phone: phoneInput.value.trim(),
       students: "",
       preferredDate: dateInput.value,
-      notes: "Selected assessment: " + selectedAssessment,
-      consent: false,
-      assessmentType: selectedAssessment,
-      source: "Sharda University Psychometric Assessment Booking"
+      notes: "Selected assessment: " + selectedAssessment +
+  (selectedCareerCluster
+    ? " | Selected career cluster: " + selectedCareerCluster
+    : ""),
+consent: false,
+assessmentType: selectedAssessment +
+  (selectedCareerCluster
+    ? " — " + selectedCareerCluster
+    : ""),
+careerCluster: selectedCareerCluster,
+source: "Sharda University Psychometric Assessment Booking"
     };
 
     submitBtn.disabled = true;
@@ -273,13 +371,17 @@ if (form) {
       });
 
       form.reset();
-      selectedAssessment = "";
-      selectedInput.value = "";
 
-      assessmentCards.forEach(card => {
-        card.classList.remove("selected");
-        card.setAttribute("aria-pressed", "false");
-      });
+selectedAssessment = "";
+selectedInput.value = "";
+
+assessmentCards.forEach(card => {
+  card.classList.remove("selected");
+  card.setAttribute("aria-pressed", "false");
+});
+
+resetCareerClusterSelection();
+closeCareerClusterPanel();
 
       dateInput.min = localToday;
 
