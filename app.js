@@ -1115,6 +1115,7 @@ function selectCareerStream(stream) {
    DISPLAY CAREER ROADMAP
    --------------------------------------------------------- */
 
+
 function showCareerRoadmap(careerName, description) {
   const roadmapArea = document.getElementById("careerRoadmapArea");
   const roadmap = document.getElementById("careerRoadmap");
@@ -1206,7 +1207,6 @@ function showCareerRoadmap(careerName, description) {
   roadmapArea.style.display = "block";
   roadmapArea.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
 
 /* ---------------------------------------------------------
    CONNECT STREAM BUTTONS

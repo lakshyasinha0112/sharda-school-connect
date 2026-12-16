@@ -3473,3 +3473,249 @@ textarea:focus-visible {
   margin-left: 0 !important;
   margin-right: auto !important;
 }
+/* FORCE CAREER ROADMAP HEADING TO LEFT */
+
+#career2035Screen .career-roadmap-area {
+  width: 100% !important;
+  display: block !important;
+  text-align: left !important;
+}
+
+#career2035Screen .roadmap-heading {
+  width: 100% !important;
+  display: block !important;
+  text-align: left !important;
+  margin: 0 0 30px 0 !important;
+  padding: 0 !important;
+}
+
+#career2035Screen .roadmap-heading * {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#career2035Screen .roadmap-heading h2,
+#career2035Screen .roadmap-heading p,
+#career2035Screen .roadmap-heading .eyebrow {
+  width: 100% !important;
+  display: block !important;
+}
+
+/* =========================================================
+   SHARDA UNIVERSITY — CAREER 2035 ROADMAP
+   Premium layout | Consistent left alignment
+   ========================================================= */
+
+/* Main roadmap container */
+#career2035Screen .career-roadmap-area {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 40px 0 0;
+  padding: 0;
+  text-align: left !important;
+}
+
+/* Roadmap main heading */
+#career2035Screen .roadmap-heading {
+  display: block !important;
+  width: 100%;
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+#career2035Screen .roadmap-heading > * {
+  display: block;
+  width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+
+#career2035Screen .roadmap-heading .eyebrow {
+  margin-bottom: 9px !important;
+  color: #17479D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+#career2035Screen .roadmap-heading h2 {
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+  color: #102C55;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+#career2035Screen .roadmap-heading p {
+  max-width: 850px;
+  margin-top: 0 !important;
+  color: #64748B;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Timeline layout */
+#career2035Screen .roadmap-timeline {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left !important;
+}
+
+/* Individual roadmap cards */
+#career2035Screen .roadmap-step {
+  display: grid !important;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px 28px;
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid #E3EAF4;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(16, 44, 85, 0.045);
+  text-align: left !important;
+}
+
+/* Step number */
+#career2035Screen .roadmap-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 12px;
+  background: #EAF2FF;
+  color: #17479D;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Content column */
+#career2035Screen .roadmap-step-content {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left !important;
+}
+
+#career2035Screen .roadmap-step-content * {
+  text-align: left !important;
+}
+
+/* Section labels */
+#career2035Screen .roadmap-step-label {
+  display: block;
+  margin: 2px 0 8px !important;
+  color: #17479D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+}
+
+/* Step titles */
+#career2035Screen .roadmap-step-content h3 {
+  display: block;
+  margin: 0 0 12px !important;
+  color: #102C55;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* Explanatory paragraphs */
+#career2035Screen .roadmap-step-content p {
+  display: block;
+  margin: 0 0 12px !important;
+  color: #586980;
+  font-size: 14px;
+  line-height: 1.75;
+  max-width: 100%;
+}
+
+/* Programme and skills lists */
+#career2035Screen .roadmap-course-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  width: 100%;
+  margin: 15px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+#career2035Screen .roadmap-course-list li {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 12px 14px 12px 31px;
+  border: 1px solid #EAF0F7;
+  border-radius: 9px;
+  background: #F6F8FC;
+  color: #263B59;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+#career2035Screen .roadmap-course-list li::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #17479D;
+}
+
+/* Empty programme message */
+#career2035Screen .roadmap-empty {
+  margin: 12px 0 0 !important;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: #F6F8FC;
+  color: #718096;
+  font-size: 13px;
+  text-align: left !important;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  #career2035Screen .roadmap-step {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 13px;
+    padding: 19px 15px;
+  }
+
+  #career2035Screen .roadmap-step-number {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  #career2035Screen .roadmap-step-content h3 {
+    font-size: 18px;
+  }
+
+  #career2035Screen .roadmap-course-list {
+    grid-template-columns: 1fr;
+  }
+}
