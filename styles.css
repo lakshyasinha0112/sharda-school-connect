@@ -1043,3 +1043,246 @@ textarea:focus-visible {
       rotate(calc(var(--spin) * 1.8));
   }
 }
+
+/* =========================================
+   PSYCHOMETRIC BOOKING PAGE
+   ========================================= */
+
+#assessmentScreen {
+  padding: 25px 5% 35px;
+  background:
+    radial-gradient(circle at 5% 15%, #e8f1ff, transparent 30%),
+    #F5F8FD;
+}
+
+.booking-heading {
+  text-align: center;
+  margin: 0 auto 24px;
+}
+
+.booking-heading h1 {
+  color: #102C55;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.booking-heading p {
+  color: #71829A;
+  font-size: 16px;
+}
+
+.assessment-booking {
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  background: #FFFFFF;
+  border: 1px solid #DCE6F3;
+  border-radius: 22px;
+  padding: 28px 34px;
+  box-shadow: 0 12px 35px rgba(23,71,157,.07);
+}
+
+.booking-section-title {
+  color: #17479D;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 8px;
+}
+
+.booking-section-title span {
+  color: #102C55;
+  font-size: 21px;
+}
+
+.booking-hint {
+  color: #71829A;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.assessment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 27px;
+}
+
+.assessment-choice {
+  text-align: left;
+  padding: 23px 25px;
+  min-height: 175px;
+  background: #F9FBFF;
+  border: 2px solid #DFE8F4;
+  border-radius: 15px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: .25s ease;
+  color: #263B59;
+}
+
+.assessment-choice:hover {
+  border-color: #17479D;
+  transform: translateY(-3px);
+}
+
+.assessment-choice.selected {
+  background: #EAF2FF;
+  border: 2px solid #17479D;
+  box-shadow: 0 6px 20px rgba(23,71,157,.12);
+}
+
+.choice-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.choice-class {
+  color: #17479D;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.choice-check {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #CBD8E9;
+  border-radius: 50%;
+  color: transparent;
+  background: #FFFFFF;
+}
+
+.assessment-choice.selected .choice-check {
+  background: #17479D;
+  border-color: #17479D;
+  color: #FFFFFF;
+}
+
+.choice-title {
+  color: #102C55;
+  font-size: 23px;
+  font-weight: 800;
+  margin-top: 13px;
+}
+
+.choice-description {
+  color: #71829A;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.choice-action {
+  color: #17479D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 13px;
+}
+
+.booking-details {
+  border-top: 1px solid #E8EDF5;
+  padding-top: 24px;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin-top: 20px;
+}
+
+.booking-fields .form-group {
+  margin-bottom: 17px;
+}
+
+.booking-fields input {
+  min-height: 53px;
+  font-size: 15px;
+  padding: 13px 15px;
+}
+
+.booking-fields label {
+  font-size: 13px;
+}
+
+.date-field {
+  grid-column: 1 / -1;
+}
+
+.date-field small {
+  color: #71829A;
+  font-size: 12px;
+}
+
+#assessmentScreen .primary-btn {
+  min-height: 62px;
+  font-size: 15px;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+#assessmentScreen .back-btn {
+  margin-top: 18px;
+}
+
+/* =========================================
+   BOTTOM CORNER CONFETTI
+   ========================================= */
+
+.confetti-container {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none !important;
+  z-index: 999999 !important;
+}
+
+.confetti-piece {
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* =========================================
+   RESPONSIVE BOOKING PAGE
+   ========================================= */
+
+@media (max-width: 700px) {
+  #assessmentScreen {
+    padding: 22px 15px;
+  }
+
+  .assessment-booking {
+    padding: 22px 17px;
+  }
+
+  .assessment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .date-field {
+    grid-column: auto;
+  }
+
+  .booking-heading h1 {
+    font-size: 29px;
+  }
+}
