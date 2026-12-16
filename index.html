@@ -38,6 +38,46 @@
         </p>
       </div>
 
+      
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17479D">
+  <meta name="description" content="Sharda University Interactive Portal for School Coordinators and Counsellors.">
+  <title>Sharda University | Interactive Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Sharda University home">
+      <img
+        src="sharda%20logo.png"
+        alt="Sharda University"
+        class="brand-logo"
+      >
+    </a>
+    <span class="portal-label">INTERACTIVE PORTAL</span>
+  </header>
+
+  <main>
+
+    <!-- HOME SCREEN -->
+    <section class="screen active" id="homeScreen">
+
+      <div class="home-intro">
+        <span class="intro-tag">SHARDA UNIVERSITY · GREATER NOIDA</span>
+        <h1>Let's Build the Future Together.</h1>
+        <p>
+          Explore our initiatives. Discover opportunities.
+          Collaborate with Sharda University.
+        </p>
+      </div>
+
       <div class="module-grid">
 
         <button class="module-card" data-open="assessmentScreen">
@@ -83,6 +123,289 @@
       </div>
     </section>
 
+
+   
+<!-- PSYCHOMETRIC ASSESSMENT / BOOKING -->
+<section class="screen" id="assessmentScreen">
+
+  <div class="booking-heading">
+    <span class="eyebrow">SHARDA UNIVERSITY · FREE CSR INITIATIVE</span>
+    <h1>Book a Career Assessment</h1>
+    <p>Help students discover their strengths, interests and future pathways.</p>
+  </div>
+
+  <div class="assessment-booking">
+
+    <form id="registrationForm">
+
+      <h2 class="booking-section-title">
+        01 <span>Choose Your Assessment</span>
+      </h2>
+
+      <p class="booking-hint">Select one assessment to continue.</p>
+
+      <div class="assessment-options">
+
+        <button type="button" class="assessment-choice"
+          data-assessment="Stream Selection Assessment"
+          aria-pressed="false">
+
+          <span class="choice-top">
+            <span class="choice-class">CLASSES IX – X</span>
+            <span class="choice-check">✓</span>
+          </span>
+
+          <span class="choice-title">Stream Selection</span>
+          <span class="choice-description">
+            Discover suitable academic streams based on interests,
+            strengths and aptitude.
+          </span>
+          <span class="choice-action">TAP TO SELECT →</span>
+        </button>
+
+        <button type="button" class="assessment-choice"
+          data-assessment="Career Cluster Assessment"
+          aria-pressed="false">
+
+          <span class="choice-top">
+            <span class="choice-class">CLASSES XI – XII</span>
+            <span class="choice-check">✓</span>
+          </span>
+
+          <span class="choice-title">Career Cluster</span>
+          <span class="choice-description">
+            Explore career interests, aptitudes and suitable
+            future pathways.
+          </span>
+          <span class="choice-action">TAP TO SELECT →</span>
+        </button>
+
+      </div>
+
+      <input type="hidden" id="selectedAssessment" value="">
+
+      <div class="booking-details">
+
+        <h2 class="booking-section-title">
+          02 <span>Your Details</span>
+        </h2>
+
+        <div class="booking-fields">
+
+          <div class="form-group">
+            <label for="coordinator">Your Name *</label>
+            <input type="text" id="coordinator"
+              placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number *</label>
+            <input type="tel" id="phone"
+              placeholder="Enter 10-digit mobile number"
+              inputmode="numeric" maxlength="10" required>
+          </div>
+
+          <div class="form-group date-field">
+            <label for="preferredDate">Preferred Assessment Date *</label>
+            <input type="date" id="preferredDate" required>
+            <small>Our team will contact you to coordinate the schedule.</small>
+          </div>
+
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website"
+            tabindex="-1" autocomplete="off">
+        </div>
+
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <button type="submit" id="submitBtn" class="primary-btn">
+          CONFIRM BOOKING <span>↗</span>
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+  <button class="back-btn" data-home>← BACK TO HOME</button>
+
+</section>
+
+    <!-- CAMPUS SCREEN -->
+    <section class="screen" id="campusScreen">
+
+      <div class="simple-content">
+        <span class="eyebrow">DISCOVER SHARDA · 02</span>
+        <h1>Explore Our Campus</h1>
+        <p>
+          Discover the Sharda University campus, academic facilities,
+          learning spaces and student experiences.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-symbol">⌂</span>
+            <h3>Campus Experience</h3>
+            <p>Explore our university environment and facilities.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">◎</span>
+            <h3>Academic Infrastructure</h3>
+            <p>Discover learning spaces, labs and academic facilities.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">✧</span>
+            <h3>Student Life</h3>
+            <p>Experience campus life and student opportunities.</p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.sharda.ac.in/admissions/vtour/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="virtual-tour-btn"
+        >
+          TAKE A VIRTUAL CAMPUS TOUR ↗
+        </a>
+      </div>
+
+      <button class="back-btn" data-home>← BACK TO HOME</button>
+
+    </section>
+
+
+    <!-- SCHOOL COLLABORATIONS -->
+    <section class="screen" id="collabScreen">
+
+      <div class="simple-content">
+        <span class="eyebrow">BUILD PARTNERSHIPS · 03</span>
+        <h1>School Collaborations</h1>
+        <p>
+          Let's create meaningful academic partnerships that
+          connect schools, educators and future opportunities.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-symbol">✳</span>
+            <h3>Academic Engagement</h3>
+            <p>Collaborative academic activities and knowledge exchange.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">◎</span>
+            <h3>Faculty Interaction</h3>
+            <p>Connect school educators with university experts.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">◇</span>
+            <h3>Institutional Partnerships</h3>
+            <p>Explore opportunities for long-term collaboration.</p>
+          </div>
+        </div>
+
+        <a href="mailto:career.test@sharda.ac.in?subject=School%20Collaboration%20Enquiry"
+           class="virtual-tour-btn">
+          CONNECT WITH SHARDA UNIVERSITY ↗
+        </a>
+      </div>
+
+      <button class="back-btn" data-home>← BACK TO HOME</button>
+
+    </section>
+
+
+    <!-- OUTREACH ACTIVITIES -->
+    <section class="screen" id="outreachScreen">
+
+      <div class="simple-content">
+        <span class="eyebrow">BEYOND THE CLASSROOM · 04</span>
+        <h1>Other Outreach Activities</h1>
+        <p>
+          Discover engagement opportunities designed to inspire
+          students, empower educators and build connections.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <span class="feature-symbol">✧</span>
+            <h3>Workshops & Seminars</h3>
+            <p>Interactive sessions, expert talks and learning experiences.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">▦</span>
+            <h3>Events & Competitions</h3>
+            <p>Student engagement events and exciting competitions.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-symbol">◎</span>
+            <h3>School Engagement</h3>
+            <p>Initiatives that bring schools and university together.</p>
+          </div>
+        </div>
+
+        <a href="mailto:career.test@sharda.ac.in?subject=Outreach%20Activities%20Enquiry"
+           class="virtual-tour-btn">
+          EXPLORE ENGAGEMENT OPPORTUNITIES ↗
+        </a>
+      </div>
+
+      <button class="back-btn" data-home>← BACK TO HOME</button>
+
+    </section>
+
+
+  
+<section class="screen" id="successScreen">
+
+  <div class="success-content">
+
+    <div class="success-icon">✓</div>
+
+    <span class="eyebrow">BOOKING REQUEST RECEIVED</span>
+
+    <h1>Thank You!</h1>
+
+    <p>
+      Your booking request has been received.
+      Our team will contact you shortly to coordinate
+      the assessment schedule with you.
+    </p>
+
+    <div class="contact-note">
+      <strong>What's Next?</strong>
+      <p>Our team will connect with you regarding the assessment and further coordination.</p>
+    </div>
+
+    <button class="primary-btn" data-home>
+      BACK TO HOME ↗
+    </button>
+
+  </div>
+
+</section>
+
+  </main>
+
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- EXISTING JAVASCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
 
    
 <!-- PSYCHOMETRIC ASSESSMENT / BOOKING -->
