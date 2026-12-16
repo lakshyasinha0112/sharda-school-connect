@@ -1191,360 +1191,312 @@ function getCareerPathway(careerName) {
 }
 
 
+
 // =====================================================
-// 11. CAREER 2035 — STREAM SELECTION
+// 11. CAREER 2035 — INTERACTIVE MIND MAP ENGINE
+// =====================================================
+
+const careerMapNodes = document.getElementById("careerMapNodes");
+const careerMapConnectors = document.getElementById("careerMapConnectors");
+const careerMapInstruction = document.getElementById("careerMapInstruction");
+const careerMapStep = document.getElementById("careerMapStep");
+
+let activeCareerStream = null;
+
+const careerMapPositions = {
+  pcm: { x: 240, y: 130 },
+  pcb: { x: 760, y: 130 },
+  commerce: { x: 240, y: 550 },
+  humanities: { x: 760, y: 550 }
+};
+
+function careerMapLine(x1, y1, x2, y2, type = "") {
+  const midX = (x1 + x2) / 2;
+
+  return `
+    <path class="career-map-line ${type}"
+      d="M ${x1} ${y1}
+         C ${midX} ${y1},
+           ${midX} ${y2},
+           ${x2} ${y2}" />
+  `;
+}
+
+function drawCareerMapLines(lines) {
+  if (!careerMapConnectors) return;
+  careerMapConnectors.innerHTML = lines.join("");
+}
+
+
+// =====================================================
+// 12. CAREER 2035 — OVERVIEW MIND MAP
+// =====================================================
+
+function renderCareer2035Home() {
+  if (!careerMapNodes) return;
+
+  activeCareerStream = null;
+
+  careerMapNodes.innerHTML = `
+    <div class="career-map-center">
+      <span class="career-center-orbit"></span>
+      <span class="career-center-small">EXPLORE</span>
+      <strong>CAREER<br>2035</strong>
+      <span class="career-center-bottom">YOUR FUTURE STARTS HERE</span>
+    </div>
+
+    <button type="button" class="career-map-node stream-map-node"
+      data-stream="pcm" style="--x:24%;--y:19%">
+      <span class="map-node-icon">⚛</span>
+      <span class="map-node-copy">
+        <strong>SCIENCE</strong>
+        <small>Physics · Chemistry · Mathematics</small>
+        <em>PCM</em>
+      </span>
+      <span class="map-node-arrow">↗</span>
+    </button>
+
+    <button type="button" class="career-map-node stream-map-node"
+      data-stream="pcb" style="--x:76%;--y:19%">
+      <span class="map-node-icon">⌬</span>
+      <span class="map-node-copy">
+        <strong>SCIENCE</strong>
+        <small>Physics · Chemistry · Biology</small>
+        <em>PCB</em>
+      </span>
+      <span class="map-node-arrow">↗</span>
+    </button>
+
+    <button type="button" class="career-map-node stream-map-node"
+      data-stream="commerce" style="--x:24%;--y:81%">
+      <span class="map-node-icon">▥</span>
+      <span class="map-node-copy">
+        <strong>COMMERCE</strong>
+        <small>Accounts · Business · Economics</small>
+        <em>COMMERCE</em>
+      </span>
+      <span class="map-node-arrow">↗</span>
+    </button>
+
+    <button type="button" class="career-map-node stream-map-node"
+      data-stream="humanities" style="--x:76%;--y:81%">
+      <span class="map-node-icon">⌑</span>
+      <span class="map-node-copy">
+        <strong>HUMANITIES</strong>
+        <small>Psychology · History · Social Sciences</small>
+        <em>ARTS & HUMANITIES</em>
+      </span>
+      <span class="map-node-arrow">↗</span>
+    </button>
+  `;
+
+  const lines = [];
+
+  Object.values(careerMapPositions).forEach(position => {
+    lines.push(
+      careerMapLine(500, 340, position.x, position.y, "stream-connector")
+    );
+  });
+
+  drawCareerMapLines(lines);
+
+  if (careerMapInstruction) {
+    careerMapInstruction.innerHTML =
+      '<span class="career-pulse"></span> SELECT A STREAM TO EXPLORE ITS CAREER PATHWAYS';
+  }
+
+  if (careerMapStep) {
+    careerMapStep.textContent = "01 / CHOOSE YOUR STREAM";
+  }
+
+  document.getElementById("careerMapReset")?.setAttribute("hidden", "");
+}
+
+
+// =====================================================
+// 13. CAREER 2035 — STREAM BRANCH EXPANSION
 // =====================================================
 
 function showCareerStream(stream) {
   const data = career2035Data[stream];
 
-  if (!data) {
-    console.error("Unknown Career 2035 stream:", stream);
+  if (!data || !careerMapNodes) {
+    console.error("Career 2035 stream not found:", stream);
     return;
-  }
-
-  const title = document.getElementById("careerStreamTitle");
-  const description = document.getElementById("careerStreamDescription");
-  const established = document.getElementById("establishedCareers");
-  const emerging = document.getElementById("emergingCareers");
-  const optionsArea = document.getElementById("careerOptionsArea");
-
-  if (!established || !emerging) {
-    console.error("Career 2035 career panels were not found.");
-    return;
-  }
-
-  if (title) title.textContent = data.title;
-  if (description) description.textContent = data.description;
-
-  const renderCareer = (career, type) => `
-    <button
-      type="button"
-      class="career-role-option"
-      data-career="${career2035Escape(career[0])}"
-      data-description="${career2035Escape(career[1])}"
-    >
-      <span>${career2035Escape(career[0])}</span>
-      <span class="career-role-arrow">↗</span>
-    </button>
-  `;
-
-  established.innerHTML = data.established
-    .map(career => renderCareer(career, "established"))
-    .join("");
-
-  emerging.innerHTML = data.emerging
-    .map(career => renderCareer(career, "emerging"))
-    .join("");
-
-  document.querySelectorAll(".career-stream-node").forEach(card => {
-    const active = card.dataset.stream === stream;
-
-    card.classList.toggle("active", active);
-    card.setAttribute("aria-pressed", active ? "true" : "false");
-  });
-
-  if (optionsArea) {
-    optionsArea.classList.add("career-options-visible");
   }
 
   closeCareerRoadmap();
+  activeCareerStream = stream;
 
-  // Keep career options visible after selecting a stream.
-  optionsArea?.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
+  const established = data.established || [];
+  const emerging = data.emerging || [];
+
+  const streamNames = {
+    pcm: "SCIENCE · PCM",
+    pcb: "SCIENCE · PCB",
+    commerce: "COMMERCE",
+    humanities: "HUMANITIES"
+  };
+
+  const nodes = [];
+
+  nodes.push(`
+    <div class="career-map-center active-stream-center">
+      <span class="career-center-small">YOUR SELECTED STREAM</span>
+      <strong>${career2035Escape(streamNames[stream])}</strong>
+      <span class="career-center-bottom">
+        ${career2035Escape(data.description)}
+      </span>
+    </div>
+  `);
+
+  nodes.push(`
+    <div class="career-map-category established-map-category"
+      style="--x:36%;--y:29%">
+      <span class="map-category-dot"></span>
+      <strong>ESTABLISHED</strong>
+      <small>Career pathways</small>
+    </div>
+  `);
+
+  nodes.push(`
+    <div class="career-map-category emerging-map-category"
+      style="--x:36%;--y:72%">
+      <span class="map-category-dot"></span>
+      <strong>EMERGING</strong>
+      <small>Future possibilities</small>
+    </div>
+  `);
+
+  const establishedRows = [160, 290, 420];
+  const emergingRows = [490, 575, 640];
+
+  function addCareerNodes(careers, rows, className) {
+    careers.forEach((career, index) => {
+      const column = index % 3;
+      const row = Math.floor(index / 3);
+
+      const x = [590, 780, 950][column];
+      const y = rows[Math.min(row, rows.length - 1)];
+
+      const safeName = career2035Escape(career[0]);
+      const safeDescription = career2035Escape(career[1]);
+
+      nodes.push(`
+        <button type="button"
+          class="career-map-node career-leaf-node ${className}"
+          style="--x:${x / 10}%;--y:${y / 6.8}%"
+          data-career="${safeName}"
+          data-description="${safeDescription}">
+          <span class="career-leaf-dot"></span>
+          <span>${safeName}</span>
+          <span class="map-node-arrow">↗</span>
+        </button>
+      `);
+    });
+  }
+
+  addCareerNodes(
+    established,
+    establishedRows,
+    "established-career-node"
+  );
+
+  addCareerNodes(
+    emerging,
+    emergingRows,
+    "emerging-career-node"
+  );
+
+  nodes.push(`
+    <button type="button" class="career-map-back-node"
+      id="careerMapBack">
+      ← ALL STREAMS
+    </button>
+  `);
+
+  careerMapNodes.innerHTML = nodes.join("");
+
+  const lines = [
+    careerMapLine(160, 340, 360, 197, "established-connector"),
+    careerMapLine(160, 340, 360, 490, "emerging-connector")
+  ];
+
+  established.forEach((career, index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    const x = [590, 780, 950][column];
+    const y = establishedRows[Math.min(row, establishedRows.length - 1)];
+
+    lines.push(
+      careerMapLine(360, 197, x, y, "established-connector")
+    );
   });
+
+  emerging.forEach((career, index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    const x = [590, 780, 950][column];
+    const y = emergingRows[Math.min(row, emergingRows.length - 1)];
+
+    lines.push(
+      careerMapLine(360, 490, x, y, "emerging-connector")
+    );
+  });
+
+  drawCareerMapLines(lines);
+
+  if (careerMapInstruction) {
+    careerMapInstruction.innerHTML =
+      `<span class="career-pulse"></span> ${career2035Escape(data.title.toUpperCase())} · SELECT A CAREER NODE TO VIEW ITS ROADMAP`;
+  }
+
+  if (careerMapStep) {
+    careerMapStep.textContent = "02 / EXPLORE CAREERS";
+  }
+
+  document.getElementById("careerMapReset")?.removeAttribute("hidden");
 }
 
 
 // =====================================================
-// 12. CAREER 2035 — STREAM CARD EVENTS
+// 14. CAREER 2035 — MIND MAP INTERACTIONS
 // =====================================================
 
-document.querySelectorAll(".career-stream-node").forEach(card => {
-  card.addEventListener("click", () => {
-    showCareerStream(card.dataset.stream);
-  });
+careerMapNodes?.addEventListener("click", event => {
+  const streamButton = event.target.closest("[data-stream]");
 
-  card.setAttribute("aria-pressed", "false");
+  if (streamButton) {
+    showCareerStream(streamButton.dataset.stream);
+    return;
+  }
+
+  const careerButton = event.target.closest("[data-career]");
+
+  if (careerButton) {
+    showCareerRoadmap(
+      careerButton.dataset.career,
+      careerButton.dataset.description || ""
+    );
+    return;
+  }
+
+  if (event.target.closest("#careerMapBack")) {
+    renderCareer2035Home();
+  }
 });
 
-
-// =====================================================
-// 13. CAREER 2035 — CAREER ROLE EVENTS
-// =====================================================
-
-document.addEventListener("click", event => {
-  const careerButton = event.target.closest(".career-role-option");
-
-  if (!careerButton) return;
-
-  const careerName = careerButton.dataset.career;
-  const description = careerButton.dataset.description || "";
-
-  showCareerRoadmap(careerName, description);
+document.getElementById("careerMapReset")?.addEventListener("click", () => {
+  closeCareerRoadmap();
+  renderCareer2035Home();
 });
 
+function resetCareer2035() {
+  closeCareerRoadmap();
+  renderCareer2035Home();
+}
 
-// =====================================================
-// 14. CAREER 2035 — POPUP STYLES
-// =====================================================
-
-(function addCareerRoadmapStyles() {
-  if (document.getElementById("career-roadmap-runtime-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "career-roadmap-runtime-styles";
-
-  style.textContent = `
-    body.roadmap-modal-active {
-      overflow: hidden !important;
-    }
-
-    .roadmap-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 999999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(5, 19, 42, .82);
-      backdrop-filter: blur(9px);
-    }
-
-    .roadmap-modal {
-      position: relative;
-      width: min(1080px, 96vw);
-      max-height: 92vh;
-      overflow: hidden;
-      border-radius: 22px;
-      background: #102C55;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.16);
-      box-shadow: 0 25px 90px rgba(0,0,0,.35);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .roadmap-modal-header {
-      flex: 0 0 auto;
-      padding: 22px 28px 16px;
-      border-bottom: 1px solid rgba(255,255,255,.13);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .roadmap-modal-kicker {
-      color: #72D8ED;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .roadmap-modal-header h2 {
-      font-size: clamp(21px, 3vw, 30px);
-      line-height: 1.15;
-      margin: 0 0 7px;
-      color: #fff;
-    }
-
-    .roadmap-modal-header p {
-      color: #C7D6EA;
-      font-size: 13px;
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    .roadmap-modal-close {
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.08);
-      color: #fff;
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
-      border-radius: 50%;
-      font-size: 23px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .roadmap-modal-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      padding: 18px 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 20px;
-      overflow: hidden;
-    }
-
-    .roadmap-modal-column {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .roadmap-modal-step {
-      min-width: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.12);
-    }
-
-    .roadmap-modal-step-heading {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 7px;
-    }
-
-    .roadmap-modal-step-number {
-      color: #72D8ED;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .roadmap-modal-step h3 {
-      color: #fff;
-      font-size: 13px;
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .roadmap-modal-step ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-
-    .roadmap-modal-step li {
-      position: relative;
-      padding-left: 12px;
-      color: #D5E2F2;
-      font-size: 11px;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-    }
-
-    .roadmap-modal-step li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 5px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #61CDE3;
-    }
-
-    .roadmap-modal-note {
-      margin: 7px 0 0;
-      font-size: 10px;
-      line-height: 1.35;
-      color: #AFC5DE;
-    }
-
-    .roadmap-modal-footer {
-      flex: 0 0 auto;
-      padding: 12px 28px 16px;
-      border-top: 1px solid rgba(255,255,255,.13);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .roadmap-modal-footer span {
-      color: #AFC5DE;
-      font-size: 10px;
-      line-height: 1.4;
-    }
-
-    .roadmap-close-footer {
-      border: 0;
-      background: #fff;
-      color: #17479D;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 700px) {
-      .roadmap-modal-backdrop {
-        padding: 8px;
-      }
-
-      .roadmap-modal {
-        max-height: 96vh;
-        width: 100%;
-      }
-
-      .roadmap-modal-header {
-        padding: 14px 16px 11px;
-      }
-
-      .roadmap-modal-body {
-        padding: 10px 14px;
-        gap: 8px;
-      }
-
-      .roadmap-modal-step {
-        padding: 9px;
-      }
-
-      .roadmap-modal-step h3 {
-        font-size: 11px;
-      }
-
-      .roadmap-modal-step li {
-        font-size: 9px;
-      }
-
-      .roadmap-modal-footer {
-        padding: 9px 14px 12px;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .roadmap-modal-body {
-        grid-template-columns: 1fr;
-        overflow: hidden;
-      }
-
-      .roadmap-modal-header h2 {
-        font-size: 19px;
-      }
-
-      .roadmap-modal-step {
-        padding: 7px 9px;
-      }
-
-      .roadmap-modal-step li {
-        font-size: 9px;
-      }
-    }
-  `;
-
-  document.head.appendChild(style);
-})();
-
+renderCareer2035Home();
 
 // =====================================================
 // 15. CAREER 2035 — ROADMAP POPUP
@@ -1581,7 +1533,9 @@ function showCareerRoadmap(careerName, description) {
   const pathway = getCareerPathway(careerName);
 
   const ug = pathway.ug || [];
-  const pg = pathway.pg || [];
+  const pg = (pathway.pg || []).filter(
+  item => !item.includes("is not listed in the supplied")
+);
   const otherUG = pathway.otherUG || [];
   const otherPG = pathway.otherPG || [];
 

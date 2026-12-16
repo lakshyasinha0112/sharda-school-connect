@@ -187,224 +187,108 @@
     </section>
 
 
-    <!-- CAREER 2035 -->
-    <section class="screen career2035-screen" id="career2035Screen">
+    
+<!-- CAREER 2035 — INTERACTIVE MIND MAP -->
+<section class="screen career2035-screen" id="career2035Screen">
 
-      
-<div class="career-hero">
-  
-  <h1>Career <span>2035</span></h1>
-  <p>Explore tomorrow's careers, discover where your stream can take you.</p>
-</div>
+  <div class="career-map-topbar">
+    <div class="career-map-brand">
+      <span class="career-map-kicker">SHARDA UNIVERSITY · FUTURE CAREERS</span>
+      <h1>Career <span>2035</span></h1>
+      <p>One stream. Countless possibilities. Discover your direction.</p>
+    </div>
 
-<div class="career-map-container">
-
-  <div class="career-map-heading">
-    <h2>Choose Class Stream XI–XII</h2>
-    <p>Discover the possibilities your subjects can unlock.</p>
+    <div class="career-map-actions">
+      <button type="button" id="careerMapReset" class="career-map-reset">
+        ↺ RESET MAP
+      </button>
+      <span class="career-map-step" id="careerMapStep">01 / CHOOSE YOUR STREAM</span>
+    </div>
   </div>
 
-  <div class="career-stream-map">
-    
-<div class="career-stream-grid">
+  <div class="career-map-workspace">
 
-  <!-- SCIENCE PCM -->
-  <button class="career-stream-node" data-stream="pcm">
-    <span class="stream-icon">
-      <svg viewBox="0 0 48 48" fill="none">
-        <ellipse cx="24" cy="24" rx="20" ry="8" stroke="currentColor" stroke-width="1.8"/>
-        <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)" stroke="currentColor" stroke-width="1.8"/>
-        <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+    <div class="career-map-instruction" id="careerMapInstruction">
+      <span class="career-pulse"></span>
+      SELECT A STREAM TO EXPLORE ITS CAREER PATHWAYS
+    </div>
+
+    <div class="career-map-stage" id="careerMapStage">
+
+      <svg class="career-map-connectors"
+           id="careerMapConnectors"
+           viewBox="0 0 1000 680"
+           preserveAspectRatio="none"
+           aria-hidden="true">
       </svg>
-    </span>
-    <strong>SCIENCE</strong>
-    <span>Physics · Chemistry · Mathematics</span>
-    <small>PCM</small>
-  </button>
 
-  <!-- SCIENCE PCB -->
-  <button class="career-stream-node" data-stream="pcb">
-    <span class="stream-icon">
-      <svg viewBox="0 0 48 48" fill="none">
-        <path d="M14 5C37 13 11 35 34 43M34 5C11 13 37 35 14 43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M17 10L31 10M14 18L34 18M14 30L34 30M17 38L31 38" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <strong>SCIENCE</strong>
-    <span>Physics · Chemistry · Biology</span>
-    <small>PCB</small>
-  </button>
+      <div class="career-map-nodes" id="careerMapNodes">
 
-  <!-- COMMERCE -->
-  <button class="career-stream-node" data-stream="commerce">
-    <span class="stream-icon">
-      <svg viewBox="0 0 48 48" fill="none">
-        <path d="M7 40V8M7 40H43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <rect x="13" y="25" width="7" height="15" rx="1.5" fill="currentColor" opacity=".65"/>
-        <rect x="24" y="17" width="7" height="23" rx="1.5" fill="currentColor" opacity=".8"/>
-        <rect x="35" y="9" width="7" height="31" rx="1.5" fill="currentColor"/>
-        <path d="M12 20L22 14L30 16L40 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </span>
-    <strong>COMMERCE</strong>
-    <span>Accounts · Business · Economics</span>
-    <small>COMMERCE</small>
-  </button>
-
-  <!-- HUMANITIES -->
-  <button class="career-stream-node" data-stream="humanities">
-    <span class="stream-icon">
-      <svg viewBox="0 0 48 48" fill="none">
-        <path d="M24 11C18 6 10 7 5 10V37C12 34 18 35 24 40C30 35 36 34 43 37V10C38 7 30 6 24 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M24 11V40M11 16C15 15 18 16 20 18M28 18C31 16 34 15 38 16M11 23C15 22 18 23 20 25M28 25C31 23 34 22 38 23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <strong>HUMANITIES</strong>
-    <span>Psychology · History · Social Sciences</span>
-    <small>ARTS & HUMANITIES</small>
-  </button>
-
-</div>
-
-
-
-        <!-- CAREER OPTIONS -->
-        <div class="career-options-area" id="careerOptionsArea">
-
-          <div class="career-section-heading">
-            <span class="eyebrow">EXPLORE YOUR POSSIBILITIES</span>
-            <h2 id="careerStreamTitle">Career Opportunities</h2>
-            <p id="careerStreamDescription">
-              Select a stream above to discover its career pathways.
-            </p>
-          </div>
-
-          <div class="career-category-grid">
-
-            <div class="career-category established-category">
-              <div class="career-category-heading">
-                <span class="category-indicator"></span>
-                <div>
-                  <h3>Established Career Paths</h3>
-                  <p>Traditional professions and evolving opportunities</p>
-                </div>
-              </div>
-
-              <div class="career-role-list" id="establishedCareers">
-                <p class="career-placeholder">
-                  Select a stream to explore careers.
-                </p>
-              </div>
-            </div>
-
-            <div class="career-category emerging-category">
-              <div class="career-category-heading">
-                <span class="category-indicator ai-indicator"></span>
-                <div>
-                  <h3>Emerging Careers</h3>
-                  <p>New opportunities shaped by AI and future technologies</p>
-                </div>
-                <span class="ai-tag">✧ AI ERA</span>
-              </div>
-
-              <div class="career-role-list" id="emergingCareers">
-                <p class="career-placeholder">
-                  Discover emerging AI-era roles.
-                </p>
-              </div>
-            </div>
-
-          </div>
+        <div class="career-map-center">
+          <span class="career-center-orbit"></span>
+          <span class="career-center-small">EXPLORE</span>
+          <strong>CAREER<br>2035</strong>
+          <span class="career-center-bottom">YOUR FUTURE STARTS HERE</span>
         </div>
 
+        <button type="button" class="career-map-node stream-map-node"
+                data-stream="pcm" style="--x:24%;--y:19%">
+          <span class="map-node-icon">⚛</span>
+          <span class="map-node-copy">
+            <strong>SCIENCE</strong>
+            <small>Physics · Chemistry · Mathematics</small>
+            <em>PCM</em>
+          </span>
+          <span class="map-node-arrow">↗</span>
+        </button>
 
-        <!-- CAREER ROADMAP -->
-        <div class="career-roadmap-area" id="careerRoadmapArea">
+        <button type="button" class="career-map-node stream-map-node"
+                data-stream="pcb" style="--x:76%;--y:19%">
+          <span class="map-node-icon">⌬</span>
+          <span class="map-node-copy">
+            <strong>SCIENCE</strong>
+            <small>Physics · Chemistry · Biology</small>
+            <em>PCB</em>
+          </span>
+          <span class="map-node-arrow">↗</span>
+        </button>
 
-          <div class="roadmap-heading">
-            <span class="eyebrow">YOUR JOURNEY INTO THE FUTURE</span>
-            <h2 id="roadmapCareerTitle">Career Roadmap</h2>
-            <p id="roadmapCareerDescription">
-              Select a career option to explore its possible pathway.
-            </p>
-          </div>
+        <button type="button" class="career-map-node stream-map-node"
+                data-stream="commerce" style="--x:24%;--y:81%">
+          <span class="map-node-icon">▥</span>
+          <span class="map-node-copy">
+            <strong>COMMERCE</strong>
+            <small>Accounts · Business · Economics</small>
+            <em>COMMERCE</em>
+          </span>
+          <span class="map-node-arrow">↗</span>
+        </button>
 
-          <div class="roadmap-timeline" id="careerRoadmap">
-            <div class="roadmap-empty">
-              <span>✧</span>
-              <p>Your career roadmap will appear here.</p>
-            </div>
-          </div>
-
-        </div>
-
-
-        <!-- CROSS-DISCIPLINARY CAREERS -->
-        <div class="cross-career-section">
-          <span class="eyebrow">BEYOND STREAMS</span>
-          <h2>Where Disciplines Meet</h2>
-          <p>
-            Some of tomorrow's most interesting careers combine different fields.
-          </p>
-
-          <div class="cross-career-grid">
-            <div>AI + Biology <strong>Computational Genomics</strong></div>
-            <div>AI + Law <strong>AI Governance</strong></div>
-            <div>AI + Psychology <strong>Human-AI Behaviour</strong></div>
-            <div>AI + Commerce <strong>Financial AI</strong></div>
-            <div>AI + Design <strong>Generative Design</strong></div>
-          </div>
-        </div>
+        <button type="button" class="career-map-node stream-map-node"
+                data-stream="humanities" style="--x:76%;--y:81%">
+          <span class="map-node-icon">⌑</span>
+          <span class="map-node-copy">
+            <strong>HUMANITIES</strong>
+            <small>Psychology · History · Social Sciences</small>
+            <em>ARTS & HUMANITIES</em>
+          </span>
+          <span class="map-node-arrow">↗</span>
+        </button>
 
       </div>
+    </div>
 
-      <button class="back-btn" data-home>← BACK TO HOME</button>
-    </section>
+    <div class="career-map-legend">
+      <span><i class="legend-dot established-dot"></i> ESTABLISHED CAREERS</span>
+      <span><i class="legend-dot emerging-dot"></i> EMERGING CAREERS</span>
+      <span class="career-map-hint">Tap any node to explore further ↗</span>
+    </div>
 
+  </div>
 
-    <!-- CAMPUS SCREEN -->
-    <section class="screen" id="campusScreen">
+  <button class="back-btn" data-home>← BACK TO HOME</button>
 
-      <div class="simple-content">
-        <span class="eyebrow">DISCOVER SHARDA · 02</span>
-        <h1>Explore Our Campus</h1>
-        <p>
-          Discover the Sharda University campus, academic facilities,
-          learning spaces and student experiences.
-        </p>
-
-        <div class="feature-grid">
-
-          <div class="feature-card">
-            <span class="feature-symbol">⌂</span>
-            <h3>Campus Experience</h3>
-            <p>Explore our university environment and facilities.</p>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-symbol">◎</span>
-            <h3>Academic Infrastructure</h3>
-            <p>Discover learning spaces, labs and academic facilities.</p>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-symbol">✧</span>
-            <h3>Student Life</h3>
-            <p>Experience campus life and student opportunities.</p>
-          </div>
-
-        </div>
-
-        <a href="https://www.sharda.ac.in/admissions/vtour/"
-          target="_blank" rel="noopener noreferrer"
-          class="virtual-tour-btn">
-          TAKE A VIRTUAL CAMPUS TOUR ↗
-        </a>
-      </div>
-
-      <button class="back-btn" data-home>← BACK TO HOME</button>
-    </section>
+</section>
 
 
     
