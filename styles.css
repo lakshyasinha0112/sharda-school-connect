@@ -1274,3 +1274,179 @@ body:has(#homeScreen.active) {
   object-fit: contain;
   display: block;
 }
+
+/* UPDATED SHARDA INTERACTIVE PORTAL HOMEPAGE */
+
+.topbar {
+  min-height: 105px;
+  height: 105px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.brand-logo {
+  width: 105px;
+  height: 85px;
+  object-fit: contain;
+  display: block;
+}
+
+.portal-label {
+  color: #17479D;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#homeScreen.active {
+  height: calc(100dvh - 105px);
+  min-height: 0;
+  padding: 25px 6% 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.home-intro {
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.home-intro h1 {
+  color: #174079;
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.home-intro p {
+  color: #71829a;
+  font-size: 16px;
+  margin: 0;
+}
+
+#homeScreen .module-grid {
+  width: 100%;
+  max-width: 1250px;
+  flex: 1;
+  min-height: 0;
+  max-height: 510px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#homeScreen .module-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #dce7f6;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(23,71,157,.06);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#homeScreen .module-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(23,71,157,.14);
+  border-color: #17479D;
+}
+
+#homeScreen .module-card strong {
+  color: #174079;
+  font-size: clamp(20px, 1.8vw, 27px);
+  line-height: 1.25;
+}
+
+#homeScreen .card-desc {
+  color: #71829a;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#homeScreen .card-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf4ff;
+  color: #17479D;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+#homeScreen .card-number {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  color: #9bb1d0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#homeScreen .card-arrow {
+  color: #17479D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 17px;
+}
+
+@media(max-width: 650px) {
+  .brand-logo {
+    width: 85px;
+    height: 75px;
+  }
+
+  .portal-label {
+    font-size: 10px;
+  }
+
+  #homeScreen.active {
+    padding: 18px;
+    gap: 18px;
+  }
+
+  #homeScreen .module-grid {
+    gap: 12px;
+  }
+
+  #homeScreen .module-card {
+    padding: 15px;
+  }
+
+  #homeScreen .module-card strong {
+    font-size: 17px;
+  }
+
+  #homeScreen .card-desc {
+    font-size: 11px;
+  }
+
+  .home-intro h1 {
+    font-size: 25px;
+  }
+
+  .home-intro p {
+    font-size: 12px;
+  }
+}
+
