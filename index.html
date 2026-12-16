@@ -84,175 +84,115 @@
     </section>
 
 
-    <!-- PSYCHOMETRIC ASSESSMENT -->
-    <section class="screen" id="assessmentScreen">
+   
+<!-- PSYCHOMETRIC ASSESSMENT / BOOKING -->
+<section class="screen" id="assessmentScreen">
 
-      <div class="screen-heading">
-        <span class="eyebrow">SCHOOL INITIATIVE · 01</span>
-        <h1>Psychometric Assessment</h1>
-        <p>
-          Help students discover their strengths, interests and
-          future career pathways through Sharda University's
-          free career assessment initiative.
-        </p>
-      </div>
+  <div class="booking-heading">
+    <span class="eyebrow">SHARDA UNIVERSITY · FREE CSR INITIATIVE</span>
+    <h1>Book a Career Assessment</h1>
+    <p>Help students discover their strengths, interests and future pathways.</p>
+  </div>
 
-      <div class="content-grid">
+  <div class="assessment-booking">
 
-        <div class="info-panel">
-          <h2>Discover the Right Career Direction</h2>
-          <p>
-            A structured career assessment and guidance initiative
-            for students of Classes IX to XII.
-          </p>
+    <form id="registrationForm">
 
-          <div class="assessment-item">
-            <span class="info-number">01</span>
-            <div>
-              <h3>Classes IX – X</h3>
-              <p>Stream Selection Assessment</p>
-            </div>
-          </div>
+      <h2 class="booking-section-title">
+        01 <span>Choose Your Assessment</span>
+      </h2>
 
-          <div class="assessment-item">
-            <span class="info-number">02</span>
-            <div>
-              <h3>Classes XI – XII</h3>
-              <p>Career Cluster Assessment</p>
-            </div>
-          </div>
+      <p class="booking-hint">Select one assessment to continue.</p>
 
-          <div class="benefit-list">
-            <p>✓ Free career assessment for schools</p>
-            <p>✓ Detailed individual assessment reports</p>
-            <p>✓ Personalised career guidance</p>
-            <p>✓ Academic pathway recommendations</p>
-          </div>
+      <div class="assessment-options">
 
-          <div class="contact-note">
-            <strong>For assistance</strong>
-            <p>career.test@sharda.ac.in</p>
-            <p>01400859763</p>
-          </div>
-        </div>
+        <button type="button" class="assessment-choice"
+          data-assessment="Stream Selection Assessment"
+          aria-pressed="false">
 
+          <span class="choice-top">
+            <span class="choice-class">CLASSES IX – X</span>
+            <span class="choice-check">✓</span>
+          </span>
 
-        <!-- REGISTRATION FORM -->
-        <div class="form-panel">
-          <div class="form-title">
-            <span class="eyebrow">SCHOOL REGISTRATION</span>
-            <h2>Schedule an Assessment</h2>
-            <p>Share your school details to express interest.</p>
-          </div>
+          <span class="choice-title">Stream Selection</span>
+          <span class="choice-description">
+            Discover suitable academic streams based on interests,
+            strengths and aptitude.
+          </span>
+          <span class="choice-action">TAP TO SELECT →</span>
+        </button>
 
-          <form id="registrationForm">
+        <button type="button" class="assessment-choice"
+          data-assessment="Career Cluster Assessment"
+          aria-pressed="false">
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="coordinator">Coordinator / Counsellor Name *</label>
-                <input
-                  type="text"
-                  id="coordinator"
-                  name="coordinator"
-                  placeholder="Enter your full name"
-                  required
-                >
-              </div>
+          <span class="choice-top">
+            <span class="choice-class">CLASSES XI – XII</span>
+            <span class="choice-check">✓</span>
+          </span>
 
-              <div class="form-group">
-                <label for="school">School Name *</label>
-                <input
-                  type="text"
-                  id="school"
-                  name="school"
-                  placeholder="Enter school name"
-                  required
-                >
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Mobile Number *</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  placeholder="10-digit mobile number"
-                  inputmode="numeric"
-                  maxlength="10"
-                  required
-                >
-              </div>
-
-              <div class="form-group">
-                <label for="students">Expected Students *</label>
-                <select id="students" name="students" required>
-                  <option value="">Select student strength</option>
-                  <option value="Below 50">Below 50</option>
-                  <option value="50–100">50–100</option>
-                  <option value="101–200">101–200</option>
-                  <option value="201–500">201–500</option>
-                  <option value="Above 500">Above 500</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="preferredDate">Preferred Assessment Date *</label>
-              <input
-                type="date"
-                id="preferredDate"
-                name="preferredDate"
-                required
-              >
-            </div>
-
-            <div class="form-group">
-              <label for="notes">Additional Information</label>
-              <textarea
-                id="notes"
-                name="notes"
-                rows="3"
-                placeholder="Any specific requirements or information"
-              ></textarea>
-            </div>
-
-            <!-- Honeypot anti-spam field -->
-            <div class="honeypot" aria-hidden="true">
-              <label for="website">Website</label>
-              <input
-                type="text"
-                id="website"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-              >
-            </div>
-
-            <label class="consent-row">
-              <input type="checkbox" id="consent" name="consent" required>
-              <span>
-                I agree to be contacted by Sharda University regarding
-                this assessment initiative and related coordination.
-              </span>
-            </label>
-
-            <p id="formError" class="form-error" role="alert"></p>
-
-            <button type="submit" id="submitBtn" class="primary-btn">
-              SUBMIT SCHOOL INTEREST <span>↗</span>
-            </button>
-
-          </form>
-        </div>
+          <span class="choice-title">Career Cluster</span>
+          <span class="choice-description">
+            Explore career interests, aptitudes and suitable
+            future pathways.
+          </span>
+          <span class="choice-action">TAP TO SELECT →</span>
+        </button>
 
       </div>
 
-      <button class="back-btn" data-home>← BACK TO HOME</button>
+      <input type="hidden" id="selectedAssessment" value="">
 
-    </section>
+      <div class="booking-details">
 
+        <h2 class="booking-section-title">
+          02 <span>Your Details</span>
+        </h2>
+
+        <div class="booking-fields">
+
+          <div class="form-group">
+            <label for="coordinator">Your Name *</label>
+            <input type="text" id="coordinator"
+              placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number *</label>
+            <input type="tel" id="phone"
+              placeholder="Enter 10-digit mobile number"
+              inputmode="numeric" maxlength="10" required>
+          </div>
+
+          <div class="form-group date-field">
+            <label for="preferredDate">Preferred Assessment Date *</label>
+            <input type="date" id="preferredDate" required>
+            <small>Our team will contact you to coordinate the schedule.</small>
+          </div>
+
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website"
+            tabindex="-1" autocomplete="off">
+        </div>
+
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <button type="submit" id="submitBtn" class="primary-btn">
+          CONFIRM BOOKING <span>↗</span>
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+  <button class="back-btn" data-home>← BACK TO HOME</button>
+
+</section>
 
     <!-- CAMPUS SCREEN -->
     <section class="screen" id="campusScreen">
