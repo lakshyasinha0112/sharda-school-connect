@@ -3456,3 +3456,20 @@ textarea:focus-visible {
   border-color: #75DFFF;
   transform: scale(1.07);
 }
+/* CAREER 2035 — LEFT ALIGN ROADMAP HEADING */
+
+#career2035Screen .roadmap-heading {
+  text-align: left !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+#career2035Screen .roadmap-heading .eyebrow,
+#career2035Screen .roadmap-heading h2,
+#career2035Screen .roadmap-heading p {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
