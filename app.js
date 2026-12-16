@@ -600,3 +600,15 @@ document.getElementById("brandHome")?.addEventListener("click", resetCareer2035)
 // Start with a clean Career 2035 screen
 resetCareer2035();
 
+
+/* SCHOOL ENGAGEMENT — ONE EXPANDED CARD AT A TIME */
+
+document.querySelectorAll("#outreachScreen .engagement-item").forEach(item => {
+  item.addEventListener("toggle", () => {
+    if (item.open) {
+      document.querySelectorAll("#outreachScreen .engagement-item").forEach(other => {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
