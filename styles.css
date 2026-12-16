@@ -1268,3 +1268,9 @@ body:has(#homeScreen.active) {
     display: none;
   }
 }
+.brand-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
