@@ -1067,3 +1067,204 @@ body {
     min-height: 190px;
   }
 }
+
+/* CLEAN FULL-SCREEN SHARDA HOMEPAGE */
+
+body:has(#homeScreen.active) {
+  background: #f4f8ff;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 88px;
+  padding: 12px 5%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5edf8;
+  box-shadow: 0 3px 15px rgba(23,71,157,.04);
+}
+
+.brand-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.brand-copy strong {
+  color: #17479D;
+  letter-spacing: .5px;
+}
+
+.brand-copy small {
+  color: #70839e;
+}
+
+.top-right {
+  color: #17479D;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+#homeScreen.active {
+  height: calc(100dvh - 88px);
+  min-height: 0;
+  padding: 4vh 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#homeScreen .module-grid {
+  width: 100%;
+  max-width: 1120px;
+  height: 100%;
+  max-height: 650px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+#homeScreen .module-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #dce7f6;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(23,71,157,.06);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .3s ease,
+              box-shadow .3s ease,
+              border-color .3s ease;
+  animation: cardAppear .65s ease both;
+}
+
+#homeScreen .module-card:nth-child(2) {
+  animation-delay: .08s;
+}
+#homeScreen .module-card:nth-child(3) {
+  animation-delay: .16s;
+}
+#homeScreen .module-card:nth-child(4) {
+  animation-delay: .24s;
+}
+
+#homeScreen .module-card::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: -55px;
+  bottom: -65px;
+  border-radius: 50%;
+  background: #edf4ff;
+  transition: transform .4s ease;
+}
+
+#homeScreen .module-card:hover {
+  transform: translateY(-5px);
+  border-color: #17479D;
+  box-shadow: 0 15px 35px rgba(23,71,157,.13);
+}
+
+#homeScreen .module-card:hover::after {
+  transform: scale(1.6);
+}
+
+#homeScreen .card-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #edf4ff;
+  color: #17479D;
+  font-size: 30px;
+  margin-bottom: 18px;
+  z-index: 1;
+}
+
+#homeScreen .card-number {
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  color: #9bb1d0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#homeScreen .module-card strong {
+  color: #174079;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.2;
+  z-index: 1;
+}
+
+#homeScreen .card-desc {
+  color: #71829a;
+  font-size: 14px;
+  margin-top: 10px;
+  z-index: 1;
+}
+
+#homeScreen .card-arrow {
+  color: #17479D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  z-index: 1;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 650px) {
+  #homeScreen.active {
+    padding: 18px;
+  }
+
+  #homeScreen .module-grid {
+    gap: 12px;
+  }
+
+  #homeScreen .module-card {
+    padding: 16px;
+  }
+
+  #homeScreen .module-card strong {
+    font-size: 18px;
+  }
+
+  #homeScreen .card-desc {
+    font-size: 11px;
+  }
+
+  #homeScreen .card-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .top-right {
+    display: none;
+  }
+}
