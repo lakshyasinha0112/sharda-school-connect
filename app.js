@@ -2,7 +2,7 @@
  * Sharda University School Connect Portal
  * Add your deployed Google Apps Script Web App URL below.
  */
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/a/macros/sharda.ac.in/s/AKfycbx8nMMcG0Y4yyVrCen5fUv1ZenQDHIke80QLtUXeREQIJZrSM0gUGlOiMkMHBDgemoVQg/exec";
 
 const screens = [...document.querySelectorAll(".screen")];
 const form = document.getElementById("registrationForm");
