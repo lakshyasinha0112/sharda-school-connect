@@ -1286,3 +1286,22 @@ textarea:focus-visible {
     font-size: 29px;
   }
 }
+
+/* CORNER CONFETTI */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.confetti-piece {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
