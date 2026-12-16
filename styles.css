@@ -1557,18 +1557,6 @@ textarea:focus-visible {
   max-width: 680px;
 }
 
-#career2035Screen .career-hero::before {
-  content: "THE FUTURE OF WORK";
-  display: inline-block;
-  color: var(--career-cyan);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  border: 1px solid rgba(66,221,245,.35);
-  border-radius: 30px;
-  padding: 9px 18px;
-  background: rgba(66,221,245,.07);
-}
 
 /* Stream map area */
 #career2035Screen .career-map-container {
@@ -3386,4 +3374,85 @@ textarea:focus-visible {
 #career2035Screen .career-map-root,
 #career2035Screen .career-connecting-line {
   display: none !important;
+}
+#career2035Screen .career-hero .eyebrow {
+  display: none !important;
+}
+
+/* CAREER 2035 — PREMIUM STREAM CARDS */
+
+#career2035Screen .career-stream-node {
+  position: relative;
+  min-height: 220px;
+  padding: 25px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 223, 255, .18);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #193D68, #0C203B);
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+#career2035Screen .career-stream-node::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -85px;
+  right: -65px;
+  border-radius: 50%;
+  background: rgba(72, 190, 255, .10);
+  filter: blur(4px);
+}
+
+#career2035Screen .stream-icon {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: rgba(89, 203, 255, .10);
+  border: 1px solid rgba(112, 220, 255, .25);
+  color: #75DFFF;
+  margin-bottom: 8px;
+  transition: .3s ease;
+}
+
+#career2035Screen .stream-icon svg {
+  width: 43px;
+  height: 43px;
+}
+
+#career2035Screen .career-stream-node strong {
+  font-size: 17px;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+
+#career2035Screen .career-stream-node > span:not(.stream-icon) {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#career2035Screen .career-stream-node small {
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: rgba(89, 203, 255, .10);
+  border: 1px solid rgba(89, 203, 255, .2);
+  color: #83E4FF;
+}
+
+#career2035Screen .career-stream-node:hover,
+#career2035Screen .career-stream-node.active {
+  transform: translateY(-7px);
+  border-color: #6BDFFF;
+  box-shadow: 0 16px 35px rgba(48, 175, 255, .17);
+}
+
+#career2035Screen .career-stream-node:hover .stream-icon,
+#career2035Screen .career-stream-node.active .stream-icon {
+  background: rgba(89, 203, 255, .20);
+  border-color: #75DFFF;
+  transform: scale(1.07);
 }
