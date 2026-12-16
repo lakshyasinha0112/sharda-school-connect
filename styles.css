@@ -5349,3 +5349,58 @@ body.roadmap-modal-active {
     stroke-dashoffset: -26;
   }
 }
+
+/* CAREER 2035 — DISTINCT PATHWAY CONNECTORS */
+
+#careerMapConnectors {
+    overflow: visible !important;
+    pointer-events: none !important;
+}
+
+#careerMapConnectors .established-connector {
+    fill: none !important;
+    stroke: #4389F5 !important;
+    stroke-width: 2.8px !important;
+    stroke-linecap: round !important;
+    stroke-dasharray: 3 10 !important;
+    animation: establishedFlow 1s linear infinite !important;
+    filter: drop-shadow(0 0 4px rgba(67, 137, 245, 0.55));
+}
+
+#careerMapConnectors .emerging-connector {
+    fill: none !important;
+    stroke: #55D8F2 !important;
+    stroke-width: 2.8px !important;
+    stroke-linecap: round !important;
+    stroke-dasharray: 3 10 !important;
+    animation: emergingFlow 0.85s linear infinite !important;
+    filter: drop-shadow(0 0 4px rgba(85, 216, 242, 0.6));
+}
+
+@keyframes establishedFlow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -26; }
+}
+
+@keyframes emergingFlow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -26; }
+}
+
+/* Established career nodes */
+#careerMapNodes .established-career-node {
+    border-color: rgba(67, 137, 245, 0.65) !important;
+}
+
+#careerMapNodes .established-career-node .career-leaf-dot {
+    background: #4389F5 !important;
+}
+
+/* Emerging career nodes */
+#careerMapNodes .emerging-career-node {
+    border-color: rgba(85, 216, 242, 0.75) !important;
+}
+
+#careerMapNodes .emerging-career-node .career-leaf-dot {
+    background: #55D8F2 !important;
+}
