@@ -73,10 +73,8 @@ a {
 }
 
 .brand-logo {
-  width: 115px;
-  height: 90px;
-  object-fit: contain;
-  display: block;
+  width: 100px;
+  height: 78px;
 }
 
 .portal-label {
