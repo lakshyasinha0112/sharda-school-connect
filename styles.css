@@ -2741,3 +2741,393 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+/* =====================================================
+   SCHOOL ENGAGEMENT — PREMIUM INITIATIVE EXPERIENCE
+   ===================================================== */
+
+#outreachScreen {
+  background:
+    radial-gradient(circle at 8% 5%, rgba(23,71,157,.06), transparent 30%),
+    #F5F8FD;
+  padding: 38px 5% 55px;
+}
+
+#outreachScreen .engagement-hero {
+  max-width: 950px;
+  text-align: center;
+  margin: 0 auto 38px;
+}
+
+#outreachScreen .engagement-hero h1 {
+  color: #102C55;
+  font-size: clamp(34px, 4vw, 51px);
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  margin: 8px 0 13px;
+}
+
+#outreachScreen .engagement-hero h1 span {
+  color: #17479D;
+}
+
+#outreachScreen .engagement-hero p {
+  max-width: 680px;
+  margin: auto;
+  color: #71829A;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+#outreachScreen .engagement-container {
+  max-width: 1160px;
+  margin: auto;
+}
+
+#outreachScreen .engagement-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+#outreachScreen .engagement-kicker {
+  color: #17479D;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+#outreachScreen .engagement-intro h2 {
+  color: #102C55;
+  font-size: 25px;
+  margin: 7px 0;
+}
+
+#outreachScreen .engagement-intro p {
+  color: #71829A;
+  font-size: 13px;
+}
+
+#outreachScreen .engagement-count {
+  color: #17479D;
+  background: #EAF2FF;
+  border: 1px solid #DCE8FB;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Four initiative cards */
+
+#outreachScreen .engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+#outreachScreen .engagement-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #DCE6F3;
+  border-radius: 17px;
+  background: #FFFFFF;
+  box-shadow: 0 7px 24px rgba(23,71,157,.055);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+
+#outreachScreen .engagement-item:hover {
+  transform: translateY(-3px);
+  border-color: #9BB8E3;
+  box-shadow: 0 14px 32px rgba(23,71,157,.10);
+}
+
+#outreachScreen .engagement-item[open] {
+  border-color: #17479D;
+  box-shadow: 0 14px 34px rgba(23,71,157,.12);
+}
+
+/* Card summary */
+
+#outreachScreen .engagement-item summary {
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+  padding: 23px 25px 19px;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+
+#outreachScreen .engagement-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#outreachScreen .engagement-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#outreachScreen .engagement-number {
+  color: #8A9BB2;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+#outreachScreen .engagement-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #17479D;
+  background: #EAF2FF;
+  font-size: 25px;
+  transition: .3s ease;
+}
+
+#outreachScreen .engagement-item[open] .engagement-icon {
+  color: #FFFFFF;
+  background: #17479D;
+  transform: rotate(-7deg);
+}
+
+#outreachScreen .engagement-card-content {
+  margin-top: 16px;
+}
+
+#outreachScreen .engagement-card-content h3 {
+  color: #102C55;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+#outreachScreen .engagement-card-content p {
+  color: #71829A;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+#outreachScreen .engagement-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #17479D;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+#outreachScreen .engagement-arrow {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #DCE6F3;
+  border-radius: 50%;
+  font-size: 15px;
+  transition: .3s ease;
+}
+
+#outreachScreen .engagement-item[open] .engagement-arrow {
+  transform: rotate(135deg);
+  color: #FFFFFF;
+  background: #17479D;
+  border-color: #17479D;
+}
+
+/* Expanded content */
+
+#outreachScreen .engagement-details {
+  padding: 23px 25px 25px;
+  border-top: 1px solid #E8EEF7;
+  background: linear-gradient(180deg, #F8FAFE, #FFFFFF);
+  animation: engagementReveal .35s ease both;
+}
+
+@keyframes engagementReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#outreachScreen .engagement-detail-label {
+  color: #17479D;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+#outreachScreen .engagement-details h3 {
+  color: #102C55;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 9px 0;
+}
+
+#outreachScreen .engagement-details > p {
+  color: #71829A;
+  font-size: 12px;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+#outreachScreen .engagement-topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#outreachScreen .engagement-topics > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #E4EBF5;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #344A67;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+#outreachScreen .engagement-topics span {
+  color: #17479D;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+#outreachScreen .engagement-outcome {
+  margin-top: 17px;
+  padding: 15px;
+  border-left: 3px solid #17479D;
+  border-radius: 0 9px 9px 0;
+  background: #EAF2FF;
+}
+
+#outreachScreen .engagement-outcome strong {
+  color: #17479D;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+#outreachScreen .engagement-outcome p {
+  color: #344A67;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+/* Contact section */
+
+#outreachScreen .engagement-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 28px;
+  padding: 27px 30px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #102C55, #17479D);
+  box-shadow: 0 12px 30px rgba(23,71,157,.15);
+}
+
+#outreachScreen .engagement-contact .engagement-kicker {
+  color: #A9DFF5;
+}
+
+#outreachScreen .engagement-contact h2 {
+  color: #FFFFFF;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+#outreachScreen .engagement-contact p {
+  color: #D1E0F3;
+  font-size: 12px;
+}
+
+#outreachScreen .engagement-contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #17479D;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .8px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: .25s ease;
+}
+
+#outreachScreen .engagement-contact a:hover {
+  background: #EAF2FF;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  #outreachScreen .engagement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #outreachScreen .engagement-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  #outreachScreen {
+    padding: 25px 16px 40px;
+  }
+
+  #outreachScreen .engagement-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #outreachScreen .engagement-item summary {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  #outreachScreen .engagement-details {
+    padding: 20px;
+  }
+
+  #outreachScreen .engagement-topics {
+    grid-template-columns: 1fr;
+  }
+
+  #outreachScreen .engagement-contact {
+    padding: 23px 20px;
+  }
+
+  #outreachScreen .engagement-contact a {
+    width: 100%;
+  }
+}
