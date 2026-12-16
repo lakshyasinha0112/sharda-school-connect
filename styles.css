@@ -3383,3 +3383,7 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+#career2035Screen .career-map-root,
+#career2035Screen .career-connecting-line {
+  display: none !important;
+}
