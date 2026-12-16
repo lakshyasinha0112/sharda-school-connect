@@ -12,52 +12,87 @@
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" id="brandHome" aria-label="Sharda University home">
-      <span class="brand-mark">S</span>
-      <span class="brand-copy"><strong>SHARDA UNIVERSITY</strong><small>GREATER NOIDA · SCHOOL CONNECT</small></span>
-    </a>
-    <div class="top-right"><span class="live-dot"></span><span>INTERACTIVE EXPERIENCE</span></div>
-  </header>
+  
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="Sharda University home">
+    <img
+      src="sharda-logo.png"
+      alt="Sharda University"
+      class="brand-logo"
+    >
+    <span class="brand-copy">
+      <strong>SHARDA UNIVERSITY</strong>
+      <small>GREATER NOIDA · SCHOOL CONNECT</small>
+    </span>
+  </a>
+  <div class="top-right">
+    <span class="live-dot"></span>
+    <span>INTERACTIVE EXPERIENCE</span>
+  </div>
+</header>
+
 
   <main>
-    <section class="screen active" id="homeScreen">
-      <div class="hero">
-        <div class="eyebrow"><span class="eyebrow-line"></span> SCHOOL COORDINATORS &amp; COUNSELLORS MEET 2026</div>
-        <h1>Let's build the<br><span>future together.</span></h1>
-        <p class="hero-intro">Discover opportunities, explore our initiatives and create meaningful connections with Sharda University.</p>
-        <div class="hero-rule"><span></span><small>SELECT AN EXPERIENCE TO BEGIN</small><span></span></div>
-      </div>
+    
+<section class="screen active" id="homeScreen">
 
-      <div class="module-grid">
-        <button class="module-card featured" data-open="assessmentScreen">
-          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6M9 16h6M12 7v5m-2-2 2 2 2-2"/></svg></span>
-          <span class="card-tag">FREE SCHOOL INITIATIVE</span>
-          <strong>Psychometric<br>Assessment</strong>
-          <span class="card-desc">Schedule career assessment and guidance for your students.</span>
-          <span class="card-arrow">Explore <b>↗</b></span>
-        </button>
-        <button class="module-card" data-open="campusScreen">
-          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></svg></span>
-          <strong>Explore<br>Our Campus</strong>
-          <span class="card-desc">Discover campus visits, facilities and student experiences.</span>
-          <span class="card-arrow">Explore <b>↗</b></span>
-        </button>
-        <button class="module-card" data-open="collabScreen">
-          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m-3-3h6"/></svg></span>
-          <strong>School<br>Collaborations</strong>
-          <span class="card-desc">Explore opportunities to work together with Sharda.</span>
-          <span class="card-arrow">Explore <b>↗</b></span>
-        </button>
-        <button class="module-card" data-open="outreachScreen">
-          <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3m-3 3h7"/></svg></span>
-          <strong>Other Outreach<br>Activities</strong>
-          <span class="card-desc">Find workshops, events and engagement initiatives.</span>
-          <span class="card-arrow">Explore <b>↗</b></span>
-        </button>
-      </div>
-      <div class="home-footer"><span>SHARDA UNIVERSITY</span><span>LEARN · DISCOVER · COLLABORATE</span><span>01 / 05</span></div>
-    </section>
+  <div class="hero">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      SCHOOL COORDINATORS &amp; COUNSELLORS MEET 2026
+    </div>
+
+    <h1>Let's build the<br><span>future together.</span></h1>
+
+    <p class="hero-intro">
+      Discover opportunities, explore our initiatives and
+      create meaningful connections with Sharda University.
+    </p>
+  </div>
+
+  <div class="module-grid">
+
+    <button class="module-card featured" data-open="assessmentScreen">
+      <span class="card-icon">✳</span>
+      <span class="card-tag">FREE SCHOOL INITIATIVE</span>
+      <strong>Psychometric<br>Assessment</strong>
+      <span class="card-desc">
+        Career assessment and guidance for your students.
+      </span>
+      <span class="card-arrow">Explore <b>↗</b></span>
+    </button>
+
+    <button class="module-card" data-open="campusScreen">
+      <span class="card-icon">⌂</span>
+      <strong>Explore<br>Our Campus</strong>
+      <span class="card-desc">
+        Discover campus visits, facilities and student experiences.
+      </span>
+      <span class="card-arrow">Explore <b>↗</b></span>
+    </button>
+
+    <button class="module-card" data-open="collabScreen">
+      <span class="card-icon">◎</span>
+      <strong>School<br>Collaborations</strong>
+      <span class="card-desc">
+        Explore opportunities to work together with Sharda.
+      </span>
+      <span class="card-arrow">Explore <b>↗</b></span>
+    </button>
+
+    <button class="module-card" data-open="outreachScreen">
+      <span class="card-icon">▦</span>
+      <strong>Other Outreach<br>Activities</strong>
+      <span class="card-desc">
+        Workshops, events and engagement initiatives.
+      </span>
+      <span class="card-arrow">Explore <b>↗</b></span>
+    </button>
+
+  </div>
+
+</section>
+
 
     <section class="screen sub-screen" id="assessmentScreen">
       <button class="back-btn" data-home>← <span>Back to home</span></button>
