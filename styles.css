@@ -976,3 +976,70 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   THANK YOU SCREEN - BOTTOM CORNER CONFETTI
+   ========================================= */
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.confetti-piece {
+  position: absolute;
+  bottom: -15px;
+  width: var(--size);
+  height: calc(var(--size) * 1.6);
+  left: 0;
+  opacity: 0;
+  border-radius: 2px;
+  background: var(--confetti-color);
+  animation: cornerConfetti 4.8s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.confetti-piece.left {
+  left: 0;
+}
+
+.confetti-piece.right {
+  right: 0;
+  left: auto;
+}
+
+.confetti-piece.circle {
+  border-radius: 50%;
+}
+
+.confetti-piece.streamer {
+  width: 5px;
+  height: 24px;
+  border-radius: 5px;
+}
+
+@keyframes cornerConfetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--rise))
+      rotate(var(--spin));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 100px)
+      rotate(calc(var(--spin) * 1.8));
+  }
+}
