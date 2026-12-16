@@ -4218,304 +4218,362 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
 }
 
 
+/* 
 /* =========================================================
-   CAREER 2035 — SINGLE SCREEN, NO SCROLL ROADMAP
+   SHARDA UNIVERSITY — CAREER 2035
+   MODERN INTERACTIVE UI
    ========================================================= */
 
-body.roadmap-modal-active {
-  overflow: hidden !important;
+/* ---------- MAIN CAREER SECTION ---------- */
+
+#career2035Screen {
+  width: 100%;
+  position: relative;
+  color: #102C55;
 }
 
-body > .roadmap-modal-backdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 999999 !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  padding: 16px !important;
-  overflow: hidden !important;
-
-  background: rgba(5, 20, 43, 0.82) !important;
-  backdrop-filter: blur(6px);
+#career2035Screen * {
+  box-sizing: border-box;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal {
-  width: min(1160px, 100%) !important;
-  height: min(850px, calc(100vh - 32px)) !important;
-  max-height: calc(100vh - 32px) !important;
+/* ---------- SECTION INTRO ---------- */
 
-  display: flex !important;
-  flex-direction: column !important;
-
-  overflow: hidden !important;
-  margin: auto !important;
-
-  background: #fff !important;
-  border-radius: 16px !important;
-  color: #263b59 !important;
-  text-align: left !important;
+#career2035Screen .career-section-heading {
+  width: 100%;
+  margin: 0 0 26px;
+  text-align: left;
 }
 
-/* HEADER */
-
-body > .roadmap-modal-backdrop .roadmap-modal-header {
-  flex: 0 0 auto !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-
-  padding: 16px 26px !important;
-  background: #f2f6fc !important;
-  border-bottom: 1px solid #dce6f3 !important;
+#career2035Screen .career-section-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #17479D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-header h2 {
-  margin: 4px 0 !important;
-  color: #102c55 !important;
-  font-size: 23px !important;
-  text-align: left !important;
+#career2035Screen .career-section-heading h2 {
+  margin: 0 0 9px;
+  color: #102C55;
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: left;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-header p {
-  margin: 0 !important;
-  font-size: 12px !important;
-  text-align: left !important;
+#career2035Screen .career-section-heading p {
+  margin: 0;
+  max-width: 720px;
+  color: #64748B;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-eyebrow {
-  color: #17479d !important;
-  font-size: 10px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1.3px !important;
-}
+/* ---------- FOUR STREAM CARDS ---------- */
 
-body > .roadmap-modal-backdrop .roadmap-modal-close {
-  flex: 0 0 34px !important;
-  width: 34px !important;
-  height: 34px !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: #e2eaf5 !important;
-  color: #17479d !important;
-  font-size: 23px !important;
-  cursor: pointer !important;
-}
-
-/* BODY — NO SCROLL */
-
-body > .roadmap-modal-backdrop .roadmap-modal-body {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-evenly !important;
-  gap: 9px !important;
-
-  padding: 13px 26px !important;
-  overflow: hidden !important;
-}
-
-/* STEPS 01, 02, 03 */
-
-body > .roadmap-modal-backdrop .roadmap-modal-step {
+#career2035Screen .career-stream-grid {
   display: grid !important;
-  grid-template-columns: 38px minmax(0, 1fr) !important;
-  align-items: start !important;
-  gap: 12px !important;
-
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 11px 15px !important;
-
-  background: #f5f8fd !important;
-  border: 1px solid #e0e9f5 !important;
-  border-radius: 9px !important;
-
-  text-align: left !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin: 24px 0 34px;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-number {
+#career2035Screen .career-stream-node {
+  position: relative;
   display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
 
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 8px !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 205px;
+  padding: 23px 21px;
 
-  background: #17479d !important;
-  color: #fff !important;
-  font-size: 13px !important;
-  font-weight: 800 !important;
+  background: #FFFFFF;
+  border: 1.5px solid #DCE7F5;
+  border-radius: 17px;
+
+  color: #102C55;
+  text-align: left;
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px rgba(16, 44, 85, 0.045);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-content {
-  min-width: 0 !important;
-  text-align: left !important;
+#career2035Screen .career-stream-node::after {
+  content: "↗";
+  position: absolute;
+  top: 20px;
+  right: 19px;
+  color: #8BA4C7;
+  font-size: 19px;
+  font-weight: 600;
+  transition: transform 0.22s ease, color 0.22s ease;
 }
 
-body > .roadmap-modal-backdrop .roadmap-step-label {
-  display: block !important;
-  margin-bottom: 3px !important;
-
-  color: #17479d !important;
-  font-size: 9px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-align: left !important;
+#career2035Screen .career-stream-node:hover {
+  transform: translateY(-5px);
+  border-color: #17479D;
+  box-shadow: 0 12px 28px rgba(23, 71, 157, 0.12);
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-content h3 {
-  margin: 0 0 5px !important;
-  color: #102c55 !important;
-  font-size: 15px !important;
-  line-height: 1.25 !important;
-  text-align: left !important;
+#career2035Screen .career-stream-node:hover::after {
+  color: #17479D;
+  transform: translate(3px, -3px);
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-content p {
-  margin: 0 0 5px !important;
-  color: #52647d !important;
-  font-size: 11px !important;
-  line-height: 1.4 !important;
-  text-align: left !important;
+#career2035Screen .career-stream-node.active {
+  background: #EEF4FF;
+  border: 2px solid #17479D;
+  box-shadow: 0 9px 25px rgba(23, 71, 157, 0.13);
 }
 
-/* COURSE LISTS */
-
-body > .roadmap-modal-backdrop .roadmap-course-list {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 4px 18px !important;
-
-  margin: 5px 0 0 !important;
-  padding: 0 !important;
-  list-style: none !important;
+#career2035Screen .career-stream-node.active::after {
+  color: #17479D;
 }
 
-body > .roadmap-modal-backdrop .roadmap-course-list li {
-  position: relative !important;
-  margin: 0 !important;
-  padding: 4px 6px 4px 16px !important;
+/* Stream icon */
 
-  background: transparent !important;
-  border: 0 !important;
+#career2035Screen .career-stream-node .stream-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  color: #344a67 !important;
-  font-size: 10px !important;
-  line-height: 1.3 !important;
-  text-align: left !important;
+  width: 49px;
+  height: 49px;
+  margin-bottom: 21px;
+
+  background: #EAF2FF;
+  border-radius: 13px;
+
+  color: #17479D;
+  font-size: 25px;
+  line-height: 1;
 }
 
-body > .roadmap-modal-backdrop .roadmap-course-list li::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 4px !important;
-  top: 9px !important;
+/* Stream name */
 
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 50% !important;
-  background: #2585c7 !important;
+#career2035Screen .career-stream-node strong {
+  display: block;
+  margin: 0 0 8px;
+  color: #102C55;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.2px;
 }
 
-/* BOTTOM 04 AND 05 */
+/* Subjects */
 
-body > .roadmap-modal-backdrop .roadmap-bottom-grid {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  gap: 9px !important;
+#career2035Screen .career-stream-node > span:not(.stream-icon) {
+  display: block;
+  color: #64748B;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-body > .roadmap-modal-backdrop .roadmap-bottom-grid .roadmap-modal-step {
-  height: 100% !important;
-  padding: 12px !important;
-  grid-template-columns: 34px minmax(0, 1fr) !important;
-  gap: 9px !important;
+/* Stream label */
+
+#career2035Screen .career-stream-node small {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 17px;
+
+  color: #17479D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
 }
 
-body > .roadmap-modal-backdrop .roadmap-bottom-grid .roadmap-course-list {
-  grid-template-columns: 1fr !important;
+/* ---------- CAREER OPTIONS AREA ---------- */
+
+#career2035Screen .career-options-area {
+  width: 100%;
+  margin-top: 12px;
+  padding: 27px 0 10px;
+  border-top: 1px solid #DCE7F5;
+  animation: careerFadeIn 0.35s ease both;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-note {
-  margin-top: 6px !important;
-  font-size: 9px !important;
-  line-height: 1.35 !important;
+@keyframes careerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* FOOTER */
+/* ---------- ESTABLISHED / EMERGING GRID ---------- */
 
-body > .roadmap-modal-backdrop .roadmap-modal-footer {
-  flex: 0 0 auto !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-
-  padding: 10px 26px !important;
-  border-top: 1px solid #e0e8f2 !important;
-  background: #fff !important;
+#career2035Screen .career-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
 }
 
-body > .roadmap-modal-backdrop .roadmap-modal-footer span {
-  color: #17479d !important;
-  font-size: 9px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
+#career2035Screen .career-category {
+  min-width: 0;
+  padding: 22px;
+  background: #F5F8FD;
+  border: 1px solid #E1EAF6;
+  border-radius: 16px;
 }
 
-body > .roadmap-modal-backdrop .roadmap-close-footer {
-  padding: 8px 16px !important;
-  border: 0 !important;
-  border-radius: 6px !important;
-  background: #17479d !important;
-  color: #fff !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  cursor: pointer !important;
+#career2035Screen .career-category.established-category {
+  border-top: 4px solid #17479D;
 }
 
-/* SMALLER SCREENS */
+#career2035Screen .career-category.emerging-category {
+  border-top: 4px solid #19A6C7;
+}
 
-@media (max-width: 700px) {
-  body > .roadmap-modal-backdrop {
-    padding: 8px !important;
+#career2035Screen .career-category h3 {
+  margin: 0 0 7px;
+  color: #102C55;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+#career2035Screen .career-category > p {
+  margin: 0 0 18px;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- CAREER ROLE LIST ---------- */
+
+#career2035Screen .career-role-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+#career2035Screen .career-role-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+  padding: 12px 13px;
+
+  background: #FFFFFF;
+  border: 1px solid #E2EAF4;
+  border-radius: 10px;
+
+  color: #263F60;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#career2035Screen .career-role-option:hover {
+  background: #EAF2FF;
+  border-color: #17479D;
+  color: #17479D;
+  transform: translateY(-2px);
+}
+
+#career2035Screen .career-role-arrow {
+  flex-shrink: 0;
+  color: #17479D;
+  font-size: 17px;
+  transition: transform 0.2s ease;
+}
+
+#career2035Screen .career-role-option:hover .career-role-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- PLACEHOLDER ---------- */
+
+#career2035Screen .career-placeholder {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 17px;
+  color: #8493A8;
+  background: #FFFFFF;
+  border: 1px dashed #C9D7E9;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1000px) {
+  #career2035Screen .career-stream-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  body > .roadmap-modal-backdrop .roadmap-modal {
-    height: calc(100vh - 16px) !important;
+  #career2035Screen .career-stream-node {
+    min-height: 185px;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 650px) {
+  #career2035Screen .career-stream-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  body > .roadmap-modal-backdrop .roadmap-modal-body {
-    padding: 8px !important;
-    gap: 5px !important;
+  #career2035Screen .career-stream-node {
+    min-height: 170px;
+    padding: 16px;
   }
 
-  body > .roadmap-modal-backdrop .roadmap-bottom-grid {
-    grid-template-columns: 1fr 1fr !important;
+  #career2035Screen .career-stream-node .stream-icon {
+    width: 41px;
+    height: 41px;
+    margin-bottom: 15px;
+    font-size: 21px;
   }
 
-  body > .roadmap-modal-backdrop .roadmap-course-list {
-    grid-template-columns: 1fr !important;
+  #career2035Screen .career-stream-node strong {
+    font-size: 16px;
   }
 
-  body > .roadmap-modal-backdrop .roadmap-modal-content h3 {
-    font-size: 12px !important;
+  #career2035Screen .career-stream-node > span:not(.stream-icon) {
+    font-size: 11px;
   }
 
-  body > .roadmap-modal-backdrop .roadmap-modal-content p,
-  body > .roadmap-modal-backdrop .roadmap-course-list li {
-    font-size: 9px !important;
+  #career2035Screen .career-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #career2035Screen .career-role-list {
+    grid-template-columns: 1fr;
+  }
+
+  #career2035Screen .career-category {
+    padding: 17px;
   }
 }
