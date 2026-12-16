@@ -3877,3 +3877,38 @@ textarea:focus-visible {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* CAREER 2035 — REMOVE WHITE ROADMAP CARDS */
+
+#career2035Screen .roadmap-step {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 24px 10px !important;
+    border-bottom: 1px solid rgba(23, 71, 157, 0.14) !important;
+}
+
+/* Keep step numbers visually distinct */
+#career2035Screen .roadmap-step-number {
+    background: #eaf2ff !important;
+    color: #17479d !important;
+    border: 1px solid #d6e5fa !important;
+}
+
+/* Remove grey backgrounds behind programme and skill items */
+#career2035Screen .roadmap-course-list li {
+    background: transparent !important;
+    border: 1px solid rgba(23, 71, 157, 0.14) !important;
+    border-radius: 9px !important;
+}
+
+/* Consistent spacing between sections */
+#career2035Screen .roadmap-timeline {
+    gap: 8px !important;
+}
+
+/* No divider after the final section */
+#career2035Screen .roadmap-step:last-child {
+    border-bottom: none !important;
+}
