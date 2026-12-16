@@ -1317,6 +1317,7 @@ function renderCareer2035Home() {
 // 13. CAREER 2035 — STREAM BRANCH EXPANSION
 // =====================================================
 
+
 function showCareerStream(stream) {
   const data = career2035Data[stream];
 
@@ -1340,6 +1341,7 @@ function showCareerStream(stream) {
 
   const nodes = [];
 
+  // Selected stream
   nodes.push(`
     <div class="career-map-center active-stream-center">
       <span class="career-center-small">YOUR SELECTED STREAM</span>
@@ -1350,9 +1352,10 @@ function showCareerStream(stream) {
     </div>
   `);
 
+  // Category nodes
   nodes.push(`
     <div class="career-map-category established-map-category"
-      style="--x:36%;--y:29%">
+      style="--x:36%;--y:36.8%">
       <span class="map-category-dot"></span>
       <strong>ESTABLISHED</strong>
       <small>Career pathways</small>
@@ -1361,22 +1364,27 @@ function showCareerStream(stream) {
 
   nodes.push(`
     <div class="career-map-category emerging-map-category"
-      style="--x:36%;--y:72%">
+      style="--x:36%;--y:78.7%">
       <span class="map-category-dot"></span>
       <strong>EMERGING</strong>
       <small>Future possibilities</small>
     </div>
   `);
 
-  const establishedRows = [160, 290, 420];
-  const emergingRows = [490, 575, 640];
+  const establishedRows = [115, 205, 295, 385];
+  const emergingRows = [465, 545, 625];
 
-  function addCareerNodes(careers, rows, className) {
+  const columnPositions = [650, 870];
+
+  const establishedConnections = [];
+  const emergingConnections = [];
+
+  function addCareerNodes(careers, rows, className, connections, categoryY) {
     careers.forEach((career, index) => {
-      const column = index % 3;
-      const row = Math.floor(index / 3);
+      const column = index % 2;
+      const row = Math.floor(index / 2);
 
-      const x = [590, 780, 950][column];
+      const x = columnPositions[column];
       const y = rows[Math.min(row, rows.length - 1)];
 
       const safeName = career2035Escape(career[0]);
@@ -1393,19 +1401,29 @@ function showCareerStream(stream) {
           <span class="map-node-arrow">↗</span>
         </button>
       `);
+
+      connections.push({
+        x,
+        y,
+        categoryY
+      });
     });
   }
 
   addCareerNodes(
     established,
     establishedRows,
-    "established-career-node"
+    "established-career-node",
+    establishedConnections,
+    250
   );
 
   addCareerNodes(
     emerging,
     emergingRows,
-    "emerging-career-node"
+    "emerging-career-node",
+    emergingConnections,
+    535
   );
 
   nodes.push(`
@@ -1417,34 +1435,51 @@ function showCareerStream(stream) {
 
   careerMapNodes.innerHTML = nodes.join("");
 
-  const lines = [
-    careerMapLine(160, 340, 360, 197, "established-connector"),
-    careerMapLine(160, 340, 360, 490, "emerging-connector")
-  ];
+  // Draw individually routed curved connectors
+  const svg = document.getElementById("careerMapConnectors");
 
-  established.forEach((career, index) => {
-    const column = index % 3;
-    const row = Math.floor(index / 3);
-    const x = [590, 780, 950][column];
-    const y = establishedRows[Math.min(row, establishedRows.length - 1)];
+  if (svg) {
+    svg.setAttribute("viewBox", "0 0 1000 680");
+    svg.setAttribute("preserveAspectRatio", "none");
 
-    lines.push(
-      careerMapLine(360, 197, x, y, "established-connector")
-    );
-  });
+    const paths = [];
 
-  emerging.forEach((career, index) => {
-    const column = index % 3;
-    const row = Math.floor(index / 3);
-    const x = [590, 780, 950][column];
-    const y = emergingRows[Math.min(row, emergingRows.length - 1)];
+    function curve(x1, y1, x2, y2, className) {
+      const distance = Math.max(35, (x2 - x1) * 0.48);
 
-    lines.push(
-      careerMapLine(360, 490, x, y, "emerging-connector")
-    );
-  });
+      return `
+        <path
+          class="${className}"
+          d="M ${x1} ${y1}
+             C ${x1 + distance} ${y1},
+               ${x2 - distance} ${y2},
+               ${x2} ${y2}"
+        />
+      `;
+    }
 
-  drawCareerMapLines(lines);
+    // Stream to category branches
+    paths.push(curve(225, 340, 270, 250, "established-connector"));
+    paths.push(curve(225, 340, 270, 535, "emerging-connector"));
+
+    // Established category to individual careers
+    establishedConnections.forEach(item => {
+      const endX = item.x - 105;
+      paths.push(
+        curve(455, item.categoryY, endX, item.y, "established-connector")
+      );
+    });
+
+    // Emerging category to individual careers
+    emergingConnections.forEach(item => {
+      const endX = item.x - 105;
+      paths.push(
+        curve(455, item.categoryY, endX, item.y, "emerging-connector")
+      );
+    });
+
+    svg.innerHTML = paths.join("");
+  }
 
   if (careerMapInstruction) {
     careerMapInstruction.innerHTML =
