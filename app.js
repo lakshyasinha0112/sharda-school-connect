@@ -1623,15 +1623,94 @@ function roadmapStep(number, heading, content, note = "") {
   `;
 }
 
+
+/* =====================================================
+   CAREER 2035 — ANIMATED CAREER ROADMAP TRANSITION
+   ===================================================== */
+
+let roadmapCloseTimer = null;
+
+function getCareerMapStage() {
+  return (
+    document.getElementById("careerMapStage") ||
+    document.querySelector("#career2035Screen .career-map-stage") ||
+    document.getElementById("career2035Screen")
+  );
+}
+
+function drawRoadmapConnector(selectedNode, popup) {
+  const oldLine = document.getElementById("roadmapTransitionLine");
+  oldLine?.remove();
+
+  if (!selectedNode || !popup) return;
+
+  const nodeRect = selectedNode.getBoundingClientRect();
+  const modalRect = popup.querySelector(".roadmap-modal")
+    ?.getBoundingClientRect();
+
+  if (!modalRect) return;
+
+  const startX = nodeRect.right;
+  const startY = nodeRect.top + nodeRect.height / 2;
+  const endX = modalRect.left;
+  const endY = modalRect.top + modalRect.height / 2;
+
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("id", "roadmapTransitionLine");
+  svg.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+
+  const path = document.createElementNS(svgNS, "path");
+
+  const distance = Math.max(40, Math.abs(endX - startX) * 0.45);
+
+  path.setAttribute(
+    "d",
+    `M ${startX} ${startY}
+     C ${startX + distance} ${startY},
+       ${endX - distance} ${endY},
+       ${endX} ${endY}`
+  );
+
+  const isEmerging = selectedNode.classList.contains(
+    "emerging-career-node"
+  );
+
+  path.setAttribute(
+    "class",
+    isEmerging
+      ? "roadmap-transition-path emerging-roadmap-path"
+      : "roadmap-transition-path established-roadmap-path"
+  );
+
+  svg.appendChild(path);
+  document.body.appendChild(svg);
+
+  const length = path.getTotalLength();
+
+  path.style.strokeDasharray = length;
+  path.style.strokeDashoffset = length;
+
+  requestAnimationFrame(() => {
+    path.style.strokeDashoffset = "0";
+  });
+}
+
+
 function showCareerRoadmap(careerName, description) {
-  closeCareerRoadmap();
+
+  // Remove any previously opened roadmap immediately
+  closeCareerRoadmap(true);
 
   const pathway = getCareerPathway(careerName);
 
   const ug = pathway.ug || [];
   const pg = (pathway.pg || []).filter(
-  item => !item.includes("is not listed in the supplied")
-);
+    item => !item.includes("is not listed in the supplied")
+  );
+
   const otherUG = pathway.otherUG || [];
   const otherPG = pathway.otherPG || [];
 
@@ -1704,7 +1783,6 @@ function showCareerRoadmap(careerName, description) {
       <div class="roadmap-modal-body">
 
         <div class="roadmap-modal-column">
-
           ${roadmapStep(
             "01",
             "School Foundation",
@@ -1723,11 +1801,9 @@ function showCareerRoadmap(careerName, description) {
             "Higher Studies",
             pgContent
           )}
-
         </div>
 
         <div class="roadmap-modal-column">
-
           ${roadmapStep(
             "04",
             "Skills to Develop",
@@ -1753,7 +1829,6 @@ function showCareerRoadmap(careerName, description) {
               ${career2035Escape(pathway.note)}
             </p>
           ` : ""}
-
         </div>
 
       </div>
@@ -1775,6 +1850,16 @@ function showCareerRoadmap(careerName, description) {
   document.body.appendChild(popup);
   document.body.classList.add("roadmap-modal-active");
 
+  const stage = getCareerMapStage();
+
+  const selectedNode = Array.from(
+    document.querySelectorAll("#careerMapNodes [data-career]")
+  ).find(node => node.dataset.career === careerName);
+
+  // Move the complete mind map to the left
+  stage?.classList.add("roadmap-map-exit");
+
+  // Stop clicks outside the roadmap from closing it accidentally
   popup.querySelector(".roadmap-modal")
     .addEventListener("click", event => event.stopPropagation());
 
@@ -1790,7 +1875,22 @@ function showCareerRoadmap(careerName, description) {
 
   document.removeEventListener("keydown", handleRoadmapEscape);
   document.addEventListener("keydown", handleRoadmapEscape);
+
+  // Animate the roadmap into view
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      popup.classList.add("roadmap-visible");
+    });
+  });
+
+  // Draw the dotted connection after the map and roadmap have moved
+  setTimeout(() => {
+    if (document.getElementById("careerRoadmapPopup")) {
+      drawRoadmapConnector(selectedNode, popup);
+    }
+  }, 750);
 }
+
 
 function handleRoadmapEscape(event) {
   if (event.key === "Escape") {
@@ -1798,10 +1898,41 @@ function handleRoadmapEscape(event) {
   }
 }
 
-function closeCareerRoadmap() {
-  document.getElementById("careerRoadmapPopup")?.remove();
+
+function closeCareerRoadmap(immediate = false) {
+  const popup = document.getElementById("careerRoadmapPopup");
+  const stage = getCareerMapStage();
+  const connector = document.getElementById("roadmapTransitionLine");
+
+  clearTimeout(roadmapCloseTimer);
+
+  // Restore the mind map to its original position
+  stage?.classList.remove("roadmap-map-exit");
+
   document.body.classList.remove("roadmap-modal-active");
   document.removeEventListener("keydown", handleRoadmapEscape);
+
+  if (!popup) {
+    connector?.remove();
+    return;
+  }
+
+  if (immediate) {
+    popup.remove();
+    connector?.remove();
+    return;
+  }
+
+  popup.classList.remove("roadmap-visible");
+  popup.classList.add("roadmap-closing");
+
+  connector?.classList.add("roadmap-connector-closing");
+
+  // Remove the roadmap after its closing animation
+  roadmapCloseTimer = setTimeout(() => {
+    popup.remove();
+    connector?.remove();
+  }, 700);
 }
 
 

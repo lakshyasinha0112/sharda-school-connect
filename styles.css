@@ -5404,3 +5404,121 @@ body.roadmap-modal-active {
 #careerMapNodes .emerging-career-node .career-leaf-dot {
     background: #55D8F2 !important;
 }
+
+/* =====================================================
+   CAREER 2035 — ROADMAP SLIDE TRANSITION
+   ===================================================== */
+
+/* Mind map moves to the left */
+#careerMapStage,
+#career2035Screen .career-map-stage,
+#career2035Screen {
+    transition:
+        transform 750ms cubic-bezier(.22, .8, .25, 1),
+        opacity 650ms ease,
+        filter 650ms ease;
+}
+
+#careerMapStage.roadmap-map-exit,
+#career2035Screen .career-map-stage.roadmap-map-exit,
+#career2035Screen.roadmap-map-exit {
+    transform: translateX(-42vw) scale(.82);
+    opacity: .12;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+/* Roadmap backdrop */
+#careerRoadmapPopup {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100001 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px !important;
+    background: rgba(5, 18, 42, .52) !important;
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 550ms ease !important;
+}
+
+#careerRoadmapPopup.roadmap-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Roadmap card enters from the right */
+#careerRoadmapPopup .roadmap-modal {
+    position: relative !important;
+    margin: auto !important;
+    opacity: 0;
+    transform: translateX(110vw) scale(.94);
+    transition:
+        transform 750ms cubic-bezier(.22, .8, .25, 1),
+        opacity 550ms ease !important;
+    will-change: transform, opacity;
+}
+
+#careerRoadmapPopup.roadmap-visible .roadmap-modal {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* Reverse animation */
+#careerRoadmapPopup.roadmap-closing {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+#careerRoadmapPopup.roadmap-closing .roadmap-modal {
+    opacity: 0;
+    transform: translateX(110vw) scale(.94);
+}
+
+/* Animated dotted bridge */
+#roadmapTransitionLine {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 100000 !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+}
+
+.roadmap-transition-path {
+    fill: none;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-dasharray: 3 10;
+    transition: stroke-dashoffset 700ms ease;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+.established-roadmap-path {
+    stroke: #4389F5;
+    color: #4389F5;
+}
+
+.emerging-roadmap-path {
+    stroke: #55D8F2;
+    color: #55D8F2;
+}
+
+#roadmapTransitionLine.roadmap-connector-closing
+.roadmap-transition-path {
+    opacity: 0;
+    stroke-dashoffset: 1000 !important;
+    transition:
+        opacity 350ms ease,
+        stroke-dashoffset 500ms ease;
+}
+
+/* Keep roadmap content above the backdrop */
+#careerRoadmapPopup .roadmap-modal-header,
+#careerRoadmapPopup .roadmap-modal-body,
+#careerRoadmapPopup .roadmap-modal-footer {
+    position: relative;
+}
