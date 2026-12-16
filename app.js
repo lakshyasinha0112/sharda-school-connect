@@ -43,10 +43,13 @@ form.addEventListener("submit", async e => {
     formError.textContent = "Please enter a valid 10-digit Indian mobile number.";
     return;
   }
-  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
-    formError.textContent = "The registration system is not connected yet. Please contact the event team.";
-    return;
-  }
+  if (
+  !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") ||
+  !GOOGLE_SCRIPT_URL.endsWith("/exec")
+) {
+  formError.textContent = "The registration system is not connected yet. Please contact the event team.";
+  return;
+}
 
   const payload = {
     coordinator: document.getElementById("coordinator").value.trim(),
