@@ -146,8 +146,10 @@ form.addEventListener("submit", async e => {
       body: JSON.stringify(payload)
     });
     form.reset();
-    dateInput.min = localToday;
-    showScreen("successScreen");
+dateInput.min = localToday;
+
+showScreen("successScreen");
+launchConfetti();
   } catch (err) {
     formError.textContent = "We couldn't send your request. Please check the internet connection and try again.";
     showToast("Submission could not be sent. Please try again.");
