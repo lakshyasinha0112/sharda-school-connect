@@ -2715,7 +2715,10 @@ textarea:focus-visible {
   }
 }
 
-/* CAREER 2035 — FOUR STREAM CARDS IN ONE ROW */
+
+/* =====================================================
+   CAREER 2035 — FOUR STREAM CARDS IN ONE ROW
+   ===================================================== */
 
 #career2035Screen .career-stream-grid {
   display: grid !important;
@@ -2741,6 +2744,7 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
 
 /* =====================================================
    SCHOOL ENGAGEMENT — PREMIUM INITIATIVE EXPERIENCE
@@ -2822,7 +2826,8 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Four initiative cards */
+
+/* ENGAGEMENT CARDS */
 
 #outreachScreen .engagement-grid {
   display: grid;
@@ -2852,7 +2857,8 @@ textarea:focus-visible {
   box-shadow: 0 14px 34px rgba(23,71,157,.12);
 }
 
-/* Card summary */
+
+/* CARD SUMMARY */
 
 #outreachScreen .engagement-item summary {
   display: flex;
@@ -2947,7 +2953,8 @@ textarea:focus-visible {
   border-color: #17479D;
 }
 
-/* Expanded content */
+
+/* EXPANDED CONTENT */
 
 #outreachScreen .engagement-details {
   padding: 23px 25px 25px;
@@ -3035,7 +3042,8 @@ textarea:focus-visible {
   margin-top: 5px;
 }
 
-/* Contact section */
+
+/* CONTACT SECTION */
 
 #outreachScreen .engagement-contact {
   display: flex;
@@ -3087,7 +3095,75 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
-/* Responsive */
+
+/* =====================================================
+   PSYCHOMETRIC ASSESSMENT — FEATURED HOMEPAGE CARD
+   ===================================================== */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"] {
+  position: relative;
+  background: linear-gradient(145deg, #EAF2FF 0%, #FFFFFF 100%);
+  border: 2px solid #17479D;
+  box-shadow: 0 10px 30px rgba(23,71,157,.18);
+  transform: translateY(-5px);
+}
+
+/* Top accent strip */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: #17479D;
+}
+
+/* Featured badge */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"]::after {
+  content: "FEATURED";
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  background: #17479D;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+/* Icon */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"] .card-icon {
+  background: #17479D;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 5px 16px rgba(23,71,157,.25);
+}
+
+/* Title */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"] strong {
+  color: #103574;
+}
+
+/* Hover */
+
+#homeScreen .module-grid > button.module-card[data-open="assessmentScreen"]:hover {
+  border-color: #103574;
+  box-shadow: 0 16px 36px rgba(23,71,157,.25);
+  transform: translateY(-9px);
+}
+
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   ===================================================== */
 
 @media (max-width: 760px) {
   #outreachScreen .engagement-grid {
@@ -3129,5 +3205,16 @@ textarea:focus-visible {
 
   #outreachScreen .engagement-contact a {
     width: 100%;
+  }
+}
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  #outreachScreen *,
+  #homeScreen .module-grid > button.module-card[data-open="assessmentScreen"] {
+    animation: none !important;
+    transition: none !important;
   }
 }
