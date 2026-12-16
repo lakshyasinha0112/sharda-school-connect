@@ -15,7 +15,13 @@ function showScreen(id) {
   screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-document.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.open)));
+document.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => {
+  if (btn.dataset.open === "campusScreen") {
+    window.open("https://www.sharda.ac.in/admissions/vtour/", "_blank", "noopener,noreferrer");
+    return;
+  }
+  showScreen(btn.dataset.open);
+}));
 document.querySelectorAll("[data-home]").forEach(btn => btn.addEventListener("click", () => showScreen("homeScreen")));
 document.getElementById("brandHome").addEventListener("click", e => { e.preventDefault(); showScreen("homeScreen"); });
 
