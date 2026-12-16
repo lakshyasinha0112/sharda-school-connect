@@ -39,6 +39,72 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
+// =========================================
+// CONFETTI FROM BOTTOM LEFT AND RIGHT
+// =========================================
+
+function launchConfetti() {
+  // Remove any previous animation
+  document.querySelector(".confetti-container")?.remove();
+
+  const container = document.createElement("div");
+  container.className = "confetti-container";
+
+  const colors = [
+    "#17479D",
+    "#2D9FC2",
+    "#57D7E8",
+    "#F5C451",
+    "#FFFFFF",
+    "#8CB8FF"
+  ];
+
+  // Create particles from both bottom corners
+  for (let i = 0; i < 100; i++) {
+    const particle = document.createElement("span");
+
+    const fromLeft = i % 2 === 0;
+    const side = fromLeft ? "left" : "right";
+
+    const distance = 140 + Math.random() * 380;
+    const rise = -(300 + Math.random() * 380);
+    const spin = (Math.random() * 900 - 450) + "deg";
+
+    const size = 5 + Math.random() * 8;
+    const delay = Math.random() * 0.65;
+
+    particle.className = "confetti-piece " + side;
+
+    const shape = Math.random();
+    if (shape < 0.3) particle.classList.add("circle");
+    if (shape > 0.8) particle.classList.add("streamer");
+
+    particle.style.setProperty("--size", size + "px");
+    particle.style.setProperty("--confetti-color",
+      colors[Math.floor(Math.random() * colors.length)]
+    );
+
+    particle.style.setProperty(
+      "--dx",
+      (fromLeft ? distance : -distance) + "px"
+    );
+
+    particle.style.setProperty("--rise", rise + "px");
+    particle.style.setProperty("--spin", spin);
+    particle.style.setProperty("--delay", delay + "s");
+
+    container.appendChild(particle);
+  }
+
+  document.body.appendChild(container);
+
+  // Clean up after animation
+  setTimeout(() => {
+    container.remove();
+  }, 6000);
+}
+
+
 form.addEventListener("submit", async e => {
   e.preventDefault();
   formError.textContent = "";
