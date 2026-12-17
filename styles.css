@@ -6545,3 +6545,65 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
   border-color: #17479D !important;
   outline: 3px solid rgba(23, 71, 157, 0.12);
 }
+/* FORCE DATE FIELD VISIBILITY ON TOUCHSCREENS */
+.booking-fields .date-field {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.booking-fields .date-field input[type="date"] {
+  display: block !important;
+  width: 100% !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  padding: 12px 16px !important;
+  border: 2px solid #17479D !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  color: #102C55 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  color-scheme: light !important;
+}
+
+.booking-fields .date-field input[type="date"]::-webkit-calendar-picker-indicator {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 30px !important;
+  height: 30px !important;
+  cursor: pointer !important;
+}
+
+.booking-fields .date-field input[type="date"]::-webkit-datetime-edit {
+  color: #102C55 !important;
+}
+/* Assessment date dropdown – touchscreen friendly */
+.booking-fields .date-field select#preferredDate {
+  display: block !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  padding: 14px 48px 14px 16px !important;
+  border: 2px solid #17479D !important;
+  border-radius: 12px !important;
+  background-color: #ffffff !important;
+  color: #102C55 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer;
+}

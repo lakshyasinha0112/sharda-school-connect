@@ -2179,3 +2179,32 @@ fullscreenToggle.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", updateFullscreenButton);
 
 updateFullscreenButton();
+// Populate assessment date dropdown: 18 Dec 2026 – 31 Mar 2027
+const preferredDateSelect = document.getElementById("preferredDate");
+
+if (preferredDateSelect) {
+  preferredDateSelect.length = 1; // Keep the placeholder option
+
+  const date = new Date(2026, 11, 18);
+  const lastDate = new Date(2027, 2, 31);
+
+  const formatter = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+
+  while (date <= lastDate) {
+    const option = document.createElement("option");
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    option.value = `${year}-${month}-${day}`;
+    option.textContent = formatter.format(date);
+
+    preferredDateSelect.appendChild(option);
+    date.setDate(date.getDate() + 1);
+  }
+}
