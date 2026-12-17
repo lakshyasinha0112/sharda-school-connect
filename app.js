@@ -1935,7 +1935,6 @@ function showCareerRoadmap(careerName, description) {
             "02",
             "Undergraduate Pathway",
             ugContent,
-            "Relevant Sharda University programmes from the supplied catalogue."
           )}
 
           ${roadmapStep(

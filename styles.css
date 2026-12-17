@@ -6307,3 +6307,44 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
     font-size: 9px !important;
   }
 }
+
+/* =====================================================
+   CAREER 2035 — KEEP CONNECTOR LINES BEHIND ALL CARDS
+   ===================================================== */
+
+#career2035Screen .career-map-stage {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+/* Connector SVG stays at the back */
+#career2035Screen .career-map-connectors {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* All career nodes stay above connector lines */
+#career2035Screen .career-map-nodes {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+}
+
+/* Every individual card gets its own foreground layer */
+#career2035Screen .career-map-node {
+  position: absolute !important;
+  z-index: 3 !important;
+  isolation: isolate !important;
+  background: linear-gradient(
+    135deg,
+    #18375e 0%,
+    #0c2341 100%
+  ) !important;
+}
+
+/* Keep cards above lines while hovering */
+#career2035Screen .career-map-node:hover {
+  z-index: 10 !important;
+}
