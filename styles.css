@@ -6375,3 +6375,84 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
   content: none !important;
   display: none !important;
 }
+
+/* Student Engagement — remove contact button box */
+
+#outreachScreen .engagement-contact a {
+  display: inline-flex !important;
+  width: auto !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px !important;
+  text-decoration: none !important;
+}
+
+#outreachScreen .engagement-contact a:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: translateX(4px) !important;
+  color: #A9DFF5 !important;
+}
+
+/* =====================================================
+   CAREER CLUSTER — MATCH LIGHT ASSESSMENT CARD DESIGN
+   ===================================================== */
+
+.assessment-choice-wrap .career-cluster-panel {
+  background: #F4F7FC !important;
+  border: 1px solid #DFE8F4 !important;
+  border-radius: 14px !important;
+}
+
+.assessment-choice-wrap .career-cluster-heading > span {
+  color: #17479D !important;
+}
+
+.assessment-choice-wrap .career-cluster-heading p {
+  color: #64748B !important;
+}
+
+.assessment-choice-wrap .career-cluster-card {
+  background: #FFFFFF !important;
+  border: 1px solid #DFE8F4 !important;
+  border-radius: 12px !important;
+  color: #263B59 !important;
+  box-shadow: 0 3px 10px rgba(23,71,157,.05) !important;
+}
+
+.assessment-choice-wrap .career-cluster-card strong {
+  color: #17345F !important;
+}
+
+.assessment-choice-wrap .career-cluster-card small {
+  color: #64748B !important;
+}
+
+.assessment-choice-wrap .career-cluster-card:hover {
+  background: #EAF2FF !important;
+  border-color: #17479D !important;
+}
+
+.assessment-choice-wrap .career-cluster-card.selected {
+  background: #EAF2FF !important;
+  border: 1px solid #17479D !important;
+  box-shadow: 0 0 0 2px rgba(23,71,157,.10) !important;
+}
+
+.assessment-choice-wrap .career-cluster-card .cluster-check {
+  background: #FFFFFF !important;
+  border-color: #B8C9E0 !important;
+}
+
+.assessment-choice-wrap .career-cluster-card.selected .cluster-check {
+  background: #17479D !important;
+  border-color: #17479D !important;
+  color: #FFFFFF !important;
+}
