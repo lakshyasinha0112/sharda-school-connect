@@ -6456,3 +6456,46 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
   border-color: #17479D !important;
   color: #FFFFFF !important;
 }
+/* FULLSCREEN TOGGLE */
+
+.fullscreen-toggle {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  z-index: 99999;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(23, 71, 157, 0.16);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #17479D;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fullscreen-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fullscreen-toggle:hover {
+  background: #17479D;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.fullscreen-toggle:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+  .fullscreen-toggle {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}

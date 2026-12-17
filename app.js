@@ -2126,3 +2126,56 @@ resetInactivity();
 console.log("Sharda University Interactive Portal loaded.");
 console.log("Career 2035 module loaded.");
 console.log("Four stream cards connected.");
+// =====================================================
+// FULLSCREEN TOGGLE
+// =====================================================
+
+const fullscreenToggle = document.getElementById("fullscreenToggle");
+const fullscreenIcon = document.getElementById("fullscreenIcon");
+
+function updateFullscreenButton() {
+  const isFullscreen = !!document.fullscreenElement;
+
+  fullscreenToggle.title = isFullscreen
+    ? "Exit fullscreen"
+    : "Enter fullscreen";
+
+  fullscreenToggle.setAttribute(
+    "aria-label",
+    fullscreenToggle.title
+  );
+
+  fullscreenIcon.innerHTML = isFullscreen
+    ? `
+      <path d="M8 3v5H3"/>
+      <path d="M3 3l5 5"/>
+      <path d="M16 3v5h5"/>
+      <path d="M21 3l-5 5"/>
+      <path d="M8 21v-5H3"/>
+      <path d="M3 21l5-5"/>
+      <path d="M16 21v-5h5"/>
+      <path d="M21 21l-5-5"/>
+    `
+    : `
+      <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+      <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+      <path d="M21 16v3a2 2 0 0 1-2 2h-3"/>
+      <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+    `;
+}
+
+fullscreenToggle.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen error:", error);
+  }
+});
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+
+updateFullscreenButton();
