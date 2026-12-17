@@ -6013,3 +6013,115 @@ body.roadmap-modal-active {
         height: 90px;
     }
 }
+/* Compact career clusters inside the XI-XII card boundary */
+
+.assessment-options {
+    align-items: start !important;
+}
+
+.assessment-choice-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.assessment-choice-wrap > .assessment-choice {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Keep the expanded panel within the parent card width */
+.assessment-choice-wrap .career-cluster-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px !important;
+    margin-top: 12px !important;
+    overflow: hidden;
+}
+
+/* Four compact options in a 2 x 2 layout */
+.assessment-choice-wrap .career-cluster-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Smaller individual option cards */
+.assessment-choice-wrap .career-cluster-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+}
+
+/* Reduce image size */
+.assessment-choice-wrap .career-cluster-card img {
+    width: 54px !important;
+    height: 54px !important;
+    max-width: 54px !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+}
+
+/* Compact text */
+.assessment-choice-wrap .career-cluster-card strong,
+.assessment-choice-wrap .career-cluster-card h3 {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere;
+}
+
+.assessment-choice-wrap .career-cluster-card p,
+.assessment-choice-wrap .career-cluster-card small {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+    .assessment-choice-wrap .career-cluster-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+/* ESTABLISHED CAREERS — continuously moving dotted lines */
+#careerMapConnectors .established-connector {
+    stroke: #4389F5 !important;
+    stroke-width: 2.8px !important;
+    stroke-dasharray: 3 9 !important;
+    animation: careerContinuousFlow 1s linear infinite !important;
+}
+
+/* EMERGING CAREERS — solid static lines */
+#careerMapConnectors .emerging-connector {
+    stroke: #55D8F2 !important;
+    stroke-width: 2.8px !important;
+    stroke-dasharray: none !important;
+    animation: none !important;
+}
+
+/* Continuous movement for established career dots */
+@keyframes careerContinuousFlow {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -24;
+    }
+}

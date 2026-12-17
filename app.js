@@ -66,32 +66,30 @@ document.getElementById("brandHome")?.addEventListener("click", e => {
 });
 
 
- // =====================================================
-// 3. ASSESSMENT SELECTION
+ 
+// =====================================================
+// 3. ASSESSMENT SELECTION — MULTIPLE SELECTION
 // =====================================================
 
 const assessmentCards = document.querySelectorAll(".assessment-choice");
 const clusterCards = document.querySelectorAll(".career-cluster-card");
 const clusterPanel = document.getElementById("careerClusterPanel");
 
+let selectedAssessments = [];
+let selectedCareerClusters = [];
 let selectedCareerCluster = "";
 
 function updateAssessmentInput() {
-  selectedInput.value = selectedAssessment
-    ? selectedAssessment +
-      (selectedCareerCluster ? " — " + selectedCareerCluster : "")
-    : "";
-}
 
-function closeCareerClusterPanel() {
-  if (!clusterPanel) return;
+  // Keep compatibility with the existing booking submission code.
+  selectedAssessment = selectedAssessments.join(" + ");
+  selectedCareerCluster = selectedCareerClusters.join(", ");
 
-  clusterPanel.classList.remove("is-open");
-  clusterPanel.setAttribute("aria-hidden", "true");
-
-  clusterCards.forEach(card => {
-    card.setAttribute("tabindex", "-1");
-  });
+  selectedInput.value =
+    selectedAssessment +
+    (selectedCareerCluster
+      ? " — " + selectedCareerCluster
+      : "");
 }
 
 function openCareerClusterPanel() {
@@ -105,7 +103,19 @@ function openCareerClusterPanel() {
   });
 }
 
+function closeCareerClusterPanel() {
+  if (!clusterPanel) return;
+
+  clusterPanel.classList.remove("is-open");
+  clusterPanel.setAttribute("aria-hidden", "true");
+
+  clusterCards.forEach(card => {
+    card.setAttribute("tabindex", "-1");
+  });
+}
+
 function resetCareerClusterSelection() {
+  selectedCareerClusters = [];
   selectedCareerCluster = "";
 
   clusterCards.forEach(card => {
@@ -115,20 +125,34 @@ function resetCareerClusterSelection() {
 }
 
 function selectAssessment(card) {
-  assessmentCards.forEach(item => {
-    item.classList.remove("selected");
-    item.setAttribute("aria-pressed", "false");
-  });
 
-  card.classList.add("selected");
-  card.setAttribute("aria-pressed", "true");
+  const assessment = card.dataset.assessment;
 
-  selectedAssessment = card.dataset.assessment;
+  // Toggle the selected assessment on or off.
+  if (selectedAssessments.includes(assessment)) {
 
-  // A new class selection resets any previous cluster.
-  resetCareerClusterSelection();
+    selectedAssessments =
+      selectedAssessments.filter(item => item !== assessment);
 
-  if (selectedAssessment === "Career Cluster Assessment") {
+    card.classList.remove("selected");
+    card.setAttribute("aria-pressed", "false");
+
+    // If Career Cluster is deselected, clear its four options.
+    if (assessment === "Career Cluster Assessment") {
+      resetCareerClusterSelection();
+      closeCareerClusterPanel();
+    }
+
+  } else {
+
+    selectedAssessments.push(assessment);
+
+    card.classList.add("selected");
+    card.setAttribute("aria-pressed", "true");
+  }
+
+  // Show cluster options whenever Career Cluster is selected.
+  if (selectedAssessments.includes("Career Cluster Assessment")) {
     openCareerClusterPanel();
   } else {
     closeCareerClusterPanel();
@@ -138,26 +162,39 @@ function selectAssessment(card) {
   formError.textContent = "";
 }
 
+// Both class cards can be selected independently.
 assessmentCards.forEach(card => {
-  card.addEventListener("click", () => selectAssessment(card));
+  card.addEventListener("click", () => {
+    selectAssessment(card);
+  });
 });
 
+// All four career clusters can be selected independently.
 clusterCards.forEach(card => {
+
   card.addEventListener("click", () => {
 
-    if (selectedAssessment !== "Career Cluster Assessment") {
+    if (!selectedAssessments.includes("Career Cluster Assessment")) {
       return;
     }
 
-    clusterCards.forEach(item => {
-      item.classList.remove("selected");
-      item.setAttribute("aria-pressed", "false");
-    });
+    const cluster = card.dataset.cluster;
 
-    card.classList.add("selected");
-    card.setAttribute("aria-pressed", "true");
+    if (selectedCareerClusters.includes(cluster)) {
 
-    selectedCareerCluster = card.dataset.cluster;
+      selectedCareerClusters =
+        selectedCareerClusters.filter(item => item !== cluster);
+
+      card.classList.remove("selected");
+      card.setAttribute("aria-pressed", "false");
+
+    } else {
+
+      selectedCareerClusters.push(cluster);
+
+      card.classList.add("selected");
+      card.setAttribute("aria-pressed", "true");
+    }
 
     updateAssessmentInput();
     formError.textContent = "";
@@ -185,7 +222,130 @@ phoneInput?.addEventListener("input", e => {
   e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
 });
 
+// =====================================================
+// 4A. BOOKING FORM SUBMISSION — GOOGLE SHEETS
+// =====================================================
 
+form?.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  formError.textContent = "";
+
+  const coordinator =
+    document.getElementById("coordinator")?.value.trim() || "";
+
+  const phone = phoneInput?.value.trim() || "";
+  const preferredDate = dateInput?.value || "";
+  const website = document.getElementById("website")?.value.trim() || "";
+
+  // Honeypot spam protection
+  if (website) return;
+
+  // Assessment selection validation
+  if (!selectedAssessments.length) {
+    formError.textContent = "Please select at least one assessment.";
+    return;
+  }
+
+  // Career cluster validation
+  if (
+    selectedAssessments.includes("Career Cluster Assessment") &&
+    !selectedCareerClusters.length
+  ) {
+    formError.textContent =
+      "Please select at least one career cluster.";
+    return;
+  }
+
+  if (!coordinator) {
+    formError.textContent = "Please enter your name.";
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    formError.textContent =
+      "Please enter a valid 10-digit mobile number.";
+    return;
+  }
+
+  if (!preferredDate || preferredDate < localToday) {
+    formError.textContent =
+      "Please select a valid assessment date.";
+    return;
+  }
+
+  const payload = {
+    coordinator: coordinator,
+    school: "",
+    phone: phone,
+    students: "",
+    preferredDate: preferredDate,
+
+    notes:
+      "Selected assessment: " + selectedAssessment +
+      (
+        selectedCareerCluster
+          ? " | Selected career cluster: " + selectedCareerCluster
+          : ""
+      ),
+
+    consent: false,
+    assessmentType: selectedAssessment,
+    careerCluster: selectedCareerCluster,
+
+    source: "Sharda University Psychometric Assessment Booking"
+  };
+
+  const originalButtonHTML = submitBtn.innerHTML;
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = "SUBMITTING...";
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    // no-cors does not expose the server response.
+    // This confirms dispatch, not verified Google Sheets storage.
+    form.reset();
+
+    selectedAssessments = [];
+    selectedCareerClusters = [];
+    selectedAssessment = "";
+    selectedCareerCluster = "";
+
+    selectedInput.value = "";
+
+    assessmentCards.forEach(card => {
+      card.classList.remove("selected");
+      card.setAttribute("aria-pressed", "false");
+    });
+
+    resetCareerClusterSelection();
+    closeCareerClusterPanel();
+
+    showScreen("successScreen");
+    launchConfetti();
+
+  } catch (error) {
+    console.error("Booking submission error:", error);
+
+    formError.textContent =
+      "Unable to send your request. Please try again.";
+
+    showToast("Booking request could not be sent.");
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalButtonHTML;
+  }
+});
 // =====================================================
 // 5. TOAST
 // =====================================================
@@ -285,122 +445,6 @@ function launchConfetti() {
   setTimeout(() => container.remove(), 6500);
 }
 
-
-// =====================================================
-// 7. BOOKING SUBMISSION — GOOGLE SHEETS
-// =====================================================
-
-if (form) {
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-
-    formError.textContent = "";
-
-    if (!selectedAssessment) {
-  formError.textContent = "Please select one assessment first.";
-
-  document.querySelector(".assessment-options")
-    ?.scrollIntoView({ behavior: "smooth", block: "center" });
-
-  return;
-}
-
-if (
-  selectedAssessment === "Career Cluster Assessment" &&
-  !selectedCareerCluster
-) {
-  formError.textContent = "Please select one career cluster to continue.";
-
-  clusterPanel?.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  return;
-}
-
-    if (!form.reportValidity()) return;
-
-    if (document.getElementById("website")?.value) return;
-
-    if (!/^[6-9]\d{9}$/.test(phoneInput.value)) {
-      formError.textContent =
-        "Please enter a valid 10-digit Indian mobile number.";
-      return;
-    }
-
-    if (
-      !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") ||
-      !GOOGLE_SCRIPT_URL.endsWith("/exec")
-    ) {
-      formError.textContent =
-        "The booking system is not connected. Please contact the team.";
-      return;
-    }
-
-    const payload = {
-      coordinator: document.getElementById("coordinator").value.trim(),
-      school: "",
-      phone: phoneInput.value.trim(),
-      students: "",
-      preferredDate: dateInput.value,
-      notes: "Selected assessment: " + selectedAssessment +
-  (selectedCareerCluster
-    ? " | Selected career cluster: " + selectedCareerCluster
-    : ""),
-consent: false,
-assessmentType: selectedAssessment +
-  (selectedCareerCluster
-    ? " — " + selectedCareerCluster
-    : ""),
-careerCluster: selectedCareerCluster,
-source: "Sharda University Psychometric Assessment Booking"
-    };
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "SUBMITTING BOOKING...";
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      form.reset();
-
-selectedAssessment = "";
-selectedInput.value = "";
-
-assessmentCards.forEach(card => {
-  card.classList.remove("selected");
-  card.setAttribute("aria-pressed", "false");
-});
-
-resetCareerClusterSelection();
-closeCareerClusterPanel();
-
-      dateInput.min = localToday;
-
-      showScreen("successScreen");
-
-      requestAnimationFrame(() => launchConfetti());
-
-    } catch (err) {
-      formError.textContent =
-        "We couldn't send your booking. Please check the internet and try again.";
-
-      showToast("Booking could not be sent. Please try again.");
-
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'CONFIRM BOOKING <span>↗</span>';
-    }
-  });
-}
 
 
 // =====================================================
@@ -2037,47 +2081,6 @@ function closeCareerRoadmap(immediate = false) {
   }, 700);
 }
 
-
-// =====================================================
-// 16. CAREER 2035 — RESET
-// =====================================================
-
-function resetCareer2035() {
-  closeCareerRoadmap();
-
-  document.querySelectorAll(".career-stream-node").forEach(card => {
-    card.classList.remove("active");
-    card.setAttribute("aria-pressed", "false");
-  });
-
-  const title = document.getElementById("careerStreamTitle");
-  const description = document.getElementById("careerStreamDescription");
-  const established = document.getElementById("establishedCareers");
-  const emerging = document.getElementById("emergingCareers");
-
-  if (title) title.textContent = "Career Opportunities";
-
-  if (description) {
-    description.textContent =
-      "Select a stream above to discover its career pathways.";
-  }
-
-  if (established) {
-    established.innerHTML = `
-      <p class="career-placeholder">
-        Select a stream to explore careers.
-      </p>
-    `;
-  }
-
-  if (emerging) {
-    emerging.innerHTML = `
-      <p class="career-placeholder">
-        Discover emerging AI-era roles.
-      </p>
-    `;
-  }
-}
 
 
 // =====================================================
