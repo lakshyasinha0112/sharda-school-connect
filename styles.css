@@ -6499,3 +6499,49 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
     height: 38px;
   }
 }
+
+/* =========================================
+   TOUCHSCREEN DATE FIELD VISIBILITY FIX
+   ========================================= */
+
+#assessmentScreen .date-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+#assessmentScreen #preferredDate {
+  display: block !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  padding: 14px 18px !important;
+  border: 2px solid #C8D7EA !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  color: #102C55 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color-scheme: light;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  cursor: pointer;
+}
+
+#assessmentScreen #preferredDate::-webkit-calendar-picker-indicator {
+  display: block !important;
+  width: 28px;
+  height: 28px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer;
+  filter: invert(22%) sepia(55%) saturate(1800%)
+          hue-rotate(198deg) brightness(85%);
+}
+
+#assessmentScreen #preferredDate:focus {
+  border-color: #17479D !important;
+  outline: 3px solid rgba(23, 71, 157, 0.12);
+}
