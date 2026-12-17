@@ -5247,144 +5247,95 @@ body.roadmap-modal-active {
     left: 15px;
   }
 }
-/* /* ==========================================
-   CAREER 2035 — CONTINUOUS CONNECTOR FLOW
-   ========================================== */
 
-#careerMapConnectors {
-    overflow: visible !important;
-}
-
-#careerMapConnectors path,
-#careerMapConnectors line,
-#careerMapConnectors polyline {
-    fill: none !important;
-    stroke: #55D8F2 !important;
-    stroke-width: 2.5px !important;
-    stroke-linecap: round !important;
-
-    stroke-dasharray: 2 10 !important;
-    stroke-dashoffset: 0;
-
-    animation: careerContinuousFlow 0.9s linear infinite !important;
-
-    opacity: 1 !important;
-    filter: drop-shadow(0 0 3px rgba(85, 216, 242, 0.65));
-}
-
-@keyframes careerContinuousFlow {
-    0% {
-        stroke-dashoffset: 0;
-    }
-
-    100% {
-        stroke-dashoffset: -24;
-    }
-}
-
-/* Keep animation active when the map changes */
-#careerMapConnectors path,
-#careerMapConnectors line,
-#careerMapConnectors polyline {
-    animation-play-state: running !important;
-}
-
-/* CAREER 2035 — SPACED MIND MAP */
+/* =====================================================
+   CAREER 2035 — MIND MAP & CONNECTOR FLOW
+   ===================================================== */
 
 #careerMapNodes {
-  position: absolute;
-  inset: 0;
+    position: absolute;
+    inset: 0;
 }
 
 #careerMapConnectors {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible !important;
+    pointer-events: none !important;
+    z-index: 1;
 }
 
+/* Keep career nodes above connector lines */
 #careerMapNodes > * {
-  z-index: 2;
+    z-index: 2;
 }
 
 #careerMapNodes .career-map-node {
-  position: absolute !important;
-  left: var(--x) !important;
-  top: var(--y) !important;
-  transform: translate(-50%, -50%) !important;
+    position: absolute !important;
+    left: var(--x) !important;
+    top: var(--y) !important;
+    transform: translate(-50%, -50%) !important;
 
-  width: clamp(175px, 19vw, 215px) !important;
-  min-height: 62px !important;
-  padding: 12px 16px !important;
+    width: clamp(175px, 19vw, 215px) !important;
+    min-height: 62px !important;
+    padding: 12px 16px !important;
 
-  white-space: normal !important;
-  text-align: left !important;
-  line-height: 1.35 !important;
-  overflow-wrap: anywhere;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere;
 }
 
 #careerMapNodes .career-map-category {
-  position: absolute !important;
-  left: var(--x) !important;
-  top: var(--y) !important;
-  transform: translate(-50%, -50%) !important;
-  z-index: 3;
+    position: absolute !important;
+    left: var(--x) !important;
+    top: var(--y) !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3;
 }
 
+/* Common connector properties */
 #careerMapConnectors path {
-  fill: none !important;
-  stroke: #55D8F2 !important;
-  stroke-width: 2.5px !important;
-  stroke-linecap: round !important;
-  stroke-dasharray: 3 10 !important;
-  animation: careerContinuousFlow 1s linear infinite !important;
-  filter: drop-shadow(0 0 3px rgba(85, 216, 242, 0.5));
+    fill: none !important;
+    stroke-width: 2.8px !important;
+    stroke-linecap: round !important;
+    stroke-dasharray: 3 10 !important;
+    opacity: 1 !important;
 }
 
-@keyframes careerContinuousFlow {
-  to {
-    stroke-dashoffset: -26;
-  }
-}
-
-/* CAREER 2035 — DISTINCT PATHWAY CONNECTORS */
-
-#careerMapConnectors {
-    overflow: visible !important;
-    pointer-events: none !important;
-}
-
+/* ESTABLISHED CAREERS — BLUE */
 #careerMapConnectors .established-connector {
-    fill: none !important;
     stroke: #4389F5 !important;
-    stroke-width: 2.8px !important;
-    stroke-linecap: round !important;
-    stroke-dasharray: 3 10 !important;
     animation: establishedFlow 1s linear infinite !important;
-    filter: drop-shadow(0 0 4px rgba(67, 137, 245, 0.55));
+    filter: drop-shadow(0 0 4px rgba(67, 137, 245, 0.6));
 }
 
+/* EMERGING CAREERS — BRIGHT PURPLE */
 #careerMapConnectors .emerging-connector {
-    fill: none !important;
-    stroke: #55D8F2 !important;
-    stroke-width: 2.8px !important;
-    stroke-linecap: round !important;
-    stroke-dasharray: 3 10 !important;
+    stroke: #C084FC !important;
     animation: emergingFlow 0.85s linear infinite !important;
-    filter: drop-shadow(0 0 4px rgba(85, 216, 242, 0.6));
+    filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.7));
 }
 
+/* Continuous dotted movement */
 @keyframes establishedFlow {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -26; }
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -26;
+    }
 }
 
 @keyframes emergingFlow {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -26; }
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -26;
+    }
 }
 
 /* Established career nodes */
@@ -5398,11 +5349,11 @@ body.roadmap-modal-active {
 
 /* Emerging career nodes */
 #careerMapNodes .emerging-career-node {
-    border-color: rgba(85, 216, 242, 0.75) !important;
+    border-color: rgba(192, 132, 252, 0.8) !important;
 }
 
 #careerMapNodes .emerging-career-node .career-leaf-dot {
-    background: #55D8F2 !important;
+    background: #C084FC !important;
 }
 
 /* =====================================================
@@ -6124,4 +6075,36 @@ body.roadmap-modal-active {
     to {
         stroke-dashoffset: -24;
     }
+}
+
+/* =====================================================
+   HOMEPAGE — RESTORE CARD CLICKABILITY
+   ===================================================== */
+
+#homeScreen {
+    position: relative;
+    isolation: isolate;
+}
+
+#homeScreen .module-grid {
+    position: relative !important;
+    z-index: 20 !important;
+    pointer-events: auto !important;
+}
+
+#homeScreen .module-card {
+    position: relative !important;
+    z-index: 21 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+}
+
+#homeScreen .module-card::before,
+#homeScreen .module-card::after {
+    pointer-events: none !important;
+}
+
+#homeScreen .module-card > * {
+    pointer-events: none;
 }

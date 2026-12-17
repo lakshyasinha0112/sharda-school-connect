@@ -1460,6 +1460,7 @@ function renderCareer2035Home() {
 
 
 
+
 function showCareerStream(stream) {
   const data = career2035Data[stream];
 
@@ -1483,7 +1484,6 @@ function showCareerStream(stream) {
 
   const nodes = [];
 
-  // Selected stream
   nodes.push(`
     <div class="career-map-center active-stream-center">
       <span class="career-center-small">YOUR SELECTED STREAM</span>
@@ -1494,7 +1494,6 @@ function showCareerStream(stream) {
     </div>
   `);
 
-  // Established category
   nodes.push(`
     <div class="career-map-category established-map-category"
       style="--x:36%;--y:36.8%">
@@ -1504,7 +1503,6 @@ function showCareerStream(stream) {
     </div>
   `);
 
-  // Emerging category
   nodes.push(`
     <div class="career-map-category emerging-map-category"
       style="--x:36%;--y:78.7%">
@@ -1564,7 +1562,7 @@ function showCareerStream(stream) {
 
   careerMapNodes.innerHTML = nodes.join("");
 
-  // Draw connectors using actual node boundaries
+  // Draw connectors using actual node boundaries.
   const svg = document.getElementById("careerMapConnectors");
 
   if (svg) {
@@ -1604,111 +1602,87 @@ function showCareerStream(stream) {
       `;
     }
 
-    
-function drawConnectors() {
-  const paths = [];
+    function drawConnectors() {
+      const paths = [];
 
-  const center = getNodeBounds(
-    careerMapNodes.querySelector(".career-map-center")
-  );
+      const center = getNodeBounds(
+        careerMapNodes.querySelector(".career-map-center")
+      );
 
-  const establishedCategory = getNodeBounds(
-    careerMapNodes.querySelector(".established-map-category")
-  );
+      const establishedCategory = getNodeBounds(
+        careerMapNodes.querySelector(".established-map-category")
+      );
 
-  const emergingCategory = getNodeBounds(
-    careerMapNodes.querySelector(".emerging-map-category")
-  );
+      const emergingCategory = getNodeBounds(
+        careerMapNodes.querySelector(".emerging-map-category")
+      );
 
-  if (!center || !establishedCategory || !emergingCategory) {
-    return;
-  }
+      if (!center || !establishedCategory || !emergingCategory) {
+        return;
+      }
 
-  // Stream to category connectors
-  paths.push(
-    curve(
-      center.right,
-      center.centerY,
-      establishedCategory.left,
-      establishedCategory.centerY,
-      "established-connector"
-    )
-  );
-
-  paths.push(
-    curve(
-      center.right,
-      center.centerY,
-      emergingCategory.left,
-      emergingCategory.centerY,
-      "emerging-connector"
-    )
-  );
-
-  // Distribute connector starting points along the category card.
-  // This prevents every line from overlapping at the same origin.
-  function connectCareerGroup(category, selector, connectorClass) {
-    const nodes = [
-      ...careerMapNodes.querySelectorAll(selector)
-    ];
-
-    const destinations = nodes
-      .map(node => getNodeBounds(node))
-      .filter(Boolean)
-      .sort((a, b) => a.centerY - b.centerY);
-
-    if (!destinations.length) return;
-
-    const cardHeight = Math.max(
-      0,
-      category.bottom - category.top
-    );
-
-    const padding = Math.min(10, cardHeight * 0.15);
-
-    const usableTop = category.top + padding;
-    const usableBottom = category.bottom - padding;
-    const usableHeight = usableBottom - usableTop;
-
-    destinations.forEach((destination, index) => {
-      const ratio = destinations.length === 1
-        ? 0.5
-        : index / (destinations.length - 1);
-
-      const startY = usableTop + usableHeight * ratio;
+      // Main stream connections.
+      paths.push(
+        curve(
+          center.right,
+          center.centerY,
+          establishedCategory.left,
+          establishedCategory.centerY,
+          "established-connector"
+        )
+      );
 
       paths.push(
         curve(
-          category.right,
-          startY,
-          destination.left,
-          destination.centerY,
-          connectorClass
+          center.right,
+          center.centerY,
+          emergingCategory.left,
+          emergingCategory.centerY,
+          "emerging-connector"
         )
       );
-    });
+
+      // Established career connections.
+      careerMapNodes
+        .querySelectorAll(".established-career-node")
+        .forEach(node => {
+          const bounds = getNodeBounds(node);
+          if (!bounds) return;
+
+          paths.push(
+            curve(
+              establishedCategory.right,
+              establishedCategory.centerY,
+              bounds.left,
+              bounds.centerY,
+              "established-connector"
+            )
+          );
+        });
+
+      // Emerging career connections.
+      careerMapNodes
+        .querySelectorAll(".emerging-career-node")
+        .forEach(node => {
+          const bounds = getNodeBounds(node);
+          if (!bounds) return;
+
+          paths.push(
+            curve(
+              emergingCategory.right,
+              emergingCategory.centerY,
+              bounds.left,
+              bounds.centerY,
+              "emerging-connector"
+            )
+          );
+        });
+
+      svg.innerHTML = paths.join("");
+    }
+
+    requestAnimationFrame(drawConnectors);
   }
-
-  // Established careers
-  connectCareerGroup(
-    establishedCategory,
-    ".established-career-node",
-    "established-connector"
-  );
-
-  // Emerging careers
-  connectCareerGroup(
-    emergingCategory,
-    ".emerging-career-node",
-    "emerging-connector"
-  );
-
-  svg.innerHTML = paths.join("");
-}
-
-// Wait until all nodes are positioned
-requestAnimationFrame(drawConnectors);
-
 
   if (careerMapInstruction) {
     careerMapInstruction.innerHTML =
