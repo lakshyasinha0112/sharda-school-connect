@@ -6348,3 +6348,30 @@ body > .roadmap-modal-backdrop > .roadmap-modal {
 #career2035Screen .career-map-node:hover {
   z-index: 10 !important;
 }
+
+/* =====================================================
+   HOMEPAGE — LOGO SIZE + REMOVE FEATURED BADGE
+   ===================================================== */
+
+/* Sharda University logo */
+.topbar .brand-logo {
+  display: block !important;
+  width: 125px !important;
+  height: 72px !important;
+  max-width: 125px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Remove FEATURED badge from psychometric card */
+#homeScreen .module-card[data-open="assessmentScreen"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Remove top accent strip from the same card */
+#homeScreen .module-card[data-open="assessmentScreen"]::before {
+  content: none !important;
+  display: none !important;
+}
